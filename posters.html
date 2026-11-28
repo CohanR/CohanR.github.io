@@ -1,224 +1,1507 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="canonical" href="https://neuropsis.org/posters.html" />
-  <meta name="description" content="Remy's conference posters presented in various neuroscience forums." />
-  <title>Abstracts & Posters | Remy Cohan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --brand:#2e86c1; --dark:#333; --sidebar:#34495e;
-      --bg1:#f7f9fc; --bg2:#dfe6e9;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:'Poppins',sans-serif; color:var(--dark);
-      background:linear-gradient(135deg,var(--bg1),var(--bg2));
-      min-height:100vh; overflow-x:hidden;
-    }
 
-    header.logo-header {
-            height: 190px; /* fixed, elegant, no jumping, just like me */
-            
-            background-image: url("images/Logo_small.png");
-            background-size: cover;        /* fills width cleanly */
-            background-position: center 55%;   /* logo stays centred */
-            background-repeat: no-repeat;
-        
-            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.18);
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- ================= SEO ================= -->
+
+    <title>Conference Presentations, Abstracts &amp; Posters | Remy Cohan</title>
+
+    <link rel="canonical"
+          href="https://neuropsis.org/posters.html">
+
+    <meta name="description"
+          content="Conference presentations, scientific abstracts and research posters by Remy Cohan on neuroscience, neuroplasticity, neuroimaging, theta burst stimulation, transcranial magnetic stimulation and resting-state functional connectivity.">
+
+    <meta name="keywords"
+          content="Remy Cohan, Rémy Cohan, Neuropsis, neuroscience conference presentations, neuroscience posters, scientific abstracts, research posters, Canadian Association for Neuroscience, CAN, neuroplasticity, neuromodulation, neuroimaging, theta burst stimulation, TBS, TMS, transcranial magnetic stimulation, resting-state functional connectivity, resting-state fMRI, functional MRI, clinical neuroscience, computational neuroscience, brain stimulation">
+
+    <meta name="author" content="Remy Cohan">
+
+    <meta name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <meta name="theme-color" content="#151719">
+
+    <!-- ================= OPEN GRAPH ================= -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:site_name" content="Neuropsis">
+
+    <meta property="og:title"
+          content="Conference Presentations, Abstracts &amp; Posters | Remy Cohan">
+
+    <meta property="og:description"
+          content="Scientific conference presentations and neuroscience research posters by Remy Cohan, exploring neuroplasticity, neuroimaging and neuromodulation.">
+
+    <meta property="og:url"
+          content="https://neuropsis.org/posters.html">
+
+    <meta property="og:image"
+          content="https://neuropsis.org/images/RC_profile.png">
+
+    <meta property="og:image:alt"
+          content="Remy Cohan">
+
+    <!-- ================= TWITTER ================= -->
+
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="Neuroscience Conference Presentations | Remy Cohan">
+
+    <meta name="twitter:description"
+          content="Conference presentations, abstracts and scientific posters on neuroplasticity, neuroimaging and brain stimulation research.">
+
+    <meta name="twitter:image"
+          content="https://neuropsis.org/images/RC_profile.png">
+
+    <!-- ================= FONTS ================= -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <!-- ================= ICONS ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+
+    <style>
+
+        /* ==================================================
+           COLOUR PALETTE
+           Black, charcoal, champagne and ivory.
+           Consistent with the other Neuropsis research pages.
+           ================================================== */
+
+        :root {
+            --page-background: #151719;
+            --header-background: #000000;
+            --nav-background: #080909;
+            --nav-active: #27292b;
+            --nav-hover: #202326;
+
+            --champagne: #b49b77;
+            --champagne-light: #d8c4a7;
+
+            --paper: #f5f4f0;
+            --text: #2f2f2f;
+            --heading: #202326;
+
+            --link: #354958;
+            --link-hover: #806849;
+
+            --input-background: #ffffff;
+            --input-border: #d1c9bc;
+            --error: #a13e35;
         }
 
-  nav {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 10px 0;
-      background-color: #000;
-      box-shadow: none;
-  }
-  
-  nav a {
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 20px;
-      font-weight: 500;
-  }
-  
-  nav a:hover {
-      color: #d0d0d0;
-  }
+        * {
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.75;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--page-background);
+            min-height: 100vh;
 
-    /* ---- Drawer Sidebar ---- */
-    .sidebar{
-      position:fixed; inset:0 auto 0 0; width:260px; z-index:100;
-      background:var(--sidebar); color:#fff; padding:18px 0;
-      box-shadow:2px 0 10px rgba(0,0,0,.2);
-      transform:translateX(-100%); transition:transform .25s ease;
-    }
-    .sidebar h3,.sidebar a{color:#fff; margin-left:20px}
-    .sidebar h3{margin:10px 0 18px}
-    .sidebar a{
-      display:block; text-decoration:none; padding:10px 0; margin-right:20px;
-      border-radius:4px; transition:background .2s, color .2s;
-    }
-    .sidebar a:hover{background:rgba(255,255,255,.08); color:#e8eef3}
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
 
-    /* Backdrop is revealed only when menu is open, Ima pretend i'm not laughing,juvenile! */
-    .backdrop{
-      position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:90;
-      opacity:0; pointer-events:none; transition:opacity .2s;
-    }
+        button,
+        input {
+            font-family: inherit;
+        }
 
-    /* Open state */
-    body.sidebar-open .sidebar{transform:translateX(0)}
-    body.sidebar-open .backdrop{opacity:1; pointer-events:auto}
-    body.sidebar-open{overflow:hidden}
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--champagne);
+            outline-offset: 3px;
+        }
 
-    /* ---- Page content ---- */
-    main{
-      padding:28px 20px 40px; margin:18px auto;
-      width:min(1100px, 95vw);
-      background:#fff; border-radius:12px; box-shadow:0 3px 15px rgba(0,0,0,.1);
-      display:none; /* revealed after password, yeah, yeah, yeah! */
-    }
-    h1{margin:0 0 18px; font-weight:600}
+        [hidden] {
+            display: none !important;
+        }
 
-    /* ---- Password Gate ---- */
-    #password-gate{ min-height:60vh; display:grid; place-items:center; padding:40px 16px; }
-    .gate-card{
-      width:min(680px, 92vw); background:#fff; border-radius:14px;
-      box-shadow:0 8px 30px rgba(0,0,0,.08); padding:32px 26px 28px; text-align:center;
+        /* ==================================================
+           HEADER
+
+           Touche pas my header/logo settings!
+           Original black Neuropsis logo retained.
+           ================================================== */
+
+        header.logo-header {
+            height: 190px;
+
+            background-image: url("images/Logo_small.png");
+
+            background-size: cover;
+
+            background-position: center 55%;
+
+            background-repeat: no-repeat;
+
+            background-color: var(--header-background);
+
+            position: relative;
+        }
+
+        /* ==================================================
+           NAVIGATION
+
+           Identical labels, order and styling to the
+           other revised Neuropsis research pages.
+           ================================================== */
+
+        nav {
+            position: relative;
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            padding: 18px 16px;
+
+            background-color: var(--nav-background);
+
+            border-top:
+                1px solid rgba(180, 155, 119, 0.12);
+
+            border-bottom:
+                1px solid rgba(180, 155, 119, 0.30);
+        }
+
+        nav a {
+            color: #f1f2f3;
+
+            text-decoration: none;
+
+            padding: 12px 18px;
+
+            border-radius: 5px;
+
+            font-size: 0.90rem;
+
+            font-weight: 500;
+
+            letter-spacing: 0.015em;
+
+            position: relative;
+
+            text-align: center;
+
+            transition:
+                background-color 0.25s ease,
+                color 0.25s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--nav-hover);
+
+            color: var(--champagne-light);
+        }
+
+        nav a.active {
+            background-color: var(--nav-active);
+
+            color: var(--champagne-light);
+        }
+
+        nav a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 15%;
+            right: 15%;
+            bottom: 6px;
+
+            height: 1.5px;
+
+            background: transparent;
+
+            transition: background 0.25s ease;
+        }
+
+        nav a.active::after {
+            background: var(--champagne);
+        }
+
+        @media (hover: hover) {
+
+            nav a:hover::after {
+                background: var(--champagne);
+            }
+
+        }
+
+        /* ==================================================
+           PASSWORD ACCESS
+
+           A restrained ivory panel consistent with
+           the academic appearance of the website.
+           ================================================== */
+
+        #password-gate {
+            display: grid;
+
+            place-items: center;
+
+            padding: 55px 20px 65px;
+        }
+
+        .gate-card {
+            width: 100%;
+
+            max-width: 620px;
+
+            background: var(--paper);
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.50);
+
+            border-radius: 10px;
+
+            padding: 40px 42px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.16),
+                0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .gate-title {
+            font-family:
+                'Libre Baskerville', Georgia, serif;
+
+            font-size: 1.55rem;
+
+            font-weight: 400;
+
+            line-height: 1.5;
+
+            color: var(--heading);
+
+            margin: 0 0 16px;
+        }
+
+        .gate-divider {
+            width: 65px;
+
+            height: 1px;
+
+            margin: 0 auto 22px;
+
+            background: var(--champagne);
+        }
+
+        .gate-description {
+            font-size: 0.92rem;
+
+            line-height: 1.8;
+
+            color: #505050;
+
+            margin: 0 auto 28px;
+
+            max-width: 460px;
+        }
+
+        /* ==================================================
+           ACCESS FORM
+           ================================================== */
+
+        .gate-form {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+
+            max-width: 420px;
+
+            margin: 0 auto;
+
+            text-align: left;
+        }
+
+        .form-field {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .form-field label {
+            font-size: 0.85rem;
+
+            font-weight: 600;
+
+            color: var(--heading);
+        }
+
+        .form-field input {
+            width: 100%;
+
+            min-width: 0;
+
+            padding: 13px 14px;
+
+            font-size: 16px;
+
+            line-height: 1.5;
+
+            color: var(--text);
+
+            background: var(--input-background);
+
+            border: 1px solid var(--input-border);
+
+            border-radius: 5px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .form-field input::placeholder {
+            color: #909090;
+        }
+
+        .form-field input:focus {
+            border-color: var(--champagne);
+
+            outline: none;
+
+            box-shadow:
+                0 0 0 3px rgba(180, 155, 119, 0.15);
+        }
+
+        .gate-actions {
+            margin-top: 5px;
+        }
+
+        .gate-submit {
+            display: block;
+
+            width: 100%;
+
+            padding: 13px 20px;
+
+            color: var(--paper);
+
+            background: #202326;
+
+            border: 1px solid #202326;
+
+            border-radius: 5px;
+
+            font-size: 0.90rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.01em;
+
+            cursor: pointer;
+
+            transition:
+                background-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .gate-submit:hover {
+            background: #34393d;
+
+            color: var(--champagne-light);
+        }
+
+        .gate-submit:active {
+            background: #151719;
+        }
+
+        .error {
+            color: var(--error);
+
+            font-size: 0.85rem;
+
+            line-height: 1.5;
+
+            text-align: center;
+
+            padding: 10px 12px;
+
+            background: #f7ebe8;
+
+            border: 1px solid #e3c6bf;
+
+            border-radius: 4px;
+        }
+
+        /* ==================================================
+           PROTECTED CONTENT
+           Same ivory content area as other research pages.
+           ================================================== */
+
+        main {
+            max-width: 1220px;
+
+            margin: 45px auto;
+
+            padding: 40px 45px 45px;
+
+            background-color: var(--paper);
+
+            border-radius: 10px;
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.40);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.16),
+                0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        main h1 {
+            font-family:
+                'Libre Baskerville', Georgia, serif;
+
+            font-size: 1.85rem;
+
+            font-weight: 400;
+
+            color: var(--heading);
+
+            margin: 0 0 22px;
+
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid var(--champagne);
+
+            letter-spacing: 0.005em;
+
+            line-height: 1.5;
+        }
+
+        main h2 {
+            font-family:
+                'Libre Baskerville', Georgia, serif;
+
+            font-size: 1.35rem;
+
+            font-weight: 400;
+
+            color: var(--heading);
+
+            line-height: 1.6;
+
+            margin: 0 0 22px;
+        }
+
+        main p {
+            line-height: 1.75;
+        }
+
+        .page-intro {
+            color: #505050;
+
+            margin: 0 0 32px;
+        }
+
+        /* ==================================================
+           CONFERENCE PRESENTATION SECTIONS
+           ================================================== */
+
+        .presentation-section {
+            margin-top: 30px;
+        }
+
+        .presentation-section + .presentation-section {
+            margin-top: 42px;
+
+            padding-top: 32px;
+
+            border-top: 1px solid var(--champagne);
+        }
+
+        .conference-name {
+            color: #765f40;
+
+            font-size: 0.84rem;
+
+            font-weight: 600;
+
+            letter-spacing: 0.025em;
+
+            margin: 0 0 10px;
+        }
+
+        /* ==================================================
+           PDF VIEWER
+
+           Retain the original poster and native PDF controls.
+           ================================================== */
+
+        .pdf-wrapper {
+            width: 100%;
+
+            max-width: 1100px;
+
+            margin: 24px auto 15px;
+
+            background-color: #ffffff;
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.45);
+
+            border-radius: 5px;
+
+            overflow: hidden;
+        }
+
+        .pdf-viewer {
+            display: block;
+
+            width: 100%;
+
+            height: 80vh;
+
+            min-height: 450px;
+
+            max-height: 1050px;
+
+            border: none;
+
+            background-color: #ffffff;
+        }
+
+        .pdf-fallback {
+            padding: 25px;
+
+            text-align: center;
+
+            color: #555555;
+        }
+
+        .pdf-actions {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+
+            gap: 12px 24px;
+
+            margin: 15px 0 28px;
+        }
+
+        /* ==================================================
+           PDF AND PUBLICATION LINKS
+           ================================================== */
+
+        .document-link,
+        .document-link:visited,
+        .publication-link,
+        .publication-link:visited {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: var(--link);
+
+            text-decoration: none;
+
+            font-size: 0.90rem;
+
+            font-weight: 600;
+
+            transition: color 0.2s ease;
+        }
+
+        .document-link i,
+        .publication-link i {
+            opacity: 0.85;
+
+            flex-shrink: 0;
+        }
+
+        .document-link:hover,
+        .publication-link:hover {
+            color: var(--link-hover);
+        }
+
+        /* ==================================================
+           RELATED PUBLICATION
+           ================================================== */
+
+        .publication {
+            margin-top: 26px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid
+                rgba(180, 155, 119, 0.40);
+        }
+
+        .publication p {
+            margin: 0 0 10px;
+        }
+
+        /* ==================================================
+           TABLET
+           ================================================== */
+
+        @media (max-width: 1300px) {
+
+            main {
+                margin: 40px 35px;
+            }
+
+        }
+
+        @media (max-width: 1050px) {
+
+            main {
+                margin: 35px 25px;
+
+                padding: 35px;
+            }
+
+            nav {
+                gap: 8px;
+            }
+
+            nav a {
+                padding: 11px 14px;
+            }
+
+        }
+
+        /* ==================================================
+           MOBILE
+           ================================================== */
+
+        @media (max-width: 768px) {
+
+            header.logo-header {
+                height: 150px;
+
+                background-size: contain;
+
+                background-position: center;
+            }
+
+            nav {
+                padding: 13px 10px;
+
+                gap: 6px;
+            }
+
+            nav a {
+                padding: 10px 12px;
+
+                font-size: 0.82rem;
+            }
+
+            #password-gate {
+                padding: 35px 16px 45px;
+            }
+
+            .gate-card {
+                padding: 32px 26px;
+
+                border-radius: 8px;
+            }
+
+            .gate-title {
+                font-size: 1.35rem;
+            }
+
+            .gate-description {
+                font-size: 0.90rem;
+            }
+
+            main {
+                margin: 25px 16px;
+
+                padding: 28px 24px;
+
+                border-radius: 8px;
+            }
+
+            main h1 {
+                font-size: 1.5rem;
+
+                margin-bottom: 20px;
+
+                padding-bottom: 12px;
+            }
+
+            main h2 {
+                font-size: 1.20rem;
+
+                margin-bottom: 18px;
+            }
+
+            .pdf-viewer {
+                height: 65vh;
+
+                min-height: 350px;
+            }
+
+            .presentation-section + .presentation-section {
+                margin-top: 32px;
+
+                padding-top: 25px;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            body {
+                font-size: 0.90rem;
+            }
+
+            header.logo-header {
+                height: 125px;
+            }
+
+            nav a {
+                font-size: 0.80rem;
+
+                padding: 9px 10px;
+            }
+
+            #password-gate {
+                padding: 25px 12px 40px;
+            }
+
+            .gate-card {
+                padding: 28px 20px;
+            }
+
+            .gate-title {
+                font-size: 1.25rem;
+            }
+
+            .gate-description {
+                margin-bottom: 24px;
+            }
+
+            main {
+                margin: 20px 12px;
+
+                padding: 24px 20px;
+            }
+
+            main h1 {
+                font-size: 1.35rem;
+            }
+
+            main h2 {
+                font-size: 1.10rem;
+            }
+
+            .pdf-viewer {
+                height: 60vh;
+
+                min-height: 300px;
+            }
+
+            .document-link,
+            .publication-link {
+                font-size: 0.85rem;
+            }
+
+        }
+
+        /* Accessibility: reduced motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            nav a,
+            nav a::after,
+            .form-field input,
+            .gate-submit,
+            .document-link,
+            .publication-link {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+    <!-- ================= STRUCTURED DATA ================= -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://neuropsis.org/posters.html#webpage",
+          "name": "Conference Presentations, Abstracts & Posters | Remy Cohan",
+          "url": "https://neuropsis.org/posters.html",
+          "description": "A collection of scientific conference presentations, research abstracts and posters by Remy Cohan on neuroscience, neuroplasticity, neuroimaging and neuromodulation.",
+          "inLanguage": "en-CA",
+          "isAccessibleForFree": true,
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://neuropsis.org/#website",
+            "name": "Neuropsis",
+            "url": "https://neuropsis.org/"
+          },
+          "author": {
+            "@id": "https://neuropsis.org/#person"
+          },
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Neuroscience"
+            },
+            {
+              "@type": "Thing",
+              "name": "Neuroplasticity"
+            },
+            {
+              "@type": "Thing",
+              "name": "Neuroimaging"
+            },
+            {
+              "@type": "Thing",
+              "name": "Neuromodulation"
+            },
+            {
+              "@type": "Thing",
+              "name": "Theta Burst Stimulation"
+            },
+            {
+              "@type": "Thing",
+              "name": "Resting-State Functional Connectivity"
+            }
+          ],
+          "breadcrumb": {
+            "@id": "https://neuropsis.org/posters.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://neuropsis.org/#person",
+          "name": "Remy Cohan",
+          "alternateName": "Rémy Cohan",
+          "jobTitle": "Neuroscientist",
+          "url": "https://neuropsis.org/",
+          "image": "https://neuropsis.org/images/RC_profile.png",
+          "sameAs": [
+            "https://orcid.org/0000-0002-1579-3846",
+            "https://scholar.google.com/citations?user=PT1uHAMAAAAJ",
+            "https://github.com/CohanR",
+            "https://twitter.com/remycohan",
+            "https://strokesciences.com/"
+          ],
+          "knowsAbout": [
+            "Neuroscience",
+            "Neuroplasticity",
+            "Neuroimaging",
+            "Neuromodulation",
+            "Transcranial Magnetic Stimulation",
+            "Theta Burst Stimulation",
+            "Functional Magnetic Resonance Imaging",
+            "Resting-State Functional Connectivity",
+            "Computational Neuroscience",
+            "Clinical Neuroscience"
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://neuropsis.org/posters.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuropsis.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Conference Presentations",
+              "item": "https://neuropsis.org/posters.html"
+            }
+          ]
+        }
+      ]
     }
-    .gate-title{ font-size:1.25rem; font-weight:600; line-height:1.4; margin:0 0 14px; }
-    .gate-title span{ display:block; } /* forces two tidy lines */
-    .gate-form{ display:grid; gap:12px; justify-items:center; margin-top:8px; }
-    .gate-form input{
-      width:min(420px, 92%); padding:12px 14px; font-size:16px;
-      border:1px solid #ccd6dd; border-radius:8px; outline:none;
-    }
-    .gate-form input:focus{ border-color:var(--brand); }
-    .gate-actions{ margin-top:6px; }
-    .gate-actions button{
-      padding:10px 20px; background:var(--brand); color:#fff; border:none;
-      border-radius:8px; font-size:16px; cursor:pointer;
-    }
-    .gate-actions button:hover{ background:#1b4f72; }
-    .error{ color:#c0392b; margin-top:6px; display:none; font-size:.95rem; }
-  </style>
+    </script>
+
 </head>
+
 <body>
-  <header>
-    <header class="logo-header"></header>
-  </header>
 
-  <nav class="topnav">
-    <a href="index.html">Home</a>
-    <a href="Projects.html">Current Projects</a>
-    <a href="nifti_viewer.html">Interactive MRI Viewer</a>
-    <a href="simulations_ml.html">Simulation and ML</a>
-    <a href="plots.html">Statistics and Plotting in Python & R</a>
-    <a href="neuro_analysis.html">Neuroimaging Analysis Scripts</a>
-  </nav>
+    <!-- ==================================================
+         HEADER
+         Original Neuropsis logo.
+         ================================================== -->
 
-  <!-- Drawer + Backdrop -->
-  <aside class="sidebar" id="sidebar">
-    <h3>Quick Links</h3>
-    <a href="#">Link 1</a>
-    <a href="#">Link 2</a>
-    <a href="#">Link 3</a>
-  </aside>
-  <div class="backdrop" id="backdrop"></div>
+    <header class="logo-header"
+            aria-label="Neuropsis">
+    </header>
 
-  <!-- Password Gate -->
-  <section id="password-gate">
-    <div class="gate-card">
-      <div class="gate-title">
-        <span>If I gave you a password at a conference,</span>
-        <span>enter it below to access slides or posters.</span>
-        <span>Please also enter your institution email.</span>
-      </div>
-      <form class="gate-form" onsubmit="event.preventDefault(); checkGate();">
-        <input type="email" id="email-input" placeholder="Enter your e-mail" autocomplete="email" required />
-        <input type="password" id="password-input" placeholder="Enter password" autocomplete="current-password" required />
-        <div class="gate-actions"><button type="submit">Submit</button></div>
-        <div class="error" id="error-message">Incorrect password. Please try again.</div>
-      </form>
-    </div>
-  </section>
+    <!-- ==================================================
+         NAVIGATION
 
-  <!-- Protected content -->
-  <main id="protected-content">
-    <h1>Abstracts & Posters</h1>
-    <p>Below are some of my abstracts and posters:</p>
-  
-    <h2>Canadian Association for Neuroscience (2022) | Theta Burst Stimulation and Resting State Functional Connectivity</h2>
-  
-    <!-- PDF Viewer -->
-    <div style="margin-top:16px;">
-      <object 
-        data="PDFs/CAN2022_RC .pdf#toolbar=1&navpanes=1&scrollbar=1&zoom=page-width"
-        type="application/pdf"
-        style="width:100%;height:80vh;border:0;">
-        <iframe 
-          src="PDFs/CAN2022_RC.pdf#toolbar=1&navpanes=1&scrollbar=1&zoom=page-width"
-          style="width:100%;height:80vh;border:0;"></iframe>
-      </object>
-      <p>If the PDF doesn’t load, 
-        <a href="PDFs/CAN2022_RC .pdf" target="_blank" rel="noopener">open it in a new tab</a>.
-      </p>
-    </div>
-  
-    <p>The paper has been published, check it out here:</p>
-    <a href="https://pubmed.ncbi.nlm.nih.gov/37062900/" target="_blank" rel="noopener">View the paper</a>
-  </main>
+         Same menu names and order as the Projects,
+         Simulation, Statistics and Neuroimaging pages.
+         ================================================== -->
 
+    <nav aria-label="Main navigation">
 
-  <script>
-    // ----- Config -----
-    const CORRECT_PASSWORD = "Remy2022";   // change this
-    const ACCESS_KEY = "poster_gate_ok";    // session key
+        <a href="index.html">
+            Home
+        </a>
 
-    // Restore access if already unlocked in this tab
-    (function restore(){
-      if (sessionStorage.getItem(ACCESS_KEY) === "1") showProtected();
-    })();
+        <a href="Projects.html">
+            Current Projects
+        </a>
 
-    function checkGate(){
-      const email = document.getElementById("email-input").value.trim();
-      const pwd   = document.getElementById("password-input").value;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return showError("Please enter a valid e-mail address.");
-      }
-      if (pwd === CORRECT_PASSWORD){
-        sessionStorage.setItem(ACCESS_KEY, "1");
-        sessionStorage.setItem("poster_email", email);
-        showProtected();
-      } else {
-        showError("Incorrect password. Please try again.");
-      }
-    }
+        <a href="nifti_viewer.html">
+            Interactive MRI Viewer
+        </a>
 
-    function showProtected(){
-      document.getElementById("password-gate").style.display = "none";
-      document.getElementById("protected-content").style.display = "block";
-    }
-    function showError(msg){
-      const el = document.getElementById("error-message");
-      el.textContent = msg; el.style.display = "block";
-    }
+        <a href="neuroanatomy_brain_dissection.html">
+            Neuroanatomy
+        </a>
 
-    // ----- Drawer logic -----
-    const backdrop = document.getElementById("backdrop");
-    function toggleSidebar(){
-      document.body.classList.toggle("sidebar-open");
-    }
-    backdrop.addEventListener("click", () => document.body.classList.remove("sidebar-open"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") document.body.classList.remove("sidebar-open");
-    });
-  </script>
+        <a href="simulations_ml.html">
+            Simulation and ML
+        </a>
+
+        <a href="plots.html">
+            Statistics &amp; Plotting
+        </a>
+
+        <a href="neuro_analysis.html">
+            Neuroimaging Analysis Scripts
+        </a>
+
+        <a href="posters.html"
+           class="active"
+           aria-current="page">
+
+            Conference Presentations
+
+        </a>
+
+    </nav>
+
+    <!-- ==================================================
+         PASSWORD GATE
+         ================================================== -->
+
+    <section id="password-gate"
+             aria-labelledby="gate-heading">
+
+        <div class="gate-card">
+
+            <h1 class="gate-title"
+                id="gate-heading">
+
+                Conference Presentations
+
+            </h1>
+
+            <div class="gate-divider"
+                 aria-hidden="true">
+            </div>
+
+            <p class="gate-description">
+
+                If I gave you a password at a conference,
+                enter it below to access my slides or posters.
+                Please also enter your institutional email address.
+
+            </p>
+
+            <form class="gate-form"
+                  id="access-form">
+
+                <!-- Institutional email -->
+
+                <div class="form-field">
+
+                    <label for="email-input">
+                        Institutional email
+                    </label>
+
+                    <input type="email"
+                           id="email-input"
+                           name="email"
+                           placeholder="name@institution.edu"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-field">
+
+                    <label for="password-input">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password-input"
+                           name="password"
+                           placeholder="Enter password"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+                <!-- Submit -->
+
+                <div class="gate-actions">
+
+                    <button type="submit"
+                            class="gate-submit">
+
+                        Access Presentations
+
+                    </button>
+
+                </div>
+
+                <!-- Validation message -->
+
+                <div class="error"
+                     id="error-message"
+                     role="alert"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================================
+         CONFERENCE PRESENTATIONS
+
+         Displayed after successful password entry.
+         ================================================== -->
+
+    <main id="protected-content"
+          hidden>
+
+        <h1>Abstracts &amp; Posters</h1>
+
+        <p class="page-intro">
+
+            Below are some of my abstracts and posters:
+
+        </p>
+
+        <!-- ==============================================
+             CANADIAN ASSOCIATION FOR NEUROSCIENCE 2022
+             ============================================== -->
+
+        <section class="presentation-section"
+                 id="can-2022">
+
+            <p class="conference-name">
+
+                Canadian Association for Neuroscience (2022)
+
+            </p>
+
+            <h2>
+
+                Theta Burst Stimulation and Resting-State
+                Functional Connectivity
+
+            </h2>
+
+            <!-- ==========================================
+                 PDF VIEWER
+
+                 The PDF is loaded only after the password
+                 has been entered successfully.
+                 ========================================== -->
+
+            <div class="pdf-wrapper"
+                 id="can2022-pdf">
+            </div>
+
+            <!-- Open PDF separately -->
+
+            <div class="pdf-actions">
+
+                <a href="PDFs/CAN2022_RC%20.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="document-link">
+
+                    <i class="fas fa-file-pdf"
+                       aria-hidden="true"></i>
+
+                    Open Poster in a New Tab
+
+                </a>
+
+            </div>
+
+            <!-- ==========================================
+                 RELATED PUBLISHED PAPER
+                 ========================================== -->
+
+            <div class="publication">
+
+                <p>
+
+                    The paper has been published.
+                    You can access it here:
+
+                </p>
+
+                <a href="https://pubmed.ncbi.nlm.nih.gov/37062900/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="publication-link">
+
+                    <i class="fas fa-book-open"
+                       aria-hidden="true"></i>
+
+                    View the Paper on PubMed
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================================================
+         PASSWORD ACCESS FUNCTIONALITY
+
+         Original password and session-based access retained.
+         ================================================== -->
+
+    <script>
+
+        // ----- Configuration -----
+
+        const CORRECT_PASSWORD = "Remy2022";
+
+        const ACCESS_KEY = "poster_gate_ok";
+
+        const EMAIL_KEY = "poster_email";
+
+        /*
+           Original PDF filenames retained.
+
+           The primary filename contains a space
+           before the .pdf extension.
+
+           %20 is the URL-encoded representation
+           of that space.
+        */
+
+        const PRIMARY_PDF =
+            "PDFs/CAN2022_RC%20.pdf";
+
+        const FALLBACK_PDF =
+            "PDFs/CAN2022_RC.pdf";
+
+        const PDF_OPTIONS =
+            "#toolbar=1&navpanes=1&scrollbar=1&zoom=page-width";
+
+        const accessForm =
+            document.getElementById("access-form");
+
+        const emailInput =
+            document.getElementById("email-input");
+
+        const passwordInput =
+            document.getElementById("password-input");
+
+        const errorMessage =
+            document.getElementById("error-message");
+
+        const passwordGate =
+            document.getElementById("password-gate");
+
+        const protectedContent =
+            document.getElementById("protected-content");
+
+        let posterLoaded = false;
+
+        /* ==================================================
+           LOAD THE PDF
+
+           Avoid loading the embedded poster before
+           the access form has been completed.
+           ================================================== */
+
+        function loadPoster() {
+
+            if (posterLoaded) {
+
+                return;
+
+            }
+
+            const container =
+                document.getElementById("can2022-pdf");
+
+            const pdfObject =
+                document.createElement("object");
+
+            pdfObject.setAttribute(
+                "type",
+                "application/pdf"
+            );
+
+            pdfObject.setAttribute(
+                "data",
+                PRIMARY_PDF + PDF_OPTIONS
+            );
+
+            pdfObject.setAttribute(
+                "aria-label",
+                "Canadian Association for Neuroscience 2022 research poster"
+            );
+
+            pdfObject.className = "pdf-viewer";
+
+            // Fallback PDF viewer
+
+            const fallback =
+                document.createElement("iframe");
+
+            fallback.src =
+                FALLBACK_PDF + PDF_OPTIONS;
+
+            fallback.title =
+                "Canadian Association for Neuroscience 2022 conference poster";
+
+            fallback.className =
+                "pdf-viewer";
+
+            pdfObject.appendChild(fallback);
+
+            container.replaceChildren(pdfObject);
+
+            posterLoaded = true;
+
+        }
+
+        /* ==================================================
+           SHOW CONFERENCE PRESENTATIONS
+           ================================================== */
+
+        function showProtected() {
+
+            passwordGate.hidden = true;
+
+            protectedContent.hidden = false;
+
+            passwordInput.value = "";
+
+            errorMessage.hidden = true;
+
+            loadPoster();
+
+        }
+
+        /* ==================================================
+           ERROR MESSAGE
+           ================================================== */
+
+        function showError(message) {
+
+            errorMessage.textContent = message;
+
+            errorMessage.hidden = false;
+
+        }
+
+        /* ==================================================
+           CHECK EMAIL AND PASSWORD
+           ================================================== */
+
+        function checkGate() {
+
+            const email =
+                emailInput.value.trim();
+
+            const password =
+                passwordInput.value;
+
+            errorMessage.hidden = true;
+
+            // Validate email format
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+                showError(
+                    "Please enter a valid email address."
+                );
+
+                emailInput.focus();
+
+                return;
+
+            }
+
+            // Check the original conference password
+
+            if (password !== CORRECT_PASSWORD) {
+
+                showError(
+                    "Incorrect password. Please try again."
+                );
+
+                passwordInput.value = "";
+
+                passwordInput.focus();
+
+                return;
+
+            }
+
+            /*
+               Preserve access in the current browser tab
+               using the original sessionStorage mechanism.
+
+               If browser storage is unavailable, allow
+               access for the current page without persistence.
+            */
+
+            try {
+
+                sessionStorage.setItem(
+                    ACCESS_KEY,
+                    "1"
+                );
+
+                sessionStorage.setItem(
+                    EMAIL_KEY,
+                    email
+                );
+
+            } catch (error) {
+
+                console.warn(
+                    "Session storage is unavailable."
+                );
+
+            }
+
+            showProtected();
+
+        }
+
+        /* ==================================================
+           FORM SUBMISSION
+           ================================================== */
+
+        accessForm.addEventListener(
+            "submit",
+
+            function(event) {
+
+                event.preventDefault();
+
+                checkGate();
+
+            }
+        );
+
+        /* Clear old validation messages when typing */
+
+        [emailInput, passwordInput].forEach(
+
+            function(input) {
+
+                input.addEventListener(
+                    "input",
+
+                    function() {
+
+                        errorMessage.hidden = true;
+
+                    }
+                );
+
+            }
+
+        );
+
+        /* ==================================================
+           RESTORE ACCESS
+
+           Keep the page unlocked if the visitor has already
+           entered the correct password in this browser tab.
+           ================================================== */
+
+        (function restoreAccess() {
+
+            try {
+
+                if (
+                    sessionStorage.getItem(ACCESS_KEY) === "1"
+                ) {
+
+                    showProtected();
+
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Session access could not be restored."
+                );
+
+            }
+
+        })();
+
+    </script>
+
 </body>
+
 </html>
