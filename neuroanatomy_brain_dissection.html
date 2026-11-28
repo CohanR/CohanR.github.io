@@ -1,67 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Interactive neuroanatomy brain dissection quiz using sagittal, axial and coronal labelled ovine brain images and corresponding ex vivo T1, T2, and proton density MRI images.">
 
-    <link rel="canonical" href="https://neuropsis.org/neuroanatomy_brain_dissection.html">
+    <!-- ================= SEO ================= -->
 
     <title>Neuroanatomy: Brain Dissection | Ovine Brain Anatomy Quiz | Remy Cohan</title>
-    
-    <!-- Scholarly / citation metadata -->
-    <meta name="author" content="Remy Cohan">
-    <meta name="citation_title" content="Neuroanatomy: Brain Dissection">
-    <meta name="citation_author" content="Cohan, Remy">
-    <meta name="citation_publication_date" content="2026">
-    <meta name="citation_online_date" content="2026">
-    <meta name="citation_language" content="en">
-    <meta name="citation_keywords" content="neuroanatomy; brain dissection; ex vivo MRI; T1 MRI; proton density MRI; anatomy quiz; brain dissection; neuroanatomy; lab; ovine brain; sheep brain; Proton density; T1; nifti; MD; PhD">
-    <meta name="citation_abstract" content="This teaching page uses labelled still images from a dissected sheep, or ovine, brain and corresponding ex vivo MRI images from the same specimen. The page includes an interactive neuroanatomy quiz and downloadable teaching materials.">
-    <meta name="citation_fulltext_html_url" content="https://neuropsis.org/neuroanatomy_brain_dissection.html">
-    <meta name="citation_pdf_url" content="https://neuropsis.org/images/sheep_brain_teaching_slides.pdf">
-    
-    <meta name="DC.title" content="Neuroanatomy: Brain Dissection | Ovine Brain Anatomy Quiz">
-    <meta name="DC.creator" content="Remy Cohan">
-    <meta name="DC.date" content="2026">
-    <meta name="DC.language" content="en">
-    <meta name="DC.rights" content="© Remy Cohan. Open access under CC BY 4.0 with author attribution.">
 
-    <meta property="og:title" content="Sheep (Ovine) Brain Anatomy Quiz | Remy Cohan">
-    <meta property="og:description" content="Interactive ovine brain anatomy quiz using MRI and dissected brain images.">
-    <meta property="og:image" content="https://neuropsis.org/images/q3_Neuro_RemyC_CohanR.png">
-    <meta property="og:url" content="https://neuropsis.org/neuroanatomy_brain_dissection.html">
+    <link rel="canonical"
+          href="https://neuropsis.org/neuroanatomy_brain_dissection.html">
+
+    <meta name="description"
+          content="Interactive neuroanatomy and brain dissection quiz by Remy Cohan featuring 30 anatomical questions, labelled ovine brain specimens, corresponding ex vivo T1, T2 and proton density MRI, and downloadable neuroanatomy teaching materials.">
+
+    <meta name="keywords"
+          content="Remy Cohan, Rémy Cohan, Neuropsis, neuroanatomy, brain dissection, neuroanatomy quiz, sheep brain anatomy, ovine brain anatomy, Ovis aries, anatomical MRI, ex vivo MRI, brain anatomy quiz, T1 MRI, T2 MRI, proton density MRI, NIfTI, neuroscience education, medical education, gross neuroanatomy, neuroradiology, brain dissection laboratory, cerebral anatomy, clinical neuroscience, MD, PhD">
+
+    <meta name="author" content="Remy Cohan">
+
+    <meta name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <meta name="theme-color" content="#15232f">
+
+    <!-- ================= SCHOLARLY METADATA ================= -->
+
+    <meta name="citation_title"
+          content="Neuroanatomy: Brain Dissection">
+
+    <meta name="citation_author"
+          content="Cohan, Remy">
+
+    <meta name="citation_publication_date"
+          content="2026">
+
+    <meta name="citation_online_date"
+          content="2026">
+
+    <meta name="citation_language"
+          content="en">
+
+    <meta name="citation_keywords"
+          content="neuroanatomy; brain dissection; ex vivo MRI; T1 MRI; T2 MRI; proton density MRI; anatomy quiz; ovine brain; sheep brain; NIfTI; MD; PhD">
+
+    <meta name="citation_abstract"
+          content="This teaching page uses labelled still images from a dissected sheep, or ovine, brain and corresponding ex vivo MRI images from the same specimen. The page includes an interactive 30-question neuroanatomy quiz and downloadable teaching materials.">
+
+    <meta name="citation_fulltext_html_url"
+          content="https://neuropsis.org/neuroanatomy_brain_dissection.html">
+
+    <meta name="citation_pdf_url"
+          content="https://neuropsis.org/images/sheep_brain_teaching_slides.pdf">
+
+    <!-- ================= DUBLIN CORE ================= -->
+
+    <meta name="DC.title"
+          content="Neuroanatomy: Brain Dissection | Ovine Brain Anatomy Quiz">
+
+    <meta name="DC.creator"
+          content="Remy Cohan">
+
+    <meta name="DC.date"
+          content="2026">
+
+    <meta name="DC.language"
+          content="en">
+
+    <meta name="DC.rights"
+          content="© Remy Cohan. Open access under CC BY 4.0 with author attribution.">
+
+    <!-- ================= OPEN GRAPH ================= -->
+
     <meta property="og:type" content="website">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Neuroanatomy (Brain dissection and anatomical MRI) | Remy Cohan">
-    <meta name="twitter:description" content="Interactive sheep brain anatomy quiz using MRI and dissected brain images.">
-    <meta name="twitter:image" content="https://neuropsis.org/images/q1_Neuro_RemyC_CohanR.png">
+    <meta property="og:site_name" content="Neuropsis">
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <meta property="og:title"
+          content="Sheep (Ovine) Brain Anatomy Quiz | Remy Cohan">
+
+    <meta property="og:description"
+          content="Explore neuroanatomy through an interactive 30-question brain dissection quiz using gross anatomical specimens and corresponding ex vivo MRI images.">
+
+    <meta property="og:image"
+          content="https://neuropsis.org/images/q3_Neuro_RemyC_CohanR.png">
+
+    <meta property="og:image:alt"
+          content="Ovine brain dissection and corresponding anatomical MRI images">
+
+    <meta property="og:url"
+          content="https://neuropsis.org/neuroanatomy_brain_dissection.html">
+
+    <!-- ================= TWITTER ================= -->
+
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="Neuroanatomy: Brain Dissection and Anatomical MRI | Remy Cohan">
+
+    <meta name="twitter:description"
+          content="Interactive sheep brain anatomy quiz using ex vivo MRI and dissected brain images.">
+
+    <meta name="twitter:image"
+          content="https://neuropsis.org/images/q1_Neuro_RemyC_CohanR.png">
+
+    <!-- ================= FONTS ================= -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <!-- ================= ICONS ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
     <style>
+
+        /* ==================================================
+           COLOUR PALETTE
+           Deep navy, champagne and ivory.
+           Match the original Neuropsis homepage.
+           ================================================== */
+
+        :root {
+            --page-background: #15232f;
+            --nav-background: #101b25;
+            --nav-active: #263746;
+            --nav-hover: #223240;
+
+            --champagne: #b49b77;
+            --champagne-light: #d8c4a7;
+            --champagne-dark: #806849;
+
+            --paper: #f5f4f0;
+            --card: #ffffff;
+
+            --text: #2f2f2f;
+            --heading: #15232f;
+            --muted: #626970;
+            --border: #ded9cf;
+
+            --link: #354958;
+            --link-hover: #806849;
+
+            --correct: #246740;
+            --correct-background: #edf6ef;
+            --correct-border: #8bb89a;
+
+            --incorrect: #9f3535;
+            --incorrect-background: #fbefed;
+            --incorrect-border: #ce9690;
+
+            --nav-height: 78px;
+            --quiz-controls-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         html {
             scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
+            font-family: 'Inter', Arial, sans-serif;
             margin: 0;
-            color: #2f2f2f;
-            background: #eef2f7;
-            line-height: 1.65;
+            padding: 0;
+            color: var(--text);
+            background: var(--page-background);
+            font-size: 0.95rem;
+            line-height: 1.75;
+
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--champagne);
+            outline-offset: 3px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* ==================================================
+           HEADER
+           Touche pas s'il te plaît!
+           Original neuroanatomy header image retained.
+           ================================================== */
+
         header {
-            background: url('images/Header_image_RC_Neuropsis4.png') no-repeat center center;
+            background: url('images/Header_image_RC_Neuropsis4.png')
+                        no-repeat center center;
+
             background-size: cover;
+            background-color: var(--page-background);
+
             text-align: center;
             padding: 5rem 1rem;
             position: relative;
-            font-family: 'Raleway', sans-serif;
+            isolation: isolate;
+
+            font-family: 'Libre Baskerville', Georgia, serif;
         }
 
         header::before {
@@ -75,1007 +234,2531 @@
         header h1 {
             position: relative;
             z-index: 1;
-            color: white;
-            font-size: 3rem;
+
+            color: #ffffff;
+            font-size: 2.75rem;
+            font-weight: 400;
+
             margin: 0;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.025em;
+            line-height: 1.5;
+
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
 
+        /* ==================================================
+           NAVIGATION
+           Identical menu names and order to other pages.
+           ================================================== */
+
         nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 16px;
-            padding: 18px 0;
-            background-color: #202a31;
-            position: sticky;
-            top: 0;
-            z-index: 10;
+
+            gap: 12px;
+            padding: 18px 16px;
+
+            background-color: var(--nav-background);
+
+            border-top:
+                1px solid rgba(180, 155, 119, 0.12);
+
+            border-bottom:
+                1px solid rgba(180, 155, 119, 0.30);
         }
 
         nav a {
-            color: white;
+            color: #f1f2f3;
             text-decoration: none;
-            padding: 12px 22px;
-            border-radius: 6px;
-            font-size: 0.95rem;
+
+            padding: 12px 18px;
+            border-radius: 5px;
+
+            font-size: 0.90rem;
             font-weight: 500;
-            letter-spacing: 0.02em;
-            transition: background-color 0.25s ease;
+            letter-spacing: 0.015em;
+
             position: relative;
             text-align: center;
-            min-width: 120px;
+
+            transition:
+                background-color 0.25s ease,
+                color 0.25s ease;
         }
 
         nav a:hover {
-            background-color: #35434d;
+            background-color: var(--nav-hover);
+            color: var(--champagne-light);
         }
 
         nav a.active {
-            background-color: #111820;
+            background-color: var(--nav-active);
+            color: var(--champagne-light);
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+
+            left: 15%;
+            right: 15%;
+            bottom: 6px;
+
+            height: 1.5px;
+
+            background: transparent;
+
+            transition: background 0.25s ease;
+        }
+
+        nav a.active::after {
+            background: var(--champagne);
         }
 
         @media (hover: hover) {
-            nav a::after {
-                content: "";
-                position: absolute;
-                left: 15%;
-                right: 15%;
-                bottom: 6px;
-                height: 2px;
-                background: transparent;
-                transition: background 0.25s ease;
-            }
-
-            nav a:hover::after,
-            nav a.active::after {
-                background: #ffffff;
+            nav a:hover::after {
+                background: var(--champagne);
             }
         }
+
+        /* ==================================================
+           MAIN CONTENT
+           Ivory academic teaching area.
+           ================================================== */
 
         main {
-            max-width: 980px;
-            margin: 50px auto;
-            background: #ffffff;
-            padding: 50px 45px;
-            border-radius: 12px;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            max-width: 1220px;
+
+            margin: 45px auto;
+            padding: 40px 45px 45px;
+
+            background: var(--paper);
+
+            border-radius: 10px;
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.40);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.16),
+                0 2px 6px rgba(0, 0, 0, 0.06);
         }
 
-        h2, h3 {
-            font-family: 'Raleway', sans-serif;
-            font-weight: 700;
+        h2,
+        h3 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-weight: 400;
+            color: var(--heading);
         }
 
-        h2 {
-            border-bottom: 2px solid #3a4750;
-            padding-bottom: 10px;
-            margin-top: 0;
+        main > h2 {
+            font-size: 1.85rem;
+            line-height: 1.5;
+
+            margin: 0 0 24px;
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid var(--champagne);
         }
+
+        h3 {
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+
+        main p {
+            line-height: 1.75;
+        }
+
+        main strong {
+            font-weight: 600;
+        }
+
+        main a:not(.download-card):not(.question-link) {
+            color: var(--link);
+            text-decoration-color: var(--champagne);
+            text-underline-offset: 3px;
+        }
+
+        main a:not(.download-card):not(.question-link):hover {
+            color: var(--link-hover);
+        }
+
+        /* ==================================================
+           INTRODUCTION AND METHODS
+           ================================================== */
+
+        .introduction p {
+            margin: 0 0 16px;
+        }
+
+        .methods-heading {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.20rem;
+
+            margin: 30px 0 14px;
+        }
+
+        .acknowledgements {
+            margin-top: 26px;
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(180, 155, 119, 0.40);
+        }
+
+        .small-note {
+            font-size: 0.85rem;
+            line-height: 1.75;
+            color: var(--muted);
+        }
+
+        /* ==================================================
+           INSTRUCTIONAL PANELS
+           Restrained champagne rather than blue-grey.
+           ================================================== */
 
         .notice-box {
-            background: #f4f6f9;
-            border-left: 5px solid #3a4750;
+            background: #eeebe4;
+
+            border: 1px solid #ded6c8;
+            border-left: 4px solid var(--champagne);
+
             padding: 18px 20px;
-            border-radius: 8px;
-            margin: 25px 0 25px;
+            border-radius: 5px;
+
+            margin: 24px 0;
+
+            font-size: 0.90rem;
+            line-height: 1.75;
         }
 
         .notice-box strong {
-            color: #2b353d;
+            color: #594a36;
         }
+
+        /* ==================================================
+           QUESTION JUMP LINKS
+           Compact, consistent question navigation.
+           ================================================== */
 
         .top-links {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(48px, 1fr));
+
+            gap: 8px;
+
+            margin: 24px 0 28px;
+        }
+
+        .top-links .question-link {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 20px 0 30px;
-        }
+            align-items: center;
+            justify-content: center;
 
-        .top-links a {
-            color: #ffffff;
-            background: #3a4750;
+            min-height: 38px;
+
+            padding: 7px 8px;
+
+            background: #ffffff;
+            color: var(--heading);
+
+            border: 1px solid #d4cec3;
+            border-radius: 4px;
+
             text-decoration: none;
-            border-radius: 999px;
-            padding: 8px 14px;
-            font-size: 0.9rem;
-            font-weight: 700;
+
+            font-size: 0.80rem;
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
         }
 
-        .top-links a:hover {
-            background: #5f6874;
+        .top-links .question-link:hover {
+            background: #eae3d7;
+            border-color: var(--champagne);
         }
+
+        .top-links .question-link.answered {
+            background: var(--nav-active);
+            color: #ffffff;
+            border-color: var(--nav-active);
+        }
+
+        .top-links .question-link.answered:hover {
+            background: var(--nav-hover);
+            color: var(--champagne-light);
+        }
+
+        /* ==================================================
+           STICKY QUIZ CONTROLS
+
+           Navigation height is measured dynamically.
+           Avoid overlap when the menu wraps onto two rows.
+           ================================================== */
 
         .quiz-controls {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+
+            gap: 14px;
+
             align-items: center;
             justify-content: space-between;
-            margin: 25px 0;
+
+            margin: 25px 0 30px;
             padding: 16px 18px;
-            background: #f7f8fa;
-            border: 1px solid #d9dee6;
-            border-radius: 10px;
+
+            background: var(--paper);
+
+            border: 1px solid #d4cec3;
+            border-radius: 6px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
             position: sticky;
-            top: 78px;
-            z-index: 9;
+
+            top: var(--nav-height);
+
+            z-index: 90;
+        }
+
+        .quiz-status {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
         }
 
         .score-pill {
             display: inline-block;
-            font-weight: 700;
-            color: #ffffff;
-            background: #3a4750;
-            padding: 8px 14px;
-            border-radius: 999px;
+
+            color: var(--champagne-light);
+            background: var(--nav-background);
+
+            padding: 9px 13px;
+            border-radius: 4px;
+
+            font-size: 0.82rem;
+            font-weight: 600;
         }
 
         .progress-text {
-            color: #5f6874;
-            font-weight: 700;
+            color: var(--heading);
+
+            font-size: 0.84rem;
+            font-weight: 600;
+
+            font-variant-numeric: tabular-nums;
         }
 
+        /* ==================================================
+           QUESTION CARDS
+
+           White cards on ivory.
+           Preserve the scientific images and colours.
+           ================================================== */
+
         .question-card {
-            margin: 35px 0;
+            margin: 30px 0;
+
             padding: 26px;
-            border: 1px solid #d9dee6;
-            border-radius: 12px;
-            background: #ffffff;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-            scroll-margin-top: 170px;
+
+            border: 1px solid var(--border);
+            border-radius: 7px;
+
+            background: var(--card);
+
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.035);
+
+            scroll-margin-top:
+                calc(
+                    var(--nav-height) +
+                    var(--quiz-controls-height) +
+                    20px
+                );
         }
 
         .question-card h3 {
-            margin-top: 0;
-            color: #2b353d;
+            margin: 0 0 18px;
+            padding-bottom: 11px;
+
+            border-bottom:
+                1px solid rgba(180, 155, 119, 0.45);
+
+            color: var(--heading);
         }
+
+        .question-prompt {
+            font-weight: 500;
+            line-height: 1.75;
+            margin: 20px 0 16px;
+        }
+
+        /* ==================================================
+           ANATOMICAL IMAGES
+           No cropping, filters or artificial recolouring.
+           ================================================== */
 
         .question-image-wrap {
             margin: 18px 0 20px;
-            background: #111820;
-            border-radius: 12px;
+
+            background: #101820;
+
+            border-radius: 5px;
             overflow: hidden;
-            border: 1px solid #2b353d;
+
+            border: 1px solid #28343e;
         }
 
         .question-image-wrap img {
-            width: 100%;
-            max-height: 760px;
-            object-fit: contain;
             display: block;
-            background: #111820;
+
+            width: 100%;
+            height: auto;
+
+            max-height: 760px;
+
+            object-fit: contain;
+
+            background: #101820;
         }
 
         .question-image-wrap figcaption {
-            color: #ffffff;
-            font-size: 0.9rem;
+            color: #e8e4dc;
+            background: #202d38;
+
+            font-size: 0.80rem;
+
             padding: 8px 12px;
-            background: #2b353d;
+
             text-align: center;
         }
 
+        /* ==================================================
+           MULTIPLE-CHOICE OPTIONS
+           ================================================== */
+
         .options {
             display: grid;
-            gap: 10px;
+            gap: 9px;
             margin-top: 12px;
         }
 
         .option-label {
-            display: block;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+
             padding: 12px 14px;
-            border: 1px solid #d9dee6;
-            border-radius: 8px;
-            background: #f9fafc;
+
+            border: 1px solid #dedbd3;
+            border-radius: 5px;
+
+            background: #faf9f6;
+
+            font-size: 0.90rem;
+            line-height: 1.65;
+
             cursor: pointer;
-            transition: background 0.2s ease, border 0.2s ease;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
         }
 
         .option-label:hover {
-            background: #eef2f7;
-            border-color: #9aa7b5;
+            background: #f0ede6;
+            border-color: var(--champagne);
+        }
+
+        .option-label:focus-within {
+            border-color: var(--champagne);
         }
 
         .option-label input {
-            margin-right: 10px;
+            flex: 0 0 auto;
+
+            margin: 5px 0 0;
+
+            accent-color: #806849;
+
+            cursor: pointer;
         }
 
+        .option-label span {
+            min-width: 0;
+        }
+
+        .option-label:has(input:checked) {
+            border-color: var(--champagne);
+            background: #f0ebe2;
+        }
+
+        /* Correct and incorrect answer feedback */
+
         .option-label.correct-answer {
-            background: #eef7f0;
-            border-color: #77b984;
+            background: var(--correct-background);
+            border-color: var(--correct-border);
         }
 
         .option-label.wrong-answer {
-            background: #fff1f1;
-            border-color: #c98585;
+            background: var(--incorrect-background);
+            border-color: var(--incorrect-border);
         }
 
         .feedback {
             margin-top: 14px;
-            font-weight: 700;
+
+            font-size: 0.90rem;
+            font-weight: 600;
+
             min-height: 1.5em;
         }
 
         .feedback.correct {
-            color: #1f6f43;
+            color: var(--correct);
         }
 
         .feedback.incorrect {
-            color: #9f2f2f;
+            color: var(--incorrect);
         }
+
+        /* ==================================================
+           FUN FACTS
+           Original teaching notes retained.
+           ================================================== */
 
         .fun-fact {
             display: none;
+
             margin-top: 14px;
-            padding: 12px 14px;
-            background: #f4f6f9;
-            border-left: 4px solid #6d7782;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: #3a4750;
+            padding: 15px 17px;
+
+            background: #eeebe4;
+
+            border-left: 4px solid var(--champagne);
+            border-radius: 5px;
+
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: #41474c;
+
+            overflow-wrap: anywhere;
         }
 
         .fun-fact strong {
-            color: #2b353d;
+            color: #594a36;
         }
 
+        /* ==================================================
+           BUTTONS
+           ================================================== */
+
         button {
-            font-family: 'Roboto', sans-serif;
-            font-weight: 700;
-            border: none;
-            border-radius: 8px;
-            padding: 12px 18px;
+            font-family: 'Inter', Arial, sans-serif;
+
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            border: 1px solid var(--nav-background);
+            border-radius: 4px;
+
+            padding: 11px 17px;
+
             cursor: pointer;
-            background: #3a4750;
+
+            background: var(--nav-background);
             color: #ffffff;
-            transition: background 0.25s ease;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
         }
 
         button:hover {
-            background: #5f6874;
+            background: var(--nav-active);
+            color: var(--champagne-light);
         }
 
         button.secondary {
-            background: #6d7782;
+            background: #ffffff;
+
+            border-color: #c9c1b4;
+
+            color: var(--heading);
         }
 
         button.secondary:hover {
-            background: #818b96;
+            background: #eae3d7;
+            border-color: var(--champagne);
         }
+
+        /* ==================================================
+           RESULTS
+           ================================================== */
 
         #results {
             margin-top: 35px;
-            padding: 24px;
-            border-radius: 12px;
-            border: 1px solid #d9dee6;
-            background: #f7f8fa;
-            scroll-margin-top: 170px;
+
+            padding: 26px;
+
+            border-radius: 7px;
+            border: 1px solid #d4cec3;
+
+            background: #ffffff;
+
+            scroll-margin-top:
+                calc(
+                    var(--nav-height) +
+                    var(--quiz-controls-height) +
+                    20px
+                );
         }
+
+        #results > h3 {
+            margin: 0 0 18px;
+            padding-bottom: 12px;
+
+            border-bottom: 1px solid var(--champagne);
+        }
+
+        #score-text {
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .locked-note {
+            color: #865047;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* ==================================================
+           DOWNLOADABLE TEACHING MATERIALS
+           ================================================== */
 
         #download-section {
             display: none;
-            margin-top: 20px;
+
+            margin-top: 24px;
             padding: 22px;
-            border-radius: 12px;
-            background: #eef7f0;
-            border: 1px solid #b6d8bd;
+
+            border-radius: 5px;
+
+            background: var(--correct-background);
+            border: 1px solid var(--correct-border);
+        }
+
+        #download-section h3 {
+            color: var(--correct);
+
+            margin: 0 0 12px;
         }
 
         .download-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 14px;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 12px;
+
+            margin-top: 20px;
         }
 
         .download-card {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
             text-decoration: none;
+
             color: #ffffff;
-            background: #3a4750;
-            border-radius: 10px;
-            padding: 16px;
+            background: var(--nav-background);
+
+            border: 1px solid var(--nav-background);
+            border-radius: 5px;
+
+            padding: 18px 14px;
+
             text-align: center;
-            font-weight: 700;
+
+            font-size: 0.85rem;
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .download-card i {
+            font-size: 1.25rem;
+            color: var(--champagne-light);
         }
 
         .download-card:hover {
-            background: #5f6874;
+            background: var(--nav-active);
+            color: var(--champagne-light);
         }
 
-        .locked-note {
-            color: #6a2f2f;
-            font-weight: 700;
-        }
+        /* ==================================================
+           TABLET
+           ================================================== */
 
-        .small-note {
-            font-size: 0.92rem;
-            color: #5f6874;
-        }
-
-        .hidden-text {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-        }
-
-        @media (max-width: 850px) {
+        @media (max-width: 1300px) {
             main {
-                padding: 30px 22px;
-                margin: 25px auto;
+                margin: 40px 35px;
             }
+        }
 
-            header h1 {
-                font-size: 2.2rem;
+        @media (max-width: 1050px) {
+            main {
+                margin: 35px 25px;
+                padding: 35px;
             }
 
             nav {
-                position: static;
+                gap: 8px;
+            }
+
+            nav a {
+                padding: 11px 14px;
+            }
+        }
+
+        /* ==================================================
+           MOBILE
+
+           Disable sticky panels on smaller screens
+           so the anatomical images remain visible.
+           ================================================== */
+
+        @media (max-width: 850px) {
+
+            nav {
+                position: relative;
             }
 
             .quiz-controls {
-                position: static;
+                position: relative;
+                top: auto;
+            }
+
+            .question-card,
+            #results {
+                scroll-margin-top: 16px;
             }
 
             .download-grid {
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 3.75rem 1rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                padding: 13px 10px;
+                gap: 6px;
+            }
+
+            nav a {
+                padding: 10px 12px;
+                font-size: 0.82rem;
+            }
+
+            main {
+                margin: 25px 16px;
+                padding: 28px 24px;
+                border-radius: 8px;
+            }
+
+            main > h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.15rem;
+            }
+
+            .question-card {
+                padding: 18px;
+                margin: 24px 0;
+            }
+
+            .notice-box {
+                padding: 15px 16px;
+            }
+
+            .quiz-controls {
+                padding: 14px;
+            }
+
+            .question-image-wrap {
+                margin: 14px 0;
+            }
+
+            .option-label {
+                padding: 11px 12px;
+            }
+
+            #results {
+                padding: 20px;
+            }
+
+            #download-section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            body {
+                font-size: 0.90rem;
+            }
+
+            header h1 {
+                font-size: 1.65rem;
+            }
+
+            nav a {
+                font-size: 0.80rem;
+                padding: 9px 10px;
+            }
+
+            main {
+                margin: 20px 12px;
+                padding: 24px 16px;
+            }
+
+            main > h2 {
+                font-size: 1.35rem;
+            }
+
+            .question-card {
+                padding: 14px;
+            }
+
+            .question-prompt {
+                font-size: 0.88rem;
+            }
+
+            .option-label {
+                font-size: 0.85rem;
+            }
+
+            .top-links {
+                grid-template-columns:
+                    repeat(auto-fit, minmax(40px, 1fr));
+
+                gap: 6px;
+            }
+
+            .quiz-status,
+            .quiz-actions {
+                width: 100%;
+            }
+
+            .quiz-actions button {
+                flex: 1;
+            }
+        }
+
+        /* Accessibility: reduced motion */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            nav a,
+            nav a::after,
+            .option-label,
+            button,
+            .question-link,
+            .download-card {
+                transition: none;
+            }
+        }
+
     </style>
+
+    <!-- ================= STRUCTURED DATA ================= -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://neuropsis.org/neuroanatomy_brain_dissection.html#webpage",
+          "name": "Neuroanatomy: Brain Dissection | Ovine Brain Anatomy Quiz",
+          "url": "https://neuropsis.org/neuroanatomy_brain_dissection.html",
+          "description": "Interactive neuroanatomy teaching resource using labelled ovine brain dissection images and corresponding ex vivo MRI, with a 30-question anatomy quiz and downloadable teaching materials.",
+          "inLanguage": "en-CA",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://neuropsis.org/#website",
+            "name": "Neuropsis",
+            "url": "https://neuropsis.org/"
+          },
+          "author": {
+            "@id": "https://neuropsis.org/#person"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://neuropsis.org/images/q3_Neuro_RemyC_CohanR.png"
+          },
+          "mainEntity": {
+            "@id": "https://neuropsis.org/neuroanatomy_brain_dissection.html#quiz"
+          },
+          "breadcrumb": {
+            "@id": "https://neuropsis.org/neuroanatomy_brain_dissection.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://neuropsis.org/#person",
+          "name": "Remy Cohan",
+          "alternateName": "Rémy Cohan",
+          "jobTitle": "Neuroscientist",
+          "url": "https://neuropsis.org/",
+          "image": "https://neuropsis.org/images/RC_profile.png",
+          "sameAs": [
+            "https://orcid.org/0000-0002-1579-3846",
+            "https://scholar.google.com/citations?user=PT1uHAMAAAAJ",
+            "https://github.com/CohanR",
+            "https://twitter.com/remycohan",
+            "https://strokesciences.com/"
+          ],
+          "knowsAbout": [
+            "Neuroscience",
+            "Neuroanatomy",
+            "Neuroimaging",
+            "Neuroradiology",
+            "Magnetic Resonance Imaging",
+            "Brain Dissection",
+            "Clinical Neuroscience",
+            "Neuroplasticity",
+            "Neuromodulation"
+          ]
+        },
+        {
+          "@type": "LearningResource",
+          "@id": "https://neuropsis.org/neuroanatomy_brain_dissection.html#quiz",
+          "name": "Neuroanatomy: Brain Dissection",
+          "description": "A 30-question interactive ovine brain anatomy quiz combining gross anatomical specimens with corresponding ex vivo MRI.",
+          "learningResourceType": [
+            "Quiz",
+            "Teaching resource",
+            "Interactive exercise"
+          ],
+          "educationalUse": [
+            "Instruction",
+            "Self-assessment",
+            "Practice"
+          ],
+          "educationalLevel": [
+            "Undergraduate",
+            "Graduate",
+            "Medical education"
+          ],
+          "interactivityType": "active",
+          "inLanguage": "en",
+          "datePublished": "2026",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "copyrightHolder": {
+            "@id": "https://neuropsis.org/#person"
+          },
+          "copyrightYear": 2026,
+          "author": {
+            "@id": "https://neuropsis.org/#person"
+          },
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Neuroanatomy"
+            },
+            {
+              "@type": "Thing",
+              "name": "Ovine brain anatomy"
+            },
+            {
+              "@type": "Thing",
+              "name": "Brain dissection"
+            },
+            {
+              "@type": "Thing",
+              "name": "Ex vivo magnetic resonance imaging"
+            },
+            {
+              "@type": "Thing",
+              "name": "Clinical neuroscience"
+            }
+          ],
+          "url": "https://neuropsis.org/neuroanatomy_brain_dissection.html"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://neuropsis.org/neuroanatomy_brain_dissection.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuropsis.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Neuroanatomy",
+              "item": "https://neuropsis.org/neuroanatomy_brain_dissection.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
 </head>
 
 <body>
 
-<header id="top">
-    <h1 class="seo-header">Neuroanatomy Dissection & Quiz</h1>
-    <span class="hidden-text">Ovine brain anatomy quiz</span>
-    <span class="hidden-text">Ovine brain MRI neuroanatomy</span>
-</header>
+    <!-- ================= HEADER ================= -->
 
-<nav>
-    <a href="index.html">Home</a>
-    <a href="Projects.html">Current Projects</a>
-    <a href="nifti_viewer.html">Interactive MRI Viewer</a>
-    <a href="neuro_analysis.html">Neuroimaging Analysis</a>
-    <a href="simulations_ml.html">Simulation and ML</a>
-    <a href="plots.html">Statistics and Plotting</a>
-    <a href="posters.html">Conference Posters</a>
-    <a href="neuroanatomy_brain_dissection.html" class="active" aria-current="page">Neuroanatomy Quiz</a>
-</nav>
+    <header id="top">
 
-<main>
-    <h2>Neuroanatomy: Brain dissection and anatomical MRI quiz</h2>
+        <h1 class="seo-header">
+            Neuroanatomy Dissection &amp; Quiz
+        </h1>
 
-<p>
-        This quiz uses labelled still images from a dissected sheep (<em>Ovis aries</em>) brain and corresponding ex vivo MRI images from the same specimen. Although sheep and human brains differ substantially, many major regions are anatomically homologous or broadly comparable, even when their relative size, orientation, and functional specialisation differ across species.
-        Given their accessibility and easier handling, sheep brains provide a practical teaching model for learning neuroanatomy and brain dissection. 
-    </p>
-    
-    Many of you work with neuroimaging, or will use neuroimaging in your research, so training your eye in both MRI and gross anatomical specimens is essential.
-    Subcortical structures such as the thalamus, hippocampus, basal ganglia, and ventricles do not sit as simple isolated blobs; they curve, twist, and change appearance across planes.
-    Looking at them in multiple orientations and comparing them with the actual tissue builds the 3D anatomical intuition that makes you better at reading MRI.
-    </p>
+    </header>
 
-     </p><strong>Methods:</strong></p>
-    
-    </p>
-    The specimen was stroed in a solution composed of distilled water (94.7%), propylene glycol (3.8%), and phenoxyethanol (1.4%) - sans formalin. <p>
-    Before dissection, the specimen was cooled to 4°C to firm the tissue and improve handling during sectioning.
-    </p>
+    <!-- ================= NAVIGATION ================= -->
 
-    <p>
-    Ex vivo MRI was acquired on a Siemens 3T MAGNETOM Prismafit scanner.
-    The T1 weighted image was acquired using a sagittal 3D MPRAGE sequence, with 0.6 × 0.6 × 0.6 mm voxel size, 150 mm field of view, 144 slices, TR/TE = 2300/2.64 ms, TI = 926 ms, and base resolution 256.
-    The T2 weighted image was acquired using a sagittal 3D SPACE sequence, with 0.6 × 0.6 × 0.6 mm voxel size, 150 mm field of view, 144 slices, TR/TE = 3200/404 ms, and base resolution 256.
-    The proton density image was acquired using a transverse turbo spin echo sequence, with 0.4 × 0.4 × 2.0 mm voxel size, 150 mm field of view, 40 slices, TR/TE = 3000/11 ms, and base resolution 384.
-    </p>
+    <nav id="main-navigation"
+         aria-label="Main navigation">
 
-    <p class="small-note">
-        Many thanks to the Centre for Integrative and Applied Neuroscience for sponsoring this workshop, as well as Dr. Peter Kohler for the logistics and coordination, and Dr. Jeffrey Schall. Special thanks to the York MRI Facility, Dr. Gary Turner, Dr. Diana Gorbet and Chi Cheng.
-    </p>
-    <p class="small-note">
-        Dissection, research, photography, MR imaging and preprocessing, quiz preparation, and coding by Remy Cohan.
-        © Remy Cohan; CohanR.GitHub.io. Open access under CC BY 4.0; Share with author attribution.
-    </p>
-    <div class="notice-box">
-        <strong>Note:</strong> You cannot submit each question separately. Choose the correct option for all questions, then scroll back up and press the submit button. There is no submit button at the bottom.
-        The submit button is placed at the top by design, so you review your answers one last time as you scroll up to submit.
-        Your hippocampus gets one last encoding opportunity; you never know, maybe long term potentiation even kicks in :). After you press "submit" you should be able to see the feedback (and fun facts) for each question. 
-    </div>
-    
-    <div class="notice-box">
-        <strong>Unlock rule:</strong> score at least <strong>27 out of 30</strong> to unlock the downloadable teaching slides, T1/T2 and PD (proton density) nifti MR images.
-        You can then load the MRI files in the <a href="https://www.neuropsis.org/nifti_viewer.html" target="_blank" rel="noopener noreferrer">interactive NIfTI viewer</a>.
-    </div>
+        <a href="index.html">
+            Home
+        </a>
 
-    <div class="top-links" id="question-jump-links"></div>
+        <a href="Projects.html">
+            Current Projects
+        </a>
 
-    <div class="quiz-controls">
-        <div>
-            <span class="score-pill">Passing score: 27 / 30</span>
-            <span class="progress-text" id="progress-text">Answered: 0 / 30</span>
-        </div>
-        <div>
-            <button type="button" onclick="gradeQuiz()">Submit quiz</button>
-            <button type="button" class="secondary" onclick="resetQuiz()">Reset</button>
-        </div>
-    </div>
+        <a href="nifti_viewer.html">
+            Interactive MRI Viewer
+        </a>
 
-    <form id="quiz-form"></form>
+        <a href="neuroanatomy_brain_dissection.html"
+           class="active"
+           aria-current="page">
+            Neuroanatomy
+        </a>
 
-    <div id="results">
-        <h3>Results</h3>
-        <p id="score-text">Submit the quiz to see your score.</p>
-        <p id="unlock-text" class="locked-note">Downloads are locked until a passing score is reached.</p>
+        <a href="simulations_ml.html">
+            Simulation and ML
+        </a>
 
-        <div id="download-section">
-            <h3>Downloads unlocked</h3>
+        <a href="plots.html">
+            Statistics &amp; Plotting
+        </a>
+
+        <a href="neuro_analysis.html">
+            Neuroimaging Analysis Scripts
+        </a>
+
+        <a href="posters.html">
+            Conference Presentations
+        </a>
+
+    </nav>
+
+    <main>
+
+        <h2>
+            Neuroanatomy: Brain Dissection and Anatomical MRI Quiz
+        </h2>
+
+        <!-- ================= INTRODUCTION ================= -->
+
+        <div class="introduction">
+
             <p>
-                Good job!!! You passed the quiz. Download the files below and open the MRI files in the interactive NIfTI viewer.
+                This quiz uses labelled still images from a dissected sheep
+                (<em>Ovis aries</em>) brain and corresponding ex vivo MRI
+                images from the same specimen. Although sheep and human brains
+                differ substantially, many major regions are anatomically
+                homologous or broadly comparable, even when their relative
+                size, orientation, and functional specialisation differ across
+                species. Given their accessibility and easier handling, sheep
+                brains provide a practical teaching model for learning
+                neuroanatomy and brain dissection.
             </p>
 
-            <div class="download-grid">
-                <a class="download-card" href="images/sheep_brain_teaching_slides.pdf" download>Download slides</a>
-                <a class="download-card" href="images/Lady_Baa-Baa_RC_w.nii.gz" download>Download T1 NIfTI</a>
-                <a class="download-card" href="images/Lady_Baa-Baa_RC_PD.nii.gz" download>Download PD NIfTI</a>
-            </div>
+            <p>
+                Many of you work with neuroimaging, or will use neuroimaging
+                in your research, so training your eye in both MRI and gross
+                anatomical specimens is essential. Subcortical structures such
+                as the thalamus, hippocampus, basal ganglia, and ventricles do
+                not sit as simple isolated blobs; they curve, twist, and change
+                appearance across planes. Looking at them in multiple
+                orientations and comparing them with the actual tissue builds
+                the 3D anatomical intuition that makes you better at reading MRI.
+            </p>
+
+            <!-- ================= METHODS ================= -->
+
+            <h3 class="methods-heading">
+                Methods
+            </h3>
+
+            <p>
+                The specimen was stored in a solution composed of distilled
+                water (94.7%), propylene glycol (3.8%), and phenoxyethanol
+                (1.4%), sans formalin. Before dissection, the specimen was
+                cooled to 4°C to firm the tissue and improve handling
+                during sectioning.
+            </p>
+
+            <p>
+                Ex vivo MRI was acquired on a Siemens 3T MAGNETOM Prismafit
+                scanner.
+            </p>
+
+            <p>
+                The T1-weighted image was acquired using a sagittal 3D MPRAGE
+                sequence, with 0.6 × 0.6 × 0.6 mm voxel size, 150 mm field
+                of view, 144 slices, TR/TE = 2300/2.64 ms, TI = 926 ms,
+                and base resolution 256.
+            </p>
+
+            <p>
+                The T2-weighted image was acquired using a sagittal 3D SPACE
+                sequence, with 0.6 × 0.6 × 0.6 mm voxel size, 150 mm field
+                of view, 144 slices, TR/TE = 3200/404 ms,
+                and base resolution 256.
+            </p>
+
+            <p>
+                The proton density image was acquired using a transverse
+                turbo spin echo sequence, with 0.4 × 0.4 × 2.0 mm voxel size,
+                150 mm field of view, 40 slices, TR/TE = 3000/11 ms,
+                and base resolution 384.
+            </p>
+
+        </div>
+
+        <!-- ================= ACKNOWLEDGEMENTS ================= -->
+
+        <div class="acknowledgements">
 
             <p class="small-note">
+                Many thanks to the Centre for Integrative and Applied
+                Neuroscience for sponsoring this workshop, as well as
+                Dr. Peter Kohler for the logistics and coordination, and
+                Dr. Jeffrey Schall. Special thanks to the York MRI Facility,
+                Dr. Gary Turner, Dr. Diana Gorbet and Chi Cheng.
             </p>
+
+            <p class="small-note">
+                Dissection, research, photography, MR imaging and preprocessing,
+                quiz preparation, and coding by Remy Cohan.
+                © Remy Cohan; CohanR.GitHub.io.
+
+                Open access under
+
+                <a href="https://creativecommons.org/licenses/by/4.0/"
+                   target="_blank"
+                   rel="license noopener noreferrer">
+                    CC BY 4.0
+                </a>;
+
+                share with author attribution.
+            </p>
+
         </div>
 
-    </div>
-</main>
+        <!-- ================= QUIZ INSTRUCTIONS ================= -->
 
-<script>
-    const passingScore = 27;
+        <div class="notice-box">
 
-    const questions = [
-        {
-            id: 1,
-            prompt: "Each red circle marks a different structure in a different view (plane) of the specimen. Only one structure-view pairing below is correct. Which option is correct?",
-            image: "images/q1_Neuro_RemyC_CohanR.png",
-            options: [
-                "Infundibulum (caudal)",
-                "Longitudinal fissure (ventral)",
-                "Infundibulum (caudal)",
-                "Optic chiasm (dorsal)",
-                "Optic chiasm (ventral)"
-            ],
-            answer: "Optic chiasm (ventral)",
-            funFact: "In humans, the optic chiasm is where nasal retinal fibres cross, which is why a chiasmal lesion classically causes bitemporal visual field loss."
-        },
-        {
-            id: 2,
-            prompt: "Choose the option that correctly names the structure assigned to each number.",
-            image: "images/q2_Neuro_RemyC_CohanR.png",
-            options: [
-                "Primary motor cortex (2), primary sensory cortex (3), internal capsule (4), longitudinal fissure (1)",
-                "Longitudinal fissure (1), optic radiation (4), primary motor cortex (3), primary sensory cortex (3)",
-                "Sulcus (1), white matter (4), grey matter (3), gyrus (2)",
-                "Hippocampus (3), arcuate fasciculus (4), temporoparietal junction (2), central sulcus (cruciate sulcus) (1)"
-            ],
-            answer: "Sulcus (1), white matter (4), grey matter (3), gyrus (2)",
-            funFact: "In the sheep brain, the motor and somatosensory cortical regions are organised around the cruciate sulcus/fissure rather than a central sulcus used in human neuroanatomy. A sulcus is a cortical groove and a gyrus is a cortical ridge; this folding increases cortical surface area without needing a much larger skull."
-        },
-        {
-            id: 3,
-            prompt: "Which option correctly identifies the correct plane for each number.",
-            image: "images/q3_Neuro_RemyC_CohanR.png",
-            options: [
-                "Coronal (1, 5, and 6), sagittal (4, 5, and 7), axial (2, 3, and 5)",
-                "Sagittal (3, 4, and 7), axial (6), coronal (1 and 5)",
-                "Axial (3, 4 and 7), coronal (2 and 6), sagittal (1 and 5)"
-            ],
-            answer: "Axial (3, 4 and 7), coronal (2 and 6), sagittal (1 and 5)",
-            funFact: "Plane recognition matters because the same structure can look completely different in axial, coronal, and sagittal views (especially structures like the thalamus, fornix, hippocampus, basal ganglia ."
-        },
-        {
-            id: 4,
-            prompt: "Identify the correct membrane/meningeal layer or matter. (Image A = shiny covering around the brain; Image B = thick covering being cut by the scalpel)",
-            image: "images/q4_Neuro_RemyC_CohanR.png",
-            options: [
-                "Arachnoid (B), pia (A)",
-                "Dura (A), arachnoid (B)",
-                "Pia (A), arachnoid (B)",
-                "Pia (A), dura (B)"
-            ],
-            answer: "Pia (A), dura (B)",
-            funFact: "The dura is the tough outer meningeal layer, while the pia closely invests the brain surface and follows the sulci."
-        },
-        {
-            id: 5,
-            prompt: "Choose the option that correctly identifies all the structures.",
-            image: "images/q5_Neuro_RemyC_CohanR.png",
-            options: [
-                "Cerebellum (4), occipital pole (3), central fissure (2), longitudinal gyrus (1)",
-                "Central sulcus (cruciate sulcus) (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
-                "Central fissure (2), longitudinal gyrus (1), midbrain (4), temporal gyrus (3)",
-                "Midbrain (4), temporal gyrus (3), central gyrus (2), longitudinal fissure (1)"
-            ],
-            answer: "Central sulcus (cruciate sulcus) (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
-            funFact: "The cerebellum is classically associated with coordination (finger to nose test), timing, motor learning, and balance rather than primary muscle strength."
-        },
-        {
-            id: 6,
-            prompt: "Name this area.",
-            image: "images/q6_Neuro_RemyC_CohanR.png",
-            options: [
-                "Central gyrus",
-                "Primary motor cortex (M1)",
-                "Temporoparietal gyrus",
-                "Primary sensory cortex (S1)"
-            ],
-            answer: "Primary motor cortex (M1)",
-            funFact: "In humans, lesions of the primary motor cortex or its descending pathways can cause contralateral weakness, especially for skilled distal movements."
-        },
-        {
-            id: 7,
-            prompt: "Name this area.",
-            image: "images/q7_Neuro_RemyC_CohanR.png",
-            options: [
-                "Central gyrus",
-                "Primary motor cortex (M1)",
-                "Temporoparietal gyrus",
-                "Primary sensory cortex (S1)"
-            ],
-            answer: "Primary sensory cortex (S1)",
-            funFact: "You've already identified the central sulcus (cruciate sulcus) in previous questions. You should now be able to identify the precentral (M1) and post central (S1) gyri....now here is the fun fact: The primary sensory cortex receives somatotopic sensory input; focal lesions can cause contralateral loss of discriminative touch, proprioception, and cortical sensory functions..boring!."
-        },
-        {
-            id: 8,
-            prompt: "Name this structure.",
-            image: "images/q8_Neuro_RemyC_CohanR.png",
-            options: [
-                "Infundibulum",
-                "Mammillary bodies",
-                "Optic reticulata",
-                "Optic chiasm",
-                "Hypothalamus"
-            ],
-            answer: "Optic chiasm",
-            funFact: "The optic chiasm is a major visual pathway crossing point; its anatomy explains why midline sellar/suprasellar lesions can produce temporal visual field loss."
-        },
-        {
-            id: 9,
-            prompt: "Choose the option that correctly identifies each structure assigned to each number.",
-            image: "images/q9_Neuro_RemyC_CohanR.png",
-            options: [
-                "Caudate nucleus (1), pineal gland (3), anterior commissure (2), thalamus (4), pons (5)",
-                "Anterior commissure (1), pineal gland (3), posterior commissure (2), thalamus (4), pons (5)",
-                "Lateral ventricle (1), putamen (3), posterior commissure (2), pons (4), medulla oblongata (5)",
-                "Corpus callosum, splenium (1), corpus callosum, genu (2), thalamus (3), pons (4), medulla oblongata (5)"
-            ],
-            answer: "Corpus callosum, splenium (1), corpus callosum, genu (2), thalamus (3), pons (4), medulla oblongata (5)",
-            funFact: "The medulla contains major autonomic and long-tract pathways, lesions here can cause locked-in syndrome (now go watch the diving bell and teh butterfy!).The pons is a key bridge between cortex, cerebellum, and brainstem systems."
-        },
-        {
-            id: 10,
-            prompt: "Red is the thalamus and blue is the corpus callosum. What is green?",
-            image: "images/q10_Neuro_RemyC_CohanR.png",
-            options: [
-                "Lateral ventricle",
-                "Putamen",
-                "Caudate nucleus",
-                "Cingulate cortex",
-                "Third ventricle",
-                "Optic radiation"
-            ],
-            answer: "Cingulate cortex",
-            funFact: "The cingulate cortex (also known as the cingulate cortex) is part of limbic and control networks and is involved in attention, affect, pain processing, and action monitoring."
-        },
-        {
-            id: 11,
-            prompt: "Name the structure assigned to each colour: red, green, and blue. The same structure is tagged in different planes.",
-            image: "images/q11_Neuro_RemyC_CohanR.png",
-            options: [
-                "Optic radiation (red), medulla oblongata (green), pons (blue)",
-                "Optic chiasm (red), spinal cord (green), thalamus (blue)",
-                "Olfactory bulb (red), spinal cord (green), thalamus (blue)",
-                "Optic nerve (red), spinal cord (green), pons (blue)"
-            ],
-            answer: "Optic nerve (red), spinal cord (green), pons (blue)",
-            funFact: "The optic nerve is technically a central nervous system tract, not a peripheral nerve, because it is an extension of the diencephalon."
-        },
-        {
-            id: 12,
-            prompt: "The structure circled in red is ______, and the dotted line shows ______.",
-            image: "images/q12_Neuro_RemyC_CohanR.png",
-            options: [
-                "Thalamus; medulla oblongata",
-                "Corpus callosum, splenium; pons",
-                "Pineal gland; spinal cord",
-                "Posterior commissure; pons"
-            ],
-            answer: "Thalamus; medulla oblongata",
-            funFact: "The thalamus is a major relay and integration hub; many sensory, motor, limbic, and cognitive circuits pass through thalamic nuclei."
-        },
-        {
-            id: 13,
-            prompt: "The structure in the red circle is ______, and the structure in the green box is ______.",
-            image: "images/q13_Neuro_RemyC_CohanR.png",
-            options: [
-                "Optic radiation; eyes",
-                "White matter bundles; olfactory bulb",
-                "Optic nerve; corpus callosum",
-                "Corona radiata; dura mater"
-            ],
-            answer: "White matter bundles; olfactory bulb",
-            funFact: "Fun fact: Olfactory pathways are unusual because they reach primary olfactory cortex without first relaying through the thalamus."
-        },
-        {
-            id: 14,
-            prompt: "Name the structure assigned to each number.",
-            image: "images/q14_Neuro_RemyC_CohanR.png",
-            options: [
-                "Pineal gland (1), superior olive (2), cerebellum (3)",
-                "Pineal gland (1), hypothalamus (2), cerebellum (3)",
-                "Superior colliculus (1), inferior colliculus (2), arbor vitae (3)",
-                "Superior olive (1), inferior olive (2), cerebellum (3)"
-            ],
-            answer: "Superior colliculus (1), inferior colliculus (2), arbor vitae (3)",
-            funFact: "The superior colliculus is involved in orienting eye/head movements to visual stimuli, while the inferior colliculus is a major auditory midbrain relay."
-        },
-        {
-            id: 15,
-            prompt: "Name the structure assigned to each number. Also identify the structures marked with red and blue lines, separated by a dashed green line.",
-            image: "images/q15_Neuro_RemyC_CohanR.png",
-            options: [
-                " Thalamus (1), hypothalamus (2), fourth ventricle (3), hypophysis (4); red lines = posterior commissure; blue lines = anterior commissure",
-                "Substantia nigra (1), hypothalamus (2), fourth ventricle (3), thalamus (4); red lines = pulvinar; blue lines = pineal gland",
-                "Hippocampus (1); pineal gland (2); lateral ventricle (3); corpora quadrigemina (4); red lines = superior colliculus; blue lines = inferior colliculus"
-            ],
-            answer: "Hippocampus (1); pineal gland (2); lateral ventricle (3); corpora quadrigemina (4); red lines = superior colliculus; blue lines = inferior colliculus",
-            funFact: "The hippocampus is essential for episodic memory formation; bilateral medial temporal damage can produce severe anterograde amnesia...remeber Patient H.M?! "
-        },
-        {
-            id: 16,
-            prompt: "What is the structure the red arrow is pointing to?",
-            image: "images/q16_Neuro_RemyC_CohanR.png",
-            options: [
-                "Caudate",
-                "Head of thalamus/pulvinar",
-                "Lateral geniculate nucleus of the thalamus",
-                "Putamen"
-            ],
-            answer: "Caudate",
-            funFact: "The caudate nucleus is part of the striatum and contributes to cortico-basal ganglia loops involved in action selection, learning, and cognition."
-        },
-        {
-            id: 17,
-            prompt: " Studies in humans have shown that ______ is a small epithalamic structure acts as a central hub connecting the forebrain and midbrain, regulating key neurotransmitters to process aversion, and reward inhibition.",
-            image: "images/q17_Neuro_RemyC_CohanR.png",
-            options: ["Cerebellar peduncle", 
-                      "Internal capsule", 
-                      "Corpora quadrigemina",
-                      "External capsule",
-                      "Habenula"
-            ],
-            answer: "Habenula",
-            funFact: "The habenula is linked to aversion, reward prediction, and monoaminergic regulation, which is why it attracts interest in depression research."
-        },
-        {
-            id: 18,
-            prompt: "In humans, repetitive transcranial magnetic stimulation (rTMS) is an FDA-approved treatment for medication-resistant depression. Because the effective stimulation depth of conventional rTMS is limited, stimulation is usually applied to a superficial cortical target, most commonly the dorsolateral prefrontal cortex (DLPFC). The choice of this target was influenced by studies showing the importance of the __________ in major depressive disorder and its functional connectivity with the DLPFC. Although this is not directly homologous to the sheep brain, the rough location of the human DLPFC would correspond approximately to label number ____.",
-            image: "images/q18_Neuro_RemyC_CohanR.png",
-            options: ["Subgenual cingulate cortex (1); DLPFC (2)",
-                      "Suprasplenial cingulate cortex (3); DLPFC (4)",
-                      "Thalamus (5); suprasplenial cingulate cortex (3)",
-                      "Suprasplenial cingulate cortex (3); primary motor cortex (4)"
-            ],
-            answer: "Subgenual cingulate cortex (1); DLPFC (2)",
-            funFact: "The subgenual cingulate cortex (also known as the cingulate gyrus) has been heavily studied in depression because of its connectivity with mood regulation networks, including prefrontal regions."
-        },
-        {
-            id: 19,
-            prompt: "In which coronal slice(s) thalamus, corpus collosum, and the optic chiasm are all visible at the same time? Choose the correct slice number(s)",
-            image: "images/q19_Neuro_RemyC_CohanR.png",
-            options: ["1, 2, 8, 10",
-                      "3, 7, 8, 9, 10",
-                      "5, 6, 7, 8, 9, 10",
-                      "6, 7",
-                      "6",
-                      "4",
-                      "3, 7"  
-            ],
-            answer: "4",
-            funFact: "The fun fact is that you're getting better at this and thank goodness you did not choose (six seven)...get it?!"
-        },
-        {
-            id: 20,
-            prompt: "What are the structures the arrows pointing to? Choose the correct option that assigns each colour to the correct structure",
-            image: "images/q20_Neuro_RemyC_CohanR.png",
-            options: ["Internal capsule (yellow), putamen (red), globus palidus (blue), striatum (purple)",
-                      "Pulvinar (yellow), head of caudate (red), thalamus (blue), internal capsule (purple)",
-                      "Medial geniculate nucleus (yellow), head of caudate (red), pulvinar (blue), external capsule (purple)",
-                      "Amygdala (yellow), globus palidus (red), substantia nigra (blue), globus palidus pars compacta (purple)"
-            ],
-            answer: "Pulvinar (yellow), head of caudate (red), thalamus (blue), internal capsule (purple)",
-            funFact: "The internal capsule is a compact white matter highway; small strokes here can cause major motor deficits because many fibres are tightly packed."
-        },
-        {
-            id: 21,
-            prompt: "Identify the correct structures? Choose the correct option that assigns each colour to the correct structure.",
-            image: "images/q21_Neuro_RemyC_CohanR.png",
-            options: ["Amygdala (red), medial geniculate (yellow), globus palidus (blue)",
-                      "Pulvinar (blue), head of caudate (yellow), thalamus (red)",
-                      "Medial geniculate nucleus (yellow), coprus callosum (red), pulvinar (blue)",
-                      "hippocampus (red), lateral geniculate (yellow), internal capsule (blue)"
-            ],
-            answer: "hippocampus (red), lateral geniculate (yellow), internal capsule (blue)",
-            funFact: "The lateral geniculate nucleus is the thalamic relay for visual information travelling from the retina to primary visual cortex."
-        },
-        {
-            id: 22,
-            prompt: "What is the name and fucntion of this openning?",
-            image: "images/q22_Neuro_RemyC_CohanR.png",
-            options: ["Third ventricle; CSF production ",
-                      "Third ventricle; carries CSF from the third ventricle to the lateral ventricle",
-                      "Fourth ventricle; carries CSF from the third ventricle to the lateral ventricle",
-                      "Third ventricle; CSF production",
-                      "Aqueduct of Sylvius; carries CSF from the third ventricle to the fourth ventricle",
-                      "Central foramen; carries CSF from the third ventricle to the fourth ventricle",
-            ],
-            answer: "Aqueduct of Sylvius; carries CSF from the third ventricle to the fourth ventricle",
-            funFact: "The Aqueduct of Sylvius is narrow, so obstruction here can block CSF flow between the third and fourth ventricles and contribute to hydrocephalus."
-        },
-        {
-            id: 23,
-            prompt: "Identify this structure:",
-            image: "images/q23_Neuro_RemyC_CohanR.png",
-            options: ["Optic radiation",
-                      "External capsule", 
-                      "Corpus callosum", 
-                      "Hippocampus"],
-            answer: "Corpus callosum",
-            funFact: "The corpus callosum is the largest commissural fibre bundle in humans and allows communication between the two cerebral hemispheres. Now go read about split brain patients!"
-        },
-        {
-            id: 24,
-            prompt: "The red arrow is pointing at______, and the green arrow is pointing at the ______.",
-            image: "images/q24_Neuro_RemyC_CohanR.png",
-            options: ["thalamus; substantia nigra ",
-                      "putamen; external capsule",
-                      "external capsule; putamen",
-                      "substantia nigra; thalamus"],
-            answer: "external capsule; putamen",
-            funFact: "The external capsule is a white matter sheet lateral to the putamen; nearby deep grey and white matter structures are common landmarks in coronal neuroanatomy."
-        },
-        {
-            id: 25,
-            prompt: "Name the cortical area and the corresponding lobe.",
-            image: "images/q25_Neuro_RemyC_CohanR.png",
-            options: ["A1; Temporal lobe",
-                      "Heschl's gyrus; occipital lobe",
-                      "S1; parietal lobe",
-                      "V1; occipital lobe",
-                      "V5/MT; rostro-medial occipital lobe"
-            ],
-            answer: "V1; occipital lobe",
-            funFact: "In humans, lesions of primary visual cortex can produce contralateral homonymous visual field deficits, depending on lesion extent and retinotopic location. Also, if you ask a subject to close their eyes and stimulate V1, or other occipital visual areas, with TMS, they may perceive a flash of light called a phosphene. Hubel and Wiesel won the Nobel Prize in Physiology or Medicine in 1981 for their work on visual processing in the brain. David Hubel was the Canadian born member of the pair; he was born in Windsor, Ontario, and later grew up in Montreal. See? you could be the next Hubel! "
-        },
-        {
-            id: 26,
-            prompt: "Name the structures in the blue and red areas?",
-            image: "images/q26_Neuro_RemyC_CohanR.png",
-            options: [
-                "Lateral geniculate (blue); mammillary bodies (red)",
-                "Medial geniculate (red); lateral geniculate (blue)",
-                "Hipothalamus (red); Habenula (blue)",
-                "Hippocampus (red); amygdala (blue)"
-            ],
-            answer: "Hippocampus (red); amygdala (blue)",
-            funFact: "The amygdala sits immediately anterior to the hippocampus in the medial temporal lobe, which makes anatomical sense: the hippocampus helps encode context and memory, while the amygdala adds emotional salience, especially fear, threat, and reward value. Clinically, amygdala/mesial temporal involvement can produce temporal lobe seizures with fear, déjà vu, autonomic symptoms, or emotional auras. It also communicates with broader aversion and reward circuits, including pathways that influence the habenula, a key node for negative reward prediction and avoidance behaviour. A classic parasite related example is Toxoplasma gondii: infected rodents can show reduced aversion to cat odour, probably by disrupting fear and anxiety circuits involving the amygdala rather than literally making them fearless in a cartoonish way."
-        },
-        {
-            id: 27,
-            prompt: "Name the structure the green arrow is pointing at?",
-            image: "images/q27_Neuro_RemyC_CohanR.png",
-            options: [
-                "Internal capsule",
-                "External capsule",
-                "Anterior commisure",
-                "Optic chiasm",
-                "Posterior commisure"
-            ],
-            answer: "Anterior commisure",
-            funFact: "The anterior commissure is a small but important white matter tract crossing the midline near the front of the third ventricle. In human neuroimaging, the anterior commissure and posterior commissure define the classic AC-PC line used for image orientation, stereotactic space, and Talairach style coordinate systems. So even though the anterior commissure looks tiny, it became one of the major anatomical landmarks for putting brains into a common coordinate frame."
-        },
-        {
-            id: 28,
-            prompt: "What is the name of this bilateral structure?",
-            image: "images/q28_Neuro_RemyC_CohanR.png",
-            options: [
-                "Hippocampus",
-                "Superior colliculus",
-                "Caudate nucleus",
-                "Globus pallidus"
-            ],
-            answer: "Caudate nucleus",
-            funFact: "This was a tough one! The hippocampus is a curved medial temporal structure that follows the arc of the lateral ventricle, so it can appear in different shapes depending on the cut plane. In sagittal views it can resemble the classic ‘seahorse’ shape (hence the name). Like the caudate nucleus and lateral ventricle, it has a C-shaped course, which is why these deep structures seem to reappear across several slices rather than showing up only once. Limited adult neurogenesis has been reported in the dentate gyrus, although the extent of this in adult humans is still debated. [check this paper if you have thought the answer should be hippocampus, caudate or thalamus: https://pmc.ncbi.nlm.nih.gov/articles/PMC3597426/"
-        },
-        {
-            id: 29,
-            prompt: "Choose the option that correctly identifies the name of each structure?",
-            image: "images/q29_Neuro_RemyC_CohanR.png",
-            options: [
-                "Olfactory peduncle (green); spinal cord (blue); cerebellum (orange); vegus nerve (purple); hypophysis (red) ",
-                "Optic tract (green); medulla oblangata (orange); cerebellum (spinal cord); hypophysis (red); basilar artery (purple)",
-                "Optic tract (green); oculomotor nerve (orange); basilar artery (purple); cerebellum (spinal cord); pituitary gland (red)",
-                "Olfactory bulb (green); medulla oblongata (blue); pons (orange); optic chiasm (red); abducens nerve (purple)"
-            ],
-            answer: "Olfactory bulb (green); medulla oblongata (blue); pons (orange); optic chiasm (red); abducens nerve (purple)",
-            funFact: "This ventral view shows several structures that are clinically useful landmarks. The optic chiasm is where nasal retinal fibres cross, so lesions here classically cause bitemporal visual field loss. The abducens nerve controls lateral eye movement through the lateral rectus muscle; because it has a long intracranial course, it is vulnerable to raised intracranial pressure and can produce horizontal diplopia. The pons and medulla contain major cranial nerve nuclei and vital autonomic pathways, which is why small brainstem lesions can have major clinical consequences."
-        },
-        {
-            id: 30,
-            prompt: "Name each structure in order of the assigned numbers?",
-            image: "images/q30_Neuro_RemyC_CohanR.png",
-            options: [
-                "Thalamus (1); putamen (2); substantia nigra (3); insula (4); corona radiata (5) ",
-                "Thalamic reticular nucleus (1); globus pallidus (2); substantia nigra (3); insula (4); external capule (5)",
-                "Caudate (1); internal capsule (2); external capsule (3); putamen (4); globus pallidus (5)",
-                "Thalamus (1); corona radiata (2); insula (3); substantia nigra (4); putamen (5)"
-            ],
-            answer: "Caudate (1); internal capsule (2); external capsule (3); putamen (4); globus pallidus (5)",
-            funFact: "This slice is useful because it shows the relationship between deep grey nuclei and white matter capsules. The caudate and putamen together form the striatum, the major input region of the basal ganglia. The internal capsule is the major white matter highway carrying motor and sensory fibres between cortex, thalamus, brainstem, and spinal cord; small strokes here can cause dense contralateral weakness because so many fibres are tightly packed. The external capsule sits more laterally, between the putamen and claustrum/insula region. For an excellent resource, check out University of Guelph's neuroanatomy material: https://www.uoguelph.ca/psychology/lab/sheep-brain/coronal-cuts#plate11."
-        }
-    ];
+            <strong>Note:</strong>
 
-    function renderJumpLinks() {
-        const jumpLinks = document.getElementById("question-jump-links");
-        jumpLinks.innerHTML = questions.map(q => `<a href="#question-${q.id}">Q${q.id}</a>`).join("");
-    }
+            You cannot submit each question separately. Choose the correct
+            option for all questions, then scroll back up and press the
+            submit button. There is no submit button at the bottom.
 
-    function renderQuiz() {
-        const quizForm = document.getElementById("quiz-form");
-        quizForm.innerHTML = "";
+            The submit button is placed at the top by design, so you review
+            your answers one last time as you scroll up to submit.
 
-        questions.forEach((q) => {
-            const card = document.createElement("section");
-            card.className = "question-card";
-            card.id = `question-${q.id}`;
+            Your hippocampus gets one last encoding opportunity; you never
+            know, maybe long-term potentiation even kicks in :).
 
-            const optionsHTML = q.options.map((option, index) => {
-                const optionId = `q${q.id}_option${index}`;
-                return `
-                    <label class="option-label" for="${optionId}" data-question="${q.id}" data-option="${escapeHTML(option)}">
-                        <input id="${optionId}" type="radio" name="q${q.id}" value="${escapeHTML(option)}" onchange="updateProgress()">
-                        ${escapeHTML(option)}
-                    </label>
-                `;
-            }).join("");
+            After you press "submit", you should be able to see the feedback
+            (and fun facts) for each question you answer correctly.
 
-            card.innerHTML = `
-                <h3>Question ${q.id}</h3>
-                <figure class="question-image-wrap">
-                    <img src="${q.image}" alt="Question ${q.id} sheep brain anatomy image" loading="lazy">
-                    <figcaption>Question ${q.id}</figcaption>
-                </figure>
-                <p>${escapeHTML(q.prompt)}</p>
-                <div class="options">
-                    ${optionsHTML}
+        </div>
+
+        <div class="notice-box">
+
+            <strong>Unlock rule:</strong>
+
+            Score at least <strong>27 out of 30</strong> to unlock the
+            downloadable teaching slides, T1 and PD (proton density)
+            NIfTI MR images.
+
+            You can then load the MRI files in the
+
+            <a href="https://neuropsis.org/nifti_viewer.html"
+               target="_blank"
+               rel="noopener noreferrer">
+                interactive NIfTI viewer
+            </a>.
+
+        </div>
+
+        <!-- ================= QUESTION NAVIGATION ================= -->
+
+        <div class="top-links"
+             id="question-jump-links"
+             aria-label="Jump to a question">
+        </div>
+
+        <!-- ================= QUIZ CONTROLS ================= -->
+
+        <div class="quiz-controls"
+             id="quiz-controls">
+
+            <div class="quiz-status">
+
+                <span class="score-pill">
+                    Passing score: 27 / 30
+                </span>
+
+                <span class="progress-text"
+                      id="progress-text"
+                      aria-live="polite">
+                    Answered: 0 / 30
+                </span>
+
+            </div>
+
+            <div class="quiz-actions">
+
+                <button type="button"
+                        onclick="gradeQuiz()">
+                    Submit quiz
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        onclick="resetQuiz()">
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ================= QUIZ ================= -->
+
+        <form id="quiz-form"
+              aria-label="Neuroanatomy quiz">
+        </form>
+
+        <!-- ================= RESULTS ================= -->
+
+        <div id="results">
+
+            <h3>Results</h3>
+
+            <p id="score-text"
+               aria-live="polite">
+                Submit the quiz to see your score.
+            </p>
+
+            <p id="unlock-text"
+               class="locked-note">
+                Downloads are locked until a passing score is reached.
+            </p>
+
+            <!-- ================= DOWNLOADS ================= -->
+
+            <div id="download-section">
+
+                <h3>
+                    <i class="fas fa-check-circle"
+                       aria-hidden="true"></i>
+                    Downloads unlocked
+                </h3>
+
+                <p>
+                    Good job!!! You passed the quiz. Download the files
+                    below and open the MRI files in the interactive NIfTI viewer.
+                </p>
+
+                <div class="download-grid">
+
+                    <a class="download-card"
+                       href="images/sheep_brain_teaching_slides.pdf"
+                       download>
+
+                        <i class="fas fa-file-pdf"
+                           aria-hidden="true"></i>
+
+                        Download slides
+
+                    </a>
+
+                    <a class="download-card"
+                       href="images/Lady_Baa-Baa_RC_w.nii.gz"
+                       download>
+
+                        <i class="fas fa-brain"
+                           aria-hidden="true"></i>
+
+                        Download T1 NIfTI
+
+                    </a>
+
+                    <a class="download-card"
+                       href="images/Lady_Baa-Baa_RC_PD.nii.gz"
+                       download>
+
+                        <i class="fas fa-brain"
+                           aria-hidden="true"></i>
+
+                        Download PD NIfTI
+
+                    </a>
+
                 </div>
-                <div class="feedback" id="feedback-${q.id}"></div>
-                <div class="fun-fact" id="funfact-${q.id}"></div>
-            `;
 
-            quizForm.appendChild(card);
-        });
-    }
+                <p class="small-note">
 
-    function gradeQuiz() {
-        let score = 0;
-        let unanswered = 0;
+                    Teaching materials are available under CC BY 4.0
+                    with author attribution.
 
-        clearOptionStyles();
-        hideFunFacts();
+                </p>
 
-        questions.forEach((q) => {
-            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
-            const feedback = document.getElementById(`feedback-${q.id}`);
-            const funFactBox = document.getElementById(`funfact-${q.id}`);
+            </div>
 
-            if (!selected) {
-                unanswered += 1;
-                feedback.textContent = "No answer selected.";
-                feedback.className = "feedback incorrect";
-                return;
-            }
+        </div>
 
-            const selectedLabel = selected.closest("label");
+    </main>
 
-            if (selected.value === q.answer) {
-                score += 1;
-                feedback.textContent = "Correct.";
-                feedback.className = "feedback correct";
-                if (selectedLabel) selectedLabel.classList.add("correct-answer");
+    <script>
 
-                if (funFactBox && q.funFact) {
-                    funFactBox.innerHTML = `<strong>Fun fact:</strong> ${escapeHTML(q.funFact)}`;
-                    funFactBox.style.display = "block";
+        /* ==================================================
+           NEUROANATOMY QUIZ
+
+           Original 30 questions and answer keys.
+           Passing score remains 27 out of 30.
+
+           Lady Baa-Baa lives on!
+           ================================================== */
+
+        const passingScore = 27;
+
+        const questions = [
+
+            {
+                id: 1,
+                prompt: "Each red circle marks a different structure in a different view (plane) of the specimen. Only one structure-view pairing below is correct. Which option is correct?",
+                image: "images/q1_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Infundibulum (caudal)",
+                    "Longitudinal fissure (ventral)",
+                    "Infundibulum (caudal)",
+                    "Optic chiasm (dorsal)",
+                    "Optic chiasm (ventral)"
+                ],
+                answer: "Optic chiasm (ventral)",
+                funFact: "In humans, the optic chiasm is where nasal retinal fibres cross, which is why a chiasmal lesion classically causes bitemporal visual field loss."
+            },
+
+            {
+                id: 2,
+                prompt: "Choose the option that correctly names the structure assigned to each number.",
+                image: "images/q2_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Primary motor cortex (2), primary sensory cortex (3), internal capsule (4), longitudinal fissure (1)",
+                    "Longitudinal fissure (1), optic radiation (4), primary motor cortex (3), primary sensory cortex (3)",
+                    "Sulcus (1), white matter (4), grey matter (3), gyrus (2)",
+                    "Hippocampus (3), arcuate fasciculus (4), temporoparietal junction (2), central sulcus (cruciate sulcus) (1)"
+                ],
+                answer: "Sulcus (1), white matter (4), grey matter (3), gyrus (2)",
+                funFact: "In the sheep brain, the motor and somatosensory cortical regions are organised around the cruciate sulcus/fissure rather than a central sulcus used in human neuroanatomy. A sulcus is a cortical groove and a gyrus is a cortical ridge; this folding increases cortical surface area without needing a much larger skull."
+            },
+
+            {
+                id: 3,
+                prompt: "Which option correctly identifies the correct plane for each number.",
+                image: "images/q3_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Coronal (1, 5, and 6), sagittal (4, 5, and 7), axial (2, 3, and 5)",
+                    "Sagittal (3, 4, and 7), axial (6), coronal (1 and 5)",
+                    "Axial (3, 4 and 7), coronal (2 and 6), sagittal (1 and 5)"
+                ],
+                answer: "Axial (3, 4 and 7), coronal (2 and 6), sagittal (1 and 5)",
+                funFact: "Plane recognition matters because the same structure can look completely different in axial, coronal, and sagittal views (especially structures like the thalamus, fornix, hippocampus, and basal ganglia)."
+            },
+
+            {
+                id: 4,
+                prompt: "Identify the correct membrane/meningeal layer or matter. (Image A = shiny covering around the brain; Image B = thick covering being cut by the scalpel)",
+                image: "images/q4_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Arachnoid (B), pia (A)",
+                    "Dura (A), arachnoid (B)",
+                    "Pia (A), arachnoid (B)",
+                    "Pia (A), dura (B)"
+                ],
+                answer: "Pia (A), dura (B)",
+                funFact: "The dura is the tough outer meningeal layer, while the pia closely invests the brain surface and follows the sulci."
+            },
+
+            {
+                id: 5,
+                prompt: "Choose the option that correctly identifies all the structures.",
+                image: "images/q5_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Cerebellum (4), occipital pole (3), central fissure (2), longitudinal gyrus (1)",
+                    "Central sulcus (cruciate sulcus) (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
+                    "Central fissure (2), longitudinal gyrus (1), midbrain (4), temporal gyrus (3)",
+                    "Midbrain (4), temporal gyrus (3), central gyrus (2), longitudinal fissure (1)"
+                ],
+                answer: "Central sulcus (cruciate sulcus) (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
+                funFact: "The cerebellum is classically associated with coordination (finger to nose test), timing, motor learning, and balance rather than primary muscle strength."
+            },
+
+            {
+                id: 6,
+                prompt: "Name this area.",
+                image: "images/q6_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Central gyrus",
+                    "Primary motor cortex (M1)",
+                    "Temporoparietal gyrus",
+                    "Primary sensory cortex (S1)"
+                ],
+                answer: "Primary motor cortex (M1)",
+                funFact: "In humans, lesions of the primary motor cortex or its descending pathways can cause contralateral weakness, especially for skilled distal movements."
+            },
+
+            {
+                id: 7,
+                prompt: "Name this area.",
+                image: "images/q7_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Central gyrus",
+                    "Primary motor cortex (M1)",
+                    "Temporoparietal gyrus",
+                    "Primary sensory cortex (S1)"
+                ],
+                answer: "Primary sensory cortex (S1)",
+                funFact: "You've already identified the central sulcus (cruciate sulcus) in previous questions. You should now be able to identify the precentral (M1) and postcentral (S1) gyri....now here is the fun fact: The primary sensory cortex receives somatotopic sensory input; focal lesions can cause contralateral loss of discriminative touch, proprioception, and cortical sensory functions..boring!."
+            },
+
+            {
+                id: 8,
+                prompt: "Name this structure.",
+                image: "images/q8_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Infundibulum",
+                    "Mammillary bodies",
+                    "Optic reticulata",
+                    "Optic chiasm",
+                    "Hypothalamus"
+                ],
+                answer: "Optic chiasm",
+                funFact: "The optic chiasm is a major visual pathway crossing point; its anatomy explains why midline sellar/suprasellar lesions can produce temporal visual field loss."
+            },
+
+            {
+                id: 9,
+                prompt: "Choose the option that correctly identifies each structure assigned to each number.",
+                image: "images/q9_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Caudate nucleus (1), pineal gland (3), anterior commissure (2), thalamus (4), pons (5)",
+                    "Anterior commissure (1), pineal gland (3), posterior commissure (2), thalamus (4), pons (5)",
+                    "Lateral ventricle (1), putamen (3), posterior commissure (2), pons (4), medulla oblongata (5)",
+                    "Corpus callosum, splenium (1), corpus callosum, genu (2), thalamus (3), pons (4), medulla oblongata (5)"
+                ],
+                answer: "Corpus callosum, splenium (1), corpus callosum, genu (2), thalamus (3), pons (4), medulla oblongata (5)",
+                funFact: "The medulla contains major autonomic and long-tract pathways. The pons is a key bridge between cortex, cerebellum, and brainstem systems. Lesions involving the ventral pons can cause locked-in syndrome (now go watch The Diving Bell and the Butterfly!)."
+            },
+
+            {
+                id: 10,
+                prompt: "Red is the thalamus and blue is the corpus callosum. What is green?",
+                image: "images/q10_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Lateral ventricle",
+                    "Putamen",
+                    "Caudate nucleus",
+                    "Cingulate cortex",
+                    "Third ventricle",
+                    "Optic radiation"
+                ],
+                answer: "Cingulate cortex",
+                funFact: "The cingulate cortex is part of limbic and control networks and is involved in attention, affect, pain processing, and action monitoring."
+            },
+
+            {
+                id: 11,
+                prompt: "Name the structure assigned to each colour: red, green, and blue. The same structure is tagged in different planes.",
+                image: "images/q11_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Optic radiation (red), medulla oblongata (green), pons (blue)",
+                    "Optic chiasm (red), spinal cord (green), thalamus (blue)",
+                    "Olfactory bulb (red), spinal cord (green), thalamus (blue)",
+                    "Optic nerve (red), spinal cord (green), pons (blue)"
+                ],
+                answer: "Optic nerve (red), spinal cord (green), pons (blue)",
+                funFact: "The optic nerve is technically a central nervous system tract, not a peripheral nerve, because it is an extension of the diencephalon."
+            },
+
+            {
+                id: 12,
+                prompt: "The structure circled in red is ______, and the dotted line shows ______.",
+                image: "images/q12_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Thalamus; medulla oblongata",
+                    "Corpus callosum, splenium; pons",
+                    "Pineal gland; spinal cord",
+                    "Posterior commissure; pons"
+                ],
+                answer: "Thalamus; medulla oblongata",
+                funFact: "The thalamus is a major relay and integration hub; many sensory, motor, limbic, and cognitive circuits pass through thalamic nuclei."
+            },
+
+            {
+                id: 13,
+                prompt: "The structure in the red circle is ______, and the structure in the green box is ______.",
+                image: "images/q13_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Optic radiation; eyes",
+                    "White matter bundles; olfactory bulb",
+                    "Optic nerve; corpus callosum",
+                    "Corona radiata; dura mater"
+                ],
+                answer: "White matter bundles; olfactory bulb",
+                funFact: "Olfactory pathways are unusual because they reach primary olfactory cortex without first relaying through the thalamus."
+            },
+
+            {
+                id: 14,
+                prompt: "Name the structure assigned to each number.",
+                image: "images/q14_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Pineal gland (1), superior olive (2), cerebellum (3)",
+                    "Pineal gland (1), hypothalamus (2), cerebellum (3)",
+                    "Superior colliculus (1), inferior colliculus (2), arbor vitae (3)",
+                    "Superior olive (1), inferior olive (2), cerebellum (3)"
+                ],
+                answer: "Superior colliculus (1), inferior colliculus (2), arbor vitae (3)",
+                funFact: "The superior colliculus is involved in orienting eye/head movements to visual stimuli, while the inferior colliculus is a major auditory midbrain relay."
+            },
+
+            {
+                id: 15,
+                prompt: "Name the structure assigned to each number. Also identify the structures marked with red and blue lines, separated by a dashed green line.",
+                image: "images/q15_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Thalamus (1), hypothalamus (2), fourth ventricle (3), hypophysis (4); red lines = posterior commissure; blue lines = anterior commissure",
+                    "Substantia nigra (1), hypothalamus (2), fourth ventricle (3), thalamus (4); red lines = pulvinar; blue lines = pineal gland",
+                    "Hippocampus (1); pineal gland (2); lateral ventricle (3); corpora quadrigemina (4); red lines = superior colliculus; blue lines = inferior colliculus"
+                ],
+                answer: "Hippocampus (1); pineal gland (2); lateral ventricle (3); corpora quadrigemina (4); red lines = superior colliculus; blue lines = inferior colliculus",
+                funFact: "The hippocampus is essential for episodic memory formation; bilateral medial temporal damage can produce severe anterograde amnesia...remember Patient H.M?!"
+            },
+
+            {
+                id: 16,
+                prompt: "What is the structure the red arrow is pointing to?",
+                image: "images/q16_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Caudate",
+                    "Head of thalamus/pulvinar",
+                    "Lateral geniculate nucleus of the thalamus",
+                    "Putamen"
+                ],
+                answer: "Caudate",
+                funFact: "The caudate nucleus is part of the striatum and contributes to cortico-basal ganglia loops involved in action selection, learning, and cognition."
+            },
+
+            {
+                id: 17,
+                prompt: "Studies in humans have shown that ______ is a small epithalamic structure that acts as a central hub connecting the forebrain and midbrain, regulating key neurotransmitters to process aversion and reward inhibition.",
+                image: "images/q17_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Cerebellar peduncle",
+                    "Internal capsule",
+                    "Corpora quadrigemina",
+                    "External capsule",
+                    "Habenula"
+                ],
+                answer: "Habenula",
+                funFact: "The habenula is linked to aversion, reward prediction, and monoaminergic regulation, which is why it attracts interest in depression research."
+            },
+
+            {
+                id: 18,
+                prompt: "In humans, repetitive transcranial magnetic stimulation (rTMS) is an FDA-approved treatment for medication-resistant depression. Because the effective stimulation depth of conventional rTMS is limited, stimulation is usually applied to a superficial cortical target, most commonly the dorsolateral prefrontal cortex (DLPFC). The choice of this target was influenced by studies showing the importance of the __________ in major depressive disorder and its functional connectivity with the DLPFC. Although this is not directly homologous to the sheep brain, the rough location of the human DLPFC would correspond approximately to label number ____.",
+                image: "images/q18_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Subgenual cingulate cortex (1); DLPFC (2)",
+                    "Suprasplenial cingulate cortex (3); DLPFC (4)",
+                    "Thalamus (5); suprasplenial cingulate cortex (3)",
+                    "Suprasplenial cingulate cortex (3); primary motor cortex (4)"
+                ],
+                answer: "Subgenual cingulate cortex (1); DLPFC (2)",
+                funFact: "The subgenual cingulate cortex has been heavily studied in depression because of its connectivity with mood regulation networks, including prefrontal regions."
+            },
+
+            {
+                id: 19,
+                prompt: "In which coronal slice(s) are the thalamus, corpus callosum, and optic chiasm all visible at the same time? Choose the correct slice number(s).",
+                image: "images/q19_Neuro_RemyC_CohanR.png",
+                options: [
+                    "1, 2, 8, 10",
+                    "3, 7, 8, 9, 10",
+                    "5, 6, 7, 8, 9, 10",
+                    "6, 7",
+                    "6",
+                    "4",
+                    "3, 7"
+                ],
+                answer: "4",
+                funFact: "The fun fact is that you're getting better at this and thank goodness you did not choose (six seven)...get it?!"
+            },
+
+            {
+                id: 20,
+                prompt: "What are the structures the arrows are pointing to? Choose the correct option that assigns each colour to the correct structure.",
+                image: "images/q20_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Internal capsule (yellow), putamen (red), globus pallidus (blue), striatum (purple)",
+                    "Pulvinar (yellow), head of caudate (red), thalamus (blue), internal capsule (purple)",
+                    "Medial geniculate nucleus (yellow), head of caudate (red), pulvinar (blue), external capsule (purple)",
+                    "Amygdala (yellow), globus pallidus (red), substantia nigra (blue), globus pallidus pars compacta (purple)"
+                ],
+                answer: "Pulvinar (yellow), head of caudate (red), thalamus (blue), internal capsule (purple)",
+                funFact: "The internal capsule is a compact white matter highway; small strokes here can cause major motor deficits because many fibres are tightly packed."
+            },
+
+            {
+                id: 21,
+                prompt: "Identify the correct structures. Choose the correct option that assigns each colour to the correct structure.",
+                image: "images/q21_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Amygdala (red), medial geniculate (yellow), globus pallidus (blue)",
+                    "Pulvinar (blue), head of caudate (yellow), thalamus (red)",
+                    "Medial geniculate nucleus (yellow), corpus callosum (red), pulvinar (blue)",
+                    "Hippocampus (red), lateral geniculate (yellow), internal capsule (blue)"
+                ],
+                answer: "Hippocampus (red), lateral geniculate (yellow), internal capsule (blue)",
+                funFact: "The lateral geniculate nucleus is the thalamic relay for visual information travelling from the retina to primary visual cortex."
+            },
+
+            {
+                id: 22,
+                prompt: "What is the name and function of this opening?",
+                image: "images/q22_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Third ventricle; CSF production ",
+                    "Third ventricle; carries CSF from the third ventricle to the lateral ventricle",
+                    "Fourth ventricle; carries CSF from the third ventricle to the lateral ventricle",
+                    "Third ventricle; CSF production",
+                    "Aqueduct of Sylvius; carries CSF from the third ventricle to the fourth ventricle",
+                    "Central foramen; carries CSF from the third ventricle to the fourth ventricle"
+                ],
+                answer: "Aqueduct of Sylvius; carries CSF from the third ventricle to the fourth ventricle",
+                funFact: "The Aqueduct of Sylvius is narrow, so obstruction here can block CSF flow between the third and fourth ventricles and contribute to hydrocephalus."
+            },
+
+            {
+                id: 23,
+                prompt: "Identify this structure:",
+                image: "images/q23_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Optic radiation",
+                    "External capsule",
+                    "Corpus callosum",
+                    "Hippocampus"
+                ],
+                answer: "Corpus callosum",
+                funFact: "The corpus callosum is the largest commissural fibre bundle in humans and allows communication between the two cerebral hemispheres. Now go read about split brain patients!"
+            },
+
+            {
+                id: 24,
+                prompt: "The red arrow is pointing at ______, and the green arrow is pointing at the ______.",
+                image: "images/q24_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Thalamus; substantia nigra",
+                    "Putamen; external capsule",
+                    "External capsule; putamen",
+                    "Substantia nigra; thalamus"
+                ],
+                answer: "External capsule; putamen",
+                funFact: "The external capsule is a white matter sheet lateral to the putamen; nearby deep grey and white matter structures are common landmarks in coronal neuroanatomy."
+            },
+
+            {
+                id: 25,
+                prompt: "Name the cortical area and the corresponding lobe.",
+                image: "images/q25_Neuro_RemyC_CohanR.png",
+                options: [
+                    "A1; Temporal lobe",
+                    "Heschl's gyrus; occipital lobe",
+                    "S1; parietal lobe",
+                    "V1; occipital lobe",
+                    "V5/MT; rostro-medial occipital lobe"
+                ],
+                answer: "V1; occipital lobe",
+                funFact: "In humans, lesions of primary visual cortex can produce contralateral homonymous visual field deficits, depending on lesion extent and retinotopic location. Also, if you ask a subject to close their eyes and stimulate V1, or other occipital visual areas, with TMS, they may perceive a flash of light called a phosphene. Hubel and Wiesel won the Nobel Prize in Physiology or Medicine in 1981 for their work on visual processing in the brain. David Hubel was the Canadian-born member of the pair; he was born in Windsor, Ontario, and later grew up in Montreal. See? you could be the next Hubel!"
+            },
+
+            {
+                id: 26,
+                prompt: "Name the structures in the blue and red areas.",
+                image: "images/q26_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Lateral geniculate (blue); mammillary bodies (red)",
+                    "Medial geniculate (red); lateral geniculate (blue)",
+                    "Hypothalamus (red); Habenula (blue)",
+                    "Hippocampus (red); amygdala (blue)"
+                ],
+                answer: "Hippocampus (red); amygdala (blue)",
+                funFact: "The amygdala sits immediately anterior to the hippocampus in the medial temporal lobe, which makes anatomical sense: the hippocampus helps encode context and memory, while the amygdala adds emotional salience, especially fear, threat, and reward value. Clinically, amygdala/mesial temporal involvement can produce temporal lobe seizures with fear, déjà vu, autonomic symptoms, or emotional auras. It also communicates with broader aversion and reward circuits, including pathways that influence the habenula, a key node for negative reward prediction and avoidance behaviour. A classic parasite-related example is Toxoplasma gondii: infected rodents can show reduced aversion to cat odour, probably by disrupting fear and anxiety circuits involving the amygdala rather than literally making them fearless in a cartoonish way."
+            },
+
+            {
+                id: 27,
+                prompt: "Name the structure the green arrow is pointing at.",
+                image: "images/q27_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Internal capsule",
+                    "External capsule",
+                    "Anterior commissure",
+                    "Optic chiasm",
+                    "Posterior commissure"
+                ],
+                answer: "Anterior commissure",
+                funFact: "The anterior commissure is a small but important white matter tract crossing the midline near the front of the third ventricle. In human neuroimaging, the anterior commissure and posterior commissure define the classic AC-PC line used for image orientation, stereotactic space, and Talairach-style coordinate systems. So even though the anterior commissure looks tiny, it became one of the major anatomical landmarks for putting brains into a common coordinate frame."
+            },
+
+            {
+                id: 28,
+                prompt: "What is the name of this bilateral structure?",
+                image: "images/q28_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Hippocampus",
+                    "Superior colliculus",
+                    "Caudate nucleus",
+                    "Globus pallidus"
+                ],
+                answer: "Caudate nucleus",
+                funFact: "This was a tough one! The hippocampus is a curved medial temporal structure that follows the arc of the lateral ventricle, so it can appear in different shapes depending on the cut plane. In sagittal views it can resemble the classic ‘seahorse’ shape (hence the name). Like the caudate nucleus and lateral ventricle, it has a C-shaped course, which is why these deep structures seem to reappear across several slices rather than showing up only once. Limited adult neurogenesis has been reported in the dentate gyrus, although the extent of this in adult humans is still debated. Check this paper if you thought the answer should be hippocampus, caudate or thalamus:",
+                reference: {
+                    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3597426/",
+                    label: "View the paper on PubMed Central"
                 }
-            } else {
-                feedback.textContent = "Incorrect. Try that one again before the next attempt.";
-                feedback.className = "feedback incorrect";
-                if (selectedLabel) selectedLabel.classList.add("wrong-answer");
+            },
+
+            {
+                id: 29,
+                prompt: "Choose the option that correctly identifies the name of each structure.",
+                image: "images/q29_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Olfactory peduncle (green); spinal cord (blue); cerebellum (orange); vagus nerve (purple); hypophysis (red)",
+                    "Optic tract (green); medulla oblongata (orange); cerebellum (spinal cord); hypophysis (red); basilar artery (purple)",
+                    "Optic tract (green); oculomotor nerve (orange); basilar artery (purple); cerebellum (spinal cord); pituitary gland (red)",
+                    "Olfactory bulb (green); medulla oblongata (blue); pons (orange); optic chiasm (red); abducens nerve (purple)"
+                ],
+                answer: "Olfactory bulb (green); medulla oblongata (blue); pons (orange); optic chiasm (red); abducens nerve (purple)",
+                funFact: "This ventral view shows several structures that are clinically useful landmarks. The optic chiasm is where nasal retinal fibres cross, so lesions here classically cause bitemporal visual field loss. The abducens nerve controls lateral eye movement through the lateral rectus muscle; because it has a long intracranial course, it is vulnerable to raised intracranial pressure and can produce horizontal diplopia. The pons and medulla contain major cranial nerve nuclei and vital autonomic pathways, which is why small brainstem lesions can have major clinical consequences."
+            },
+
+            {
+                id: 30,
+                prompt: "Name each structure in order of the assigned numbers.",
+                image: "images/q30_Neuro_RemyC_CohanR.png",
+                options: [
+                    "Thalamus (1); putamen (2); substantia nigra (3); insula (4); corona radiata (5)",
+                    "Thalamic reticular nucleus (1); globus pallidus (2); substantia nigra (3); insula (4); external capsule (5)",
+                    "Caudate (1); internal capsule (2); external capsule (3); putamen (4); globus pallidus (5)",
+                    "Thalamus (1); corona radiata (2); insula (3); substantia nigra (4); putamen (5)"
+                ],
+                answer: "Caudate (1); internal capsule (2); external capsule (3); putamen (4); globus pallidus (5)",
+                funFact: "This slice is useful because it shows the relationship between deep grey nuclei and white matter capsules. The caudate and putamen together form the striatum, the major input region of the basal ganglia. The internal capsule is the major white matter highway carrying motor and sensory fibres between cortex, thalamus, brainstem, and spinal cord; small strokes here can cause dense contralateral weakness because so many fibres are tightly packed. The external capsule sits more laterally, between the putamen and claustrum/insula region. For an excellent resource, check out University of Guelph's neuroanatomy material:",
+                reference: {
+                    url: "https://www.uoguelph.ca/psychology/lab/sheep-brain/coronal-cuts#plate11",
+                    label: "University of Guelph: Sheep Brain Coronal Cuts"
+                }
             }
-        });
 
-        const scoreText = document.getElementById("score-text");
-        const unlockText = document.getElementById("unlock-text");
-        const downloadSection = document.getElementById("download-section");
+        ];
 
-        const percentage = Math.round((score / questions.length) * 100);
-        scoreText.textContent = `Your score: ${score} / ${questions.length} (${percentage}%). Unanswered questions: ${unanswered}.`;
+        /* ==================================================
+           QUESTION JUMP LINKS
+           Answered questions receive a dark navy background.
+           ================================================== */
 
-        if (score >= passingScore) {
-            unlockText.textContent = "Passed. Downloads are unlocked.";
-            unlockText.className = "feedback correct";
-            downloadSection.style.display = "block";
-        } else {
-            unlockText.textContent = `Not passed. You need at least ${passingScore} / ${questions.length}. Downloads remain locked. Correct answers and fun facts are only revealed for questions answered correctly.`;
-            unlockText.className = "locked-note";
-            downloadSection.style.display = "none";
+        function renderJumpLinks() {
+
+            const jumpLinks =
+                document.getElementById("question-jump-links");
+
+            jumpLinks.innerHTML = questions.map(q => `
+
+                <a href="#question-${q.id}"
+                   class="question-link"
+                   id="jump-${q.id}"
+                   aria-label="Jump to question ${q.id}">
+
+                    Q${q.id}
+
+                </a>
+
+            `).join("");
+
         }
 
-        document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+        /* ==================================================
+           RENDER THE QUIZ
+           ================================================== */
 
-    function resetQuiz() {
-        document.getElementById("quiz-form").reset();
+        function renderQuiz() {
 
-        questions.forEach((q) => {
-            const feedback = document.getElementById(`feedback-${q.id}`);
-            feedback.textContent = "";
-            feedback.className = "feedback";
-        });
+            const quizForm =
+                document.getElementById("quiz-form");
 
-        clearOptionStyles();
-        hideFunFacts();
+            quizForm.innerHTML = "";
+
+            questions.forEach(q => {
+
+                const card =
+                    document.createElement("section");
+
+                card.className = "question-card";
+
+                card.id = `question-${q.id}`;
+
+                card.setAttribute(
+                    "aria-labelledby",
+                    `heading-${q.id}`
+                );
+
+                const optionsHTML = q.options.map(
+                    (option, index) => {
+
+                        const optionId =
+                            `q${q.id}_option${index}`;
+
+                        return `
+
+                            <label class="option-label"
+                                   for="${optionId}"
+                                   data-question="${q.id}"
+                                   data-option="${escapeHTML(option)}">
+
+                                <input id="${optionId}"
+                                       type="radio"
+                                       name="q${q.id}"
+                                       value="${escapeHTML(option)}"
+                                       onchange="handleAnswerChange(${q.id})">
+
+                                <span>
+                                    ${escapeHTML(option)}
+                                </span>
+
+                            </label>
+
+                        `;
+
+                    }
+                ).join("");
+
+                card.innerHTML = `
+
+                    <h3 id="heading-${q.id}">
+                        Question ${q.id}
+                    </h3>
+
+                    <figure class="question-image-wrap">
+
+                        <img src="${q.image}"
+                             alt="Question ${q.id}: ovine brain anatomy and anatomical identification exercise"
+                             loading="lazy"
+                             decoding="async">
+
+                        <figcaption>
+                            Question ${q.id}
+                        </figcaption>
+
+                    </figure>
+
+                    <p class="question-prompt"
+                       id="prompt-${q.id}">
+
+                        ${escapeHTML(q.prompt)}
+
+                    </p>
+
+                    <div class="options"
+                         role="group"
+                         aria-labelledby="prompt-${q.id}">
+
+                        ${optionsHTML}
+
+                    </div>
+
+                    <div class="feedback"
+                         id="feedback-${q.id}"
+                         aria-live="polite">
+                    </div>
+
+                    <div class="fun-fact"
+                         id="funfact-${q.id}">
+                    </div>
+
+                `;
+
+                quizForm.appendChild(card);
+
+            });
+
+        }
+
+        /* ==================================================
+           FUN FACTS
+
+           Preserve original feedback.
+           Make the existing references clickable.
+           ================================================== */
+
+        function showFunFact(question, funFactBox) {
+
+            if (!funFactBox || !question.funFact) {
+
+                return;
+
+            }
+
+            funFactBox.replaceChildren();
+
+            const heading =
+                document.createElement("strong");
+
+            heading.textContent = "Fun fact: ";
+
+            funFactBox.appendChild(heading);
+
+            funFactBox.appendChild(
+                document.createTextNode(question.funFact)
+            );
+
+            if (question.reference) {
+
+                const referenceParagraph =
+                    document.createElement("p");
+
+                referenceParagraph.style.margin =
+                    "10px 0 0";
+
+                const link =
+                    document.createElement("a");
+
+                link.href =
+                    question.reference.url;
+
+                link.textContent =
+                    question.reference.label;
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                referenceParagraph.appendChild(link);
+
+                funFactBox.appendChild(
+                    referenceParagraph
+                );
+
+            }
+
+            funFactBox.style.display = "block";
+
+        }
+
+        /* ==================================================
+           QUIZ GRADING
+
+           Original rules retained:
+           - 30 questions
+           - Passing score of 27
+           - No individual question submission
+           - Incorrect answers are not revealed
+           - Fun facts shown only for correct answers
+           ================================================== */
+
+        function gradeQuiz() {
+
+            let score = 0;
+
+            let unanswered = 0;
+
+            clearOptionStyles();
+
+            hideFunFacts();
+
+            questions.forEach(q => {
+
+                const selected = document.querySelector(
+                    `input[name="q${q.id}"]:checked`
+                );
+
+                const feedback =
+                    document.getElementById(
+                        `feedback-${q.id}`
+                    );
+
+                const funFactBox =
+                    document.getElementById(
+                        `funfact-${q.id}`
+                    );
+
+                if (!selected) {
+
+                    unanswered += 1;
+
+                    feedback.textContent =
+                        "No answer selected.";
+
+                    feedback.className =
+                        "feedback incorrect";
+
+                    return;
+
+                }
+
+                const selectedLabel =
+                    selected.closest("label");
+
+                if (selected.value === q.answer) {
+
+                    score += 1;
+
+                    feedback.textContent =
+                        "Correct.";
+
+                    feedback.className =
+                        "feedback correct";
+
+                    if (selectedLabel) {
+
+                        selectedLabel.classList.add(
+                            "correct-answer"
+                        );
+
+                    }
+
+                    showFunFact(q, funFactBox);
+
+                } else {
+
+                    feedback.textContent =
+                        "Incorrect. Try that one again before the next attempt.";
+
+                    feedback.className =
+                        "feedback incorrect";
+
+                    if (selectedLabel) {
+
+                        selectedLabel.classList.add(
+                            "wrong-answer"
+                        );
+
+                    }
+
+                }
+
+            });
+
+            const scoreText =
+                document.getElementById("score-text");
+
+            const unlockText =
+                document.getElementById("unlock-text");
+
+            const downloadSection =
+                document.getElementById("download-section");
+
+            const percentage = Math.round(
+                (score / questions.length) * 100
+            );
+
+            scoreText.textContent =
+
+                `Your score: ${score} / ${questions.length} ` +
+
+                `(${percentage}%). ` +
+
+                `Unanswered questions: ${unanswered}.`;
+
+            if (score >= passingScore) {
+
+                unlockText.textContent =
+                    "Passed. Downloads are unlocked.";
+
+                unlockText.className =
+                    "feedback correct";
+
+                downloadSection.style.display =
+                    "block";
+
+            } else {
+
+                unlockText.textContent =
+
+                    `Not passed. You need at least ` +
+
+                    `${passingScore} / ${questions.length}. ` +
+
+                    `Downloads remain locked. Correct answers ` +
+
+                    `and fun facts are only revealed for ` +
+
+                    `questions answered correctly.`;
+
+                unlockText.className =
+                    "locked-note";
+
+                downloadSection.style.display =
+                    "none";
+
+            }
+
+            document.getElementById("results")
+                .scrollIntoView({
+
+                    behavior: preferredScrollBehavior(),
+
+                    block: "start"
+
+                });
+
+        }
+
+        /* ==================================================
+           ANSWER CHANGES
+
+           Remove stale feedback for a question when
+           the student selects a different answer.
+
+           Require another submission to obtain an
+           updated score.
+           ================================================== */
+
+        function handleAnswerChange(questionId) {
+
+            const questionCard =
+                document.getElementById(
+                    `question-${questionId}`
+                );
+
+            if (questionCard) {
+
+                questionCard
+                    .querySelectorAll(".option-label")
+                    .forEach(label => {
+
+                        label.classList.remove(
+                            "correct-answer",
+                            "wrong-answer"
+                        );
+
+                    });
+
+            }
+
+            const feedback =
+                document.getElementById(
+                    `feedback-${questionId}`
+                );
+
+            if (feedback) {
+
+                feedback.textContent = "";
+
+                feedback.className = "feedback";
+
+            }
+
+            const funFactBox =
+                document.getElementById(
+                    `funfact-${questionId}`
+                );
+
+            if (funFactBox) {
+
+                funFactBox.replaceChildren();
+
+                funFactBox.style.display = "none";
+
+            }
+
+            const scoreText =
+                document.getElementById("score-text");
+
+            if (
+                scoreText.textContent.startsWith(
+                    "Your score:"
+                )
+            ) {
+
+                scoreText.textContent =
+                    "Answers have changed. Submit the quiz again to update your score.";
+
+            }
+
+            updateProgress();
+
+        }
+
+        /* ==================================================
+           RESET QUIZ
+           ================================================== */
+
+        function resetQuiz() {
+
+            document.getElementById("quiz-form").reset();
+
+            questions.forEach(q => {
+
+                const feedback =
+                    document.getElementById(
+                        `feedback-${q.id}`
+                    );
+
+                feedback.textContent = "";
+
+                feedback.className = "feedback";
+
+            });
+
+            clearOptionStyles();
+
+            hideFunFacts();
+
+            updateProgress();
+
+            document.getElementById("score-text")
+                .textContent =
+                    "Submit the quiz to see your score.";
+
+            const unlockText =
+                document.getElementById("unlock-text");
+
+            unlockText.textContent =
+                "Downloads are locked until a passing score is reached.";
+
+            unlockText.className =
+                "locked-note";
+
+            document.getElementById("download-section")
+                .style.display = "none";
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: preferredScrollBehavior()
+
+            });
+
+        }
+
+        /* ==================================================
+           PROGRESS INDICATOR
+
+           Update the number of answered questions and
+           highlight the corresponding jump links.
+           ================================================== */
+
+        function updateProgress() {
+
+            let answered = 0;
+
+            questions.forEach(q => {
+
+                const selected = document.querySelector(
+                    `input[name="q${q.id}"]:checked`
+                );
+
+                const jumpLink =
+                    document.getElementById(
+                        `jump-${q.id}`
+                    );
+
+                if (selected) {
+
+                    answered += 1;
+
+                }
+
+                if (jumpLink) {
+
+                    jumpLink.classList.toggle(
+                        "answered",
+                        Boolean(selected)
+                    );
+
+                    jumpLink.setAttribute(
+
+                        "aria-label",
+
+                        `Jump to question ${q.id}` +
+
+                        (
+                            selected
+                                ? ", answered"
+                                : ", unanswered"
+                        )
+
+                    );
+
+                }
+
+            });
+
+            document.getElementById("progress-text")
+                .textContent =
+                    `Answered: ${answered} / ${questions.length}`;
+
+        }
+
+        /* ==================================================
+           CLEAR FEEDBACK STYLES
+           ================================================== */
+
+        function clearOptionStyles() {
+
+            document.querySelectorAll(".option-label")
+                .forEach(label => {
+
+                    label.classList.remove(
+                        "correct-answer",
+                        "wrong-answer"
+                    );
+
+                });
+
+        }
+
+        function hideFunFacts() {
+
+            document.querySelectorAll(".fun-fact")
+                .forEach(box => {
+
+                    box.replaceChildren();
+
+                    box.style.display = "none";
+
+                });
+
+        }
+
+        /* ==================================================
+           ESCAPE HTML
+           ================================================== */
+
+        function escapeHTML(str) {
+
+            return String(str)
+
+                .replace(/&/g, "&amp;")
+
+                .replace(/</g, "&lt;")
+
+                .replace(/>/g, "&gt;")
+
+                .replace(/\"/g, "&quot;")
+
+                .replace(/'/g, "&#039;");
+
+        }
+
+        /* ==================================================
+           RESPONSIVE STICKY CONTROLS
+
+           Measure actual navigation and quiz control
+           heights rather than assuming fixed values.
+           ================================================== */
+
+        function updateStickyOffsets() {
+
+            const nav =
+                document.getElementById(
+                    "main-navigation"
+                );
+
+            const controls =
+                document.getElementById(
+                    "quiz-controls"
+                );
+
+            const navHeight = nav
+
+                ? Math.ceil(
+                    nav.getBoundingClientRect().height
+                  )
+
+                : 0;
+
+            const controlsHeight = controls
+
+                ? Math.ceil(
+                    controls.getBoundingClientRect().height
+                  )
+
+                : 0;
+
+            document.documentElement.style.setProperty(
+
+                "--nav-height",
+
+                `${navHeight}px`
+
+            );
+
+            document.documentElement.style.setProperty(
+
+                "--quiz-controls-height",
+
+                `${controlsHeight}px`
+
+            );
+
+        }
+
+        function preferredScrollBehavior() {
+
+            return window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+
+                ? "auto"
+
+                : "smooth";
+
+        }
+
+        /* ==================================================
+           INITIALISE QUIZ
+           ================================================== */
+
+        renderJumpLinks();
+
+        renderQuiz();
+
         updateProgress();
 
-        document.getElementById("score-text").textContent = "Submit the quiz to see your score.";
-        document.getElementById("unlock-text").textContent = "Downloads are locked until a passing score is reached.";
-        document.getElementById("unlock-text").className = "locked-note";
-        document.getElementById("download-section").style.display = "none";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+        hideFunFacts();
 
-    function updateProgress() {
-        const answered = questions.filter(q => document.querySelector(`input[name="q${q.id}"]:checked`)).length;
-        document.getElementById("progress-text").textContent = `Answered: ${answered} / ${questions.length}`;
-    }
+        updateStickyOffsets();
 
-    function clearOptionStyles() {
-        document.querySelectorAll(".option-label").forEach(label => {
-            label.classList.remove("correct-answer", "wrong-answer");
-        });
-    }
+        // Prevent accidental native form submission.
 
-    function hideFunFacts() {
-        document.querySelectorAll(".fun-fact").forEach(box => {
-            box.innerHTML = "";
-            box.style.display = "none";
-        });
-    }
+        document.getElementById("quiz-form")
+            .addEventListener("submit", event => {
 
-    function escapeHTML(str) {
-        return String(str)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/\"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-    }
+                event.preventDefault();
 
-    renderJumpLinks();
-    renderQuiz();
-    updateProgress();
-    hideFunFacts();
-</script>
+            });
+
+        // Recalculate when the navigation wraps.
+
+        if ("ResizeObserver" in window) {
+
+            const stickyObserver =
+                new ResizeObserver(
+                    updateStickyOffsets
+                );
+
+            stickyObserver.observe(
+                document.getElementById(
+                    "main-navigation"
+                )
+            );
+
+            stickyObserver.observe(
+                document.getElementById(
+                    "quiz-controls"
+                )
+            );
+
+        } else {
+
+            window.addEventListener(
+                "resize",
+                updateStickyOffsets
+            );
+
+        }
+
+        // Recalculate once the web fonts are loaded.
+
+        if (document.fonts && document.fonts.ready) {
+
+            document.fonts.ready.then(
+                updateStickyOffsets
+            );
+
+        }
+
+        window.addEventListener(
+            "load",
+            updateStickyOffsets
+        );
+
+    </script>
 
 </body>
+
 </html>
