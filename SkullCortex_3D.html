@@ -1,580 +1,3453 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>MNI Atlas + Mesh Viewer | Remy Cohan | Neuropsis</title>
+<!DOCTYPE html>
+<html lang="en-CA">
 
-  <link rel="canonical" href="https://www.neuropsis.org/SkullCortex_3D.html" />
-  <meta name="description" content="Local-only MRI viewer by Remy Cohan (Neuropsis): 3-plane, 3D, and 4-panel views with optional atlas labels. Nothing uploads. MD.PhD. Neuroradiology.Remy Cohan." />
-  <meta name="keywords" content="Remy Cohan, Neuropsis, NIfTI viewer, MRI viewer, neuroimaging, brain atlas, 3D render, neuroradiology" />
-  <meta name="author" content="Remy Cohan" />
-  <meta name="robots" content="index,follow" />
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <!-- ======================================================
+       SEARCH ENGINE OPTIMISATION
+       ====================================================== -->
+
+  <title>3D Brain, Head &amp; MRI Viewer | NIfTI Visualiser | Remy Cohan | Neuropsis</title>
+
+  <link rel="canonical"
+        href="https://www.neuropsis.org/SkullCortex_3D.html">
+
+  <meta name="description"
+        content="Interactive online 3D brain, head and MRI viewer with MNI cortical anatomy, axial, coronal and sagittal NIfTI views, automatic contrast adjustment and four-panel volume rendering. Local browser processing by Remy Cohan, Neuropsis, Neuroradiologist, MD, PhD.">
+
+  <meta name="keywords"
+        content="3D brain viewer, 3D MRI viewer, online MRI viewer, NIfTI visualiser, NIfTI viewer, MRI head rendering, MRI face reconstruction, brain MRI, cortical surface, MNI152, MNI brain atlas, neuroanatomy, neuroimaging, neuroscience, neuroradiology, MRI volume rendering, multiplanar MRI, automatic MRI contrast, NII, NII.GZ, Remy Cohan, Neuropsis">
+
+  <meta name="author" content="Remy Cohan">
+
+  <meta name="robots"
+        content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <meta name="theme-color" content="#090d13">
+
+  <meta name="application-name"
+        content="Neuropsis 3D Brain and MRI Visualiser">
+
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:site_name" content="Neuropsis">
+
+  <meta property="og:title"
+        content="3D Brain, Head &amp; MRI Viewer | Neuropsis">
+
+  <meta property="og:description"
+        content="Explore MNI cortical anatomy and your own NIfTI MRI in three orthogonal planes and interactive 3D, directly in your browser.">
+
+  <meta property="og:url"
+        content="https://www.neuropsis.org/SkullCortex_3D.html">
+
+  <meta property="og:locale" content="en_CA">
+
+  <!-- Twitter / X -->
+
+  <meta name="twitter:card" content="summary">
+
+  <meta name="twitter:title"
+        content="3D Brain, Head &amp; MRI Viewer | Neuropsis">
+
+  <meta name="twitter:description"
+        content="Local NIfTI visualisation, automatic MRI intensity scaling and interactive 3D head volume rendering.">
+
+  <!-- Structured data -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://www.neuropsis.org/SkullCortex_3D.html#application",
+    "name": "Neuropsis 3D Brain and MRI Visualiser",
+    "alternateName": "Neuropsis 3D Head and Cortex Viewer",
+    "url": "https://www.neuropsis.org/SkullCortex_3D.html",
+    "description": "Interactive browser-based neuroimaging research software for visualising MNI cortical anatomy, NIfTI MRI volumes, orthogonal anatomical slices and three-dimensional head anatomy.",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Neuroimaging Research Software",
+    "operatingSystem": "Windows, macOS, Linux",
+    "browserRequirements": "Modern browser with JavaScript and WebGL2 support.",
+    "softwareVersion": "2.0.0",
+    "isAccessibleForFree": true,
+    "inLanguage": "en-CA",
+    "author": {
+      "@type": "Person",
+      "name": "Remy Cohan",
+      "url": "https://www.neuropsis.org/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Neuropsis",
+      "url": "https://www.neuropsis.org/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CAD"
+    },
+    "featureList": [
+      "Interactive MNI cortical surface visualisation",
+      "Three-dimensional MRI volume rendering",
+      "NIfTI and compressed NIfTI support",
+      "Axial MRI visualisation",
+      "Coronal MRI visualisation",
+      "Sagittal MRI visualisation",
+      "Four-panel multiplanar and 3D MRI visualisation",
+      "Automatic MRI intensity scaling",
+      "Manual display intensity adjustment",
+      "Interpolation controls",
+      "Crosshair controls",
+      "MRI voxel dimensions and spatial resolution",
+      "Four-dimensional MRI volume selection",
+      "Screenshot export",
+      "Local browser-based imaging processing"
+    ]
+  }
+  </script>
+
+  <!-- ======================================================
+       NEUROPSIS DESIGN SYSTEM
+       ====================================================== -->
 
   <style>
-    :root{
-      --bg:#050608;
-      --panel:#0b0f16cc;
-      --stroke:#1e2a3d;
-      --text:#d9e2f1;
-      --muted:#90a2bf;
-      --accent:#3b82f6;
-      --danger:#ef4444;
-      --good:#22c55e;
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --radius: 18px;
-    }
-    html,body{height:100%; margin:0; background:radial-gradient(1200px 800px at 10% 5%, #0c1a2e 0%, transparent 55%),
-                                 radial-gradient(1200px 800px at 90% 10%, #102b22 0%, transparent 60%),
-                                 var(--bg);
-              color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;}
-    *{box-sizing:border-box}
 
-    header{
-      position:fixed; top:0; left:0; right:0; height:64px;
-      display:flex; align-items:center; justify-content:space-between;
-      padding:0 18px; z-index:50;
-      background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
-      backdrop-filter: blur(10px);
-    }
-    .brand{display:flex; align-items:center; gap:10px; min-width: 320px;}
-    .dot{width:10px; height:10px; border-radius:999px; background:#ff3b3b; box-shadow:0 0 18px rgba(255,59,59,.35);}
-    .title{font-weight:750; letter-spacing:.2px}
-    .subtitle{color:var(--muted); font-size:12.5px; margin-top:2px}
-    .brandText{display:flex; flex-direction:column; line-height:1.05}
-    .nav{display:flex; align-items:center; gap:10px}
-    .pill{
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(12,16,24,.55);
-      color:var(--text);
-      padding:8px 12px; border-radius:999px;
-      font-weight:650; font-size:13px;
-      text-decoration:none;
-      box-shadow:0 10px 30px rgba(0,0,0,.25);
-    }
-    .statusPill{
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(12,16,24,.55);
-      padding:8px 12px; border-radius:999px;
-      font-weight:700; font-size:12.5px;
-    }
-    .statusPill.err{border-color: rgba(239,68,68,.45); color:#ffd3d3;}
-    .statusPill.ok{border-color: rgba(34,197,94,.35); color:#d9ffe7;}
+    :root {
+      color-scheme: dark;
 
-    .wrap{
-      height:100%;
-      padding-top:78px;
-      padding-left:18px;
-      padding-right:18px;
-      padding-bottom:18px;
-      display:grid;
-      grid-template-columns: 340px 1fr;
-      gap:16px;
+      --bg: #080b10;
+      --panel: #10151e;
+      --panel-deep: #0b1018;
+      --line: #27313e;
+      --text: #e0e7f0;
+      --muted: #9aacc0;
+      --accent: #679cf2;
+      --gold: #b5a07d;
+      --success: #9edbb7;
+      --danger: #ffabab;
+      --warning: #e4c78e;
     }
 
-    .card{
-      background:var(--panel);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:var(--radius);
-      box-shadow: var(--shadow);
+    * {
+      box-sizing: border-box;
     }
 
-    .controls{padding:16px;}
-    .controls h3{margin:2px 0 12px 0; font-size:14px; color:var(--muted); font-weight:800; letter-spacing:.2px}
-    .row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px}
-    button{
-      appearance:none; border:1px solid rgba(255,255,255,.10);
-      background:rgba(12,16,24,.55);
-      color:var(--text);
-      padding:10px 12px; border-radius:12px;
-      font-weight:750; font-size:13px;
-      cursor:pointer;
-      transition:transform .05s ease, border-color .12s ease, background .12s ease;
-    }
-    button:hover{border-color: rgba(255,255,255,.18)}
-    button:active{transform: translateY(1px)}
-    button.primary{border-color: rgba(59,130,246,.35)}
-    button.primary:hover{border-color: rgba(59,130,246,.55)}
-    button.danger{border-color: rgba(239,68,68,.35)}
-    button.danger:hover{border-color: rgba(239,68,68,.55)}
-    button.on{outline: 2px solid rgba(59,130,246,.55); outline-offset: 0px}
-
-    .sliderRow{display:flex; align-items:center; gap:10px; margin:10px 0 8px 0}
-    input[type="range"]{width:100%}
-    .labelTiny{font-size:12px; color:var(--muted); font-weight:650}
-    .fileRow{display:flex; flex-direction:column; gap:8px; margin-top:10px}
-    input[type="file"]{
-      width:100%;
-      border:1px dashed rgba(255,255,255,.14);
-      border-radius:12px;
-      padding:10px;
-      background:rgba(0,0,0,.15);
-      color:var(--muted);
+    html {
+      scroll-behavior: smooth;
     }
 
-    .kv{margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,.08)}
-    .kv .k{font-size:12px; color:var(--muted); font-weight:800; margin-bottom:6px}
-    .kv .v{
-      font-size:13px; color:var(--text);
-      background:rgba(0,0,0,.20);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:12px;
-      padding:10px 12px;
-      min-height:42px;
-      display:flex; align-items:center;
+    body {
+      margin: 0;
+      background:
+        radial-gradient(
+          ellipse at top left,
+          #142337,
+          transparent 55%
+        ),
+        var(--bg);
+
+      color: var(--text);
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+      font-size: 14px;
+      line-height: 1.55;
+
+      -webkit-font-smoothing: antialiased;
     }
 
-    .foot{margin-top:10px; font-size:12px; color:var(--muted); line-height:1.35}
-
-    .viewer{position:relative; padding:14px; overflow:hidden}
-    .canvasShell{
-      height: calc(100% - 0px);
-      width:100%;
-      display:block;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.08);
-      overflow:hidden;
-      background:#000;
+    a {
+      color: #a9c9ff;
+      text-underline-offset: 3px;
     }
 
-    /* single canvas area (for 3-plane or 3D) */
-    #singleWrap{height: 100%;}
-    #singleCanvas{width:100%; height:100%; display:block;}
+    button,
+    input,
+    select {
+      font: inherit;
+    }
 
-    /* 4-panel grid */
-    #gridWrap{
-      height:100%;
-      display:none;
-      gap:10px;
+    [hidden] {
+      display: none !important;
+    }
+
+    button,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+
+      background: #17212f;
+      color: var(--text);
+
+      border: 1px solid #344359;
+      border-radius: 7px;
+
+      padding: 10px 13px;
+
+      cursor: pointer;
+      text-decoration: none;
+
+      font-weight: 500;
+      font-size: 12px;
+
+      transition:
+        background .15s,
+        border-color .15s;
+    }
+
+    button:hover,
+    .button:hover {
+      background: #24354a;
+      border-color: #607895;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    button[aria-pressed="true"] {
+      background: #234774;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    button svg,
+    .button svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================
+       HEADER
+       ====================================================== */
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+
+      padding: 18px 25px;
+
+      border-bottom: 1px solid var(--line);
+      background: #0b111b;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2.7px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 23px;
+      line-height: 1.3;
+      margin: 0 0 4px;
+      font-weight: 500;
+      letter-spacing: -.4px;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    h3 {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 9px;
+    }
+
+    p {
+      margin: 7px 0 12px;
+    }
+
+    .muted,
+    small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--success);
+      max-width: 280px;
+      overflow-wrap: anywhere;
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
+
+    .status.busy {
+      color: var(--warning);
+    }
+
+    /* ======================================================
+       MAIN WORKSPACE
+       ====================================================== */
+
+    .workspace {
+      display: grid;
+
+      grid-template-columns:
+        325px minmax(0, 1fr);
+
+      gap: 15px;
+      padding: 16px;
+
+      min-height: 650px;
+
+      height: calc(100vh - 100px);
+      height: calc(100dvh - 100px);
+    }
+
+    aside,
+    .viewer {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    aside {
+      padding: 18px;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+
+    .section {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:first-child {
+      padding-top: 0;
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 13px;
+    }
+
+    /* ======================================================
+       FILE IMPORT
+       ====================================================== */
+
+    .drop {
+      border: 1px dashed #4b607a;
+      padding: 18px 12px;
+      text-align: center;
+      border-radius: 7px;
+      background: #0c121c;
+      transition: border-color .15s;
+    }
+
+    .drop.over,
+    .viewer.over {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .file-icon {
+      margin-bottom: 13px;
+      color: #91a7c0;
+    }
+
+    .file-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .filename {
+      overflow-wrap: anywhere;
+      font-weight: 500;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #d7e4f2;
+    }
+
+    .file-instructions {
+      margin-top: 9px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .dicom-link {
+      display: block;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      margin-top: 12px;
+      text-decoration: none;
+      font-size: 12px;
+      background: #111b28;
+    }
+
+    .dicom-link:hover {
+      background: #1a2a3d;
+    }
+
+    /* ======================================================
+       VIEW MODES
+       ====================================================== */
+
+    .mode-grid {
+      display: grid;
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
+      gap: 7px;
     }
-    .panel{
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.08);
-      overflow:hidden;
-      background:#000;
-      min-height:0;
+
+    .mode-grid button {
+      min-height: 41px;
     }
-    .panel canvas{width:100%; height:100%; display:block;}
+
+    .mode-help {
+      min-height: 36px;
+      margin-bottom: 0;
+    }
+
+    /* ======================================================
+       DISPLAY CONTROLS
+       ====================================================== */
+
+    .field {
+      display: block;
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .field input[type="number"],
+    .field select {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+
+      background: #0b111a;
+      color: var(--text);
+
+      border: 1px solid #344359;
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .info {
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .location {
+      color: #bccbdc;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    /* ======================================================
+       MRI VIEWPORT
+       ====================================================== */
+
+    .viewer {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      padding: 11px;
+      gap: 9px;
+
+      background: #0d1118;
+    }
+
+    .viewerbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+
+      padding: 4px 6px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .viewer-detail {
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .canvasShell {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+
+      background: #000000;
+
+      border: 1px solid #202630;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+
+      display: grid;
+      place-content: center;
+
+      text-align: center;
+      background: rgba(0, 0, 0, .8);
+      color: var(--text);
+
+      padding: 20px;
+      pointer-events: none;
+
+      font-size: 14px;
+    }
+
+    .viewer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      color: var(--muted);
+      font-size: 10px;
+      padding: 3px 6px;
+    }
+
+    /* ======================================================
+       SCIENTIFIC DOCUMENTATION
+       ====================================================== */
+
+    .notice {
+      border-left: 2px solid var(--gold);
+      padding: 5px 0 5px 11px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .docs {
+      max-width: 1250px;
+      margin: 35px auto;
+      padding: 0 28px 35px;
+
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .docs-section {
+      border-bottom: 1px solid var(--line);
+      padding: 25px 0;
+    }
+
+    .docs h2 {
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 29px;
+      letter-spacing: -.5px;
+    }
+
+    .docs h3 {
+      color: var(--text);
+      font-size: 16px;
+      margin-top: 22px;
+    }
+
+    .docs p {
+      max-width: 1000px;
+    }
+
+    .docs footer {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 25px;
+      font-size: 12px;
+    }
+
+    .reference {
+      padding: 17px 20px;
+      background: #101923;
+      border-left: 2px solid var(--gold);
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    details summary {
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    /* ======================================================
+       RESPONSIVE DESIGN
+       ====================================================== */
+
+    @media (max-width: 1100px) {
+
+      .workspace {
+        grid-template-columns:
+          285px minmax(0, 1fr);
+      }
+
+      aside {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+    }
+
+    @media (max-width: 800px) {
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      .workspace {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .viewer {
+        height: 65vh;
+        min-height: 360px;
+        grid-row: 1;
+      }
+
+      aside {
+        overflow: visible;
+      }
+
+      h1 {
+        font-size: 19px;
+      }
+
+      .docs {
+        padding: 0 18px 25px;
+      }
+
+      .docs h2 {
+        font-size: 24px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+    }
+
   </style>
 
-  <!-- I'm using my local UMD build (NOT the bloody ESM) -->
+  <!-- ======================================================
+       LOCAL NIIVUE UMD BUILD
+
+       Retain the existing local library.
+       No external CDN or ESM dependency.
+       ====================================================== -->
+
   <script src="/assets/vendor/niivue/niivue.umd.js"></script>
+
 </head>
 
 <body>
+
+<!-- ========================================================
+     HEADER
+     ======================================================== -->
+
 <header>
-  <div class="brand">
-    <div class="dot"></div>
-    <div class="brandText">
-      <div class="title">MNI Atlas + Mesh Viewer</div>
-      <div class="subtitle">Remy Cohan • Neuropsis • 3D Skull/Cortex</div>
+
+  <div>
+
+    <div class="brand">
+      Neuropsis · Neuroimaging Research Tools
     </div>
+
+    <h1>
+      3D Brain, Head &amp; MRI Visualiser
+    </h1>
+
+    <small>
+      Remy Cohan · MNI cortical anatomy and NIfTI imaging
+    </small>
+
   </div>
-  <div class="nav">
-    <a class="pill" href="/" rel="home">Go Home!</a>
-    <a class="pill" href="javascript:history.back()">Back</a>
-    <div id="statusPill" class="statusPill ok">Ready</div>
-  </div>
+
+  <nav class="row" aria-label="Main navigation">
+
+    <a class="button" href="/" rel="home">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.5"
+           aria-hidden="true">
+
+        <path d="M3 11L12 3L21 11V21H15V14H9V21H3Z"/>
+
+      </svg>
+
+      Home
+
+    </a>
+
+    <a class="button" href="nifti_viewer.html">
+      MRI Viewer
+    </a>
+
+    <a class="button" href="dicom_converter.html">
+      DICOM Converter
+    </a>
+
+    <span id="status"
+          class="status busy"
+          role="status"
+          aria-live="polite">
+
+      Initialising…
+
+    </span>
+
+  </nav>
+
 </header>
 
-<div class="wrap">
-  <div class="card controls">
-    <h3>Controls</h3>
-    <p style="
-  margin: 4px 0 14px 0;
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.4;
-">
-  Starts with the MNI 3D cortical model!  
-  Upload a NIfTI(.nii.gz) to render your own anatomy.  
-  Everything runs locally in your browser.
-  Play around with the buttons...I still have to add atlas/labels.RC
-</p>
+<!-- ========================================================
+     INTERACTIVE WORKSPACE
+     ======================================================== -->
 
-    <div class="row">
-      <button id="btnAtlas" class="primary">Add atlas labels</button>
-      <button id="btnReset" class="danger">Reset demo</button>
-    </div>
+<main>
 
-    <div class="row">
-      <button id="btn3plane" class="on">Your 3D Head!</button>
-      <button id="btn3d">3D</button>
-      <button id="btn4panel">4-panel</button>
-    </div>
+  <div class="workspace">
 
-    <div class="sliderRow">
-      <div class="labelTiny">Atlas opacity</div>
-    </div>
-    <input id="atlasOpacity" type="range" min="0" max="1" step="0.01" value="0.55" />
+    <!-- ====================================================
+         LEFT CONTROL PANEL
+         ==================================================== -->
 
-    <div class="fileRow">
-      <div class="labelTiny">Load your own NIfTI (.nii / .nii.gz)</div>
-      <input id="fileInput" type="file" accept=".nii,.nii.gz,application/gzip" />
-      <div class="row">
-        <button id="btnLoadUser">Clear + load my NIfTI</button>
-        <button id="btnSkull" class="primary">MNI-Cortex 3D</button>
+    <aside id="controls" aria-label="Viewer controls">
+
+      <!-- Import -->
+
+      <section class="section">
+
+        <div class="section-title">
+          01 · Imaging data
+        </div>
+
+        <h2>Explore your anatomy</h2>
+
+        <p class="muted">
+
+          The viewer opens with an interactive MNI cortical
+          surface. Load your own NIfTI MRI to explore
+          anatomical slices and three-dimensional head anatomy.
+
+        </p>
+
+        <p class="muted">
+
+          This viewer provides an alternative to the standard
+          Neuropsis NIfTI viewer, with automatically scaled
+          image intensities and adjustable display contrast.
+
+        </p>
+
+        <div class="drop" id="dropZone">
+
+          <div class="file-icon">
+
+            <svg viewBox="0 0 48 48"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+              <path d="M12 4H29L38 13V44H12Z"/>
+              <path d="M29 4V13H38"/>
+              <circle cx="25" cy="27" r="9"/>
+              <path d="M25 18V36M16 27H34"/>
+
+            </svg>
+
+          </div>
+
+          <button type="button" id="choose" disabled>
+
+            Choose NIfTI file
+
+          </button>
+
+          <input id="file"
+                 type="file"
+                 accept=".nii,.nii.gz"
+                 hidden>
+
+          <div class="file-instructions">
+
+            or drag and drop a .nii or .nii.gz file
+
+          </div>
+
+          <div id="filename"
+               class="filename"
+               aria-live="polite">
+
+            MNI cortical model
+
+          </div>
+
+        </div>
+
+        <a class="dicom-link"
+           href="dicom_converter.html"
+           target="_blank"
+           rel="noopener">
+
+          Have a DICOM folder? Convert to NIfTI →
+
+        </a>
+
+        <p class="muted">
+
+          DICOM acquisitions must first be converted to NIfTI.
+          Use the Neuropsis converter, then load the resulting
+          NIfTI file here.
+
+        </p>
+
+      </section>
+
+      <!-- View modes -->
+
+      <section class="section">
+
+        <div class="section-title">
+          02 · Visualisation
+        </div>
+
+        <div class="mode-grid">
+
+          <button type="button"
+                  id="cortex"
+                  aria-pressed="true"
+                  disabled>
+
+            MNI Cortex
+
+          </button>
+
+          <button type="button"
+                  id="head"
+                  data-mode="head"
+                  aria-pressed="false"
+                  disabled>
+
+            3D Head
+
+          </button>
+
+          <button type="button"
+                  id="four"
+                  data-mode="four"
+                  aria-pressed="false"
+                  disabled>
+
+            4-Panel
+
+          </button>
+
+          <button type="button"
+                  id="three"
+                  data-mode="three"
+                  aria-pressed="false"
+                  disabled>
+
+            3-Plane
+
+          </button>
+
+          <button type="button"
+                  id="axial"
+                  data-mode="axial"
+                  aria-pressed="false"
+                  disabled>
+
+            Axial
+
+          </button>
+
+          <button type="button"
+                  id="coronal"
+                  data-mode="coronal"
+                  aria-pressed="false"
+                  disabled>
+
+            Coronal
+
+          </button>
+
+          <button type="button"
+                  id="sagittal"
+                  data-mode="sagittal"
+                  aria-pressed="false"
+                  disabled>
+
+            Sagittal
+
+          </button>
+
+          <button type="button"
+                  id="restore"
+                  disabled>
+
+            Return to My MRI
+
+          </button>
+
+        </div>
+
+        <p id="modeHelp"
+           class="muted mode-help">
+
+          Drag to rotate the cortical surface.
+          Scroll to zoom.
+
+        </p>
+
+      </section>
+
+      <!-- Intensity controls -->
+
+      <section class="section">
+
+        <div class="section-title">
+          03 · Intensity &amp; Display
+        </div>
+
+        <div class="row">
+
+          <button type="button"
+                  id="auto"
+                  disabled>
+
+            Auto Contrast
+
+          </button>
+
+          <button type="button"
+                  id="resetWindow"
+                  disabled>
+
+            Original Contrast
+
+          </button>
+
+        </div>
+
+        <div class="two">
+
+          <label class="field">
+
+            Display minimum
+
+            <input id="low"
+                   type="number"
+                   step="any"
+                   disabled>
+
+          </label>
+
+          <label class="field">
+
+            Display maximum
+
+            <input id="high"
+                   type="number"
+                   step="any"
+                   disabled>
+
+          </label>
+
+        </div>
+
+        <button type="button"
+                id="apply"
+                disabled>
+
+          Apply Intensity Range
+
+        </button>
+
+        <p class="muted">
+
+          Increasing the display minimum may suppress
+          low-intensity background and improve visualisation
+          of the head surface. Excessive adjustment can
+          obscure anatomical structures.
+
+        </p>
+
+        <label class="field">
+
+          <input id="smooth"
+                 type="checkbox"
+                 checked
+                 disabled>
+
+          Smooth interpolation
+
+        </label>
+
+        <label class="field">
+
+          <input id="cross"
+                 type="checkbox"
+                 checked
+                 disabled>
+
+          Show 2D crosshairs
+
+        </label>
+
+        <!-- 4D MRI -->
+
+        <label class="field"
+               id="frameWrap"
+               hidden>
+
+          Volume / time point
+
+          <span id="frameLabel"></span>
+
+          <input type="range"
+                 id="frame"
+                 min="0"
+                 max="0"
+                 value="0"
+                 step="1">
+
+        </label>
+
+      </section>
+
+      <!-- View tools -->
+
+      <section class="section">
+
+        <div class="section-title">
+          04 · View Tools
+        </div>
+
+        <div class="row">
+
+          <button type="button"
+                  id="resetView"
+                  disabled>
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+              <path d="M3 10A9 9 0 1 1 5 18"/>
+              <path d="M3 3V10H10"/>
+
+            </svg>
+
+            Reset View
+
+          </button>
+
+          <button type="button"
+                  id="shot"
+                  disabled>
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+              <path d="M3 7H7L9 4H15L17 7H21V20H3Z"/>
+              <circle cx="12" cy="13" r="4"/>
+
+            </svg>
+
+            Screenshot
+
+          </button>
+
+        </div>
+
+        <p class="muted">
+
+          Screenshots capture the current MRI viewport.
+          Display adjustments do not modify the original
+          NIfTI file.
+
+        </p>
+
+      </section>
+
+      <!-- Image information -->
+
+      <section class="section">
+
+        <div class="section-title">
+          05 · Image Information
+        </div>
+
+        <div id="info" class="info">
+
+          MNI152 cortical surface mesh
+
+        </div>
+
+        <div id="location"
+             class="location"
+             aria-live="off">
+        </div>
+
+      </section>
+
+      <!-- Research links -->
+
+      <section class="section">
+
+        <div class="section-title">
+          Research Tools
+        </div>
+
+        <p class="muted">
+
+          <a href="nifti_viewer.html">
+            Interactive MRI &amp; NIfTI Viewer
+          </a>
+
+        </p>
+
+        <p class="muted">
+
+          <a href="dicom_converter.html">
+            DICOM to NIfTI Converter
+          </a>
+
+        </p>
+
+        <p class="muted">
+
+          <a href="neuroanatomy_brain_dissection.html">
+            Neuroanatomy &amp; Brain Dissection
+          </a>
+
+        </p>
+
+        <p class="muted">
+
+          <a href="phosphenogram_web_v2.html">
+            Phosphenogram
+          </a>
+
+        </p>
+
+        <p class="muted">
+
+          <a href="BinocularRivalry.html">
+            Binocular Rivalry
+          </a>
+
+        </p>
+
+        <p class="muted">
+
+          <a href="BinocularRivalry_Research.html">
+            Binocular Rivalry · Research Edition
+          </a>
+
+        </p>
+
+      </section>
+
+      <section class="section">
+
+        <div class="notice">
+
+          Imaging files are processed locally.
+          No MRI data are uploaded to a conversion
+          or visualisation server.
+
+        </div>
+
+      </section>
+
+    </aside>
+
+    <!-- ====================================================
+         SINGLE NIIVUE CANVAS
+
+         All anatomical planes and 3D rendering use one
+         NiiVue instance.
+         ==================================================== -->
+
+    <section class="viewer"
+             id="viewer"
+             aria-label="Interactive MRI visualisation">
+
+      <div class="viewerbar">
+
+        <div id="viewTitle" class="viewer-title">
+
+          MNI cortical surface
+
+        </div>
+
+        <div id="viewDetail" class="viewer-detail">
+
+          Interactive 3D reference model
+
+        </div>
+
       </div>
-    </div>
 
-    <div class="kv">
-      <div class="k">Label</div>
-      <div id="labelBox" class="v">—</div>
-    </div>
+      <div class="canvasShell">
 
-    <div class="foot">
-      Runs entirely in your browser. Nothing uploads to a server (No HIPPA violation!).<br/>
-      Tip: drag and drop also works.
-    </div>
+        <canvas id="gl"
+                aria-label="Interactive neuroimaging viewport">
+        </canvas>
+
+        <div id="overlay"
+             class="overlay"
+             role="status">
+
+          Initialising neuroimaging viewer…
+
+        </div>
+
+      </div>
+
+      <div class="viewer-footer">
+
+        <span>
+          NiiVue · WebGL2 · Local visualisation
+        </span>
+
+        <span>
+          Research and educational use
+        </span>
+
+      </div>
+
+    </section>
+
   </div>
 
-  <div class="card viewer">
-    <div class="canvasShell">
-      <div id="singleWrap">
-        <canvas id="singleCanvas"></canvas>
+  <!-- ======================================================
+       INDEXABLE SCIENTIFIC DOCUMENTATION
+       ====================================================== -->
+
+  <article class="docs">
+
+    <section class="docs-section">
+
+      <h2>
+        Interactive 3D Brain, Head and MRI Visualisation
+      </h2>
+
+      <p>
+
+        The Neuropsis 3D Brain, Head and MRI Visualiser
+        is a browser-based neuroimaging application
+        for exploring human brain anatomy,
+        structural MRI volumes and three-dimensional
+        cortical surfaces.
+
+      </p>
+
+      <p>
+
+        The application initially displays an MNI152
+        cortical surface model, providing an interactive
+        reference for neuroanatomical exploration.
+        Researchers, students and clinicians can rotate,
+        magnify and inspect the cortical anatomy
+        directly within the browser.
+
+      </p>
+
+      <p>
+
+        Individual MRI acquisitions can be loaded in
+        Neuroimaging Informatics Technology Initiative
+        (NIfTI) format, including uncompressed
+        .nii files and gzip-compressed .nii.gz files.
+
+      </p>
+
+    </section>
+
+    <section class="docs-section">
+
+      <h2>
+        Multiplanar MRI and 3D Head Volume Rendering
+      </h2>
+
+      <p>
+
+        MRI volumes can be visualised in axial,
+        coronal and sagittal anatomical planes,
+        individually or simultaneously.
+
+      </p>
+
+      <p>
+
+        Four-panel visualisation combines the three
+        orthogonal anatomical planes with interactive
+        three-dimensional volume rendering within
+        a single neuroimaging workspace.
+
+      </p>
+
+      <p>
+
+        When a structural MRI acquisition contains
+        the complete head, three-dimensional
+        volume rendering may reveal the external
+        head surface, facial anatomy and other
+        visible anatomical structures.
+
+      </p>
+
+      <p>
+
+        The appearance of the rendered surface
+        depends on the acquisition coverage,
+        voxel resolution, tissue contrast,
+        preprocessing and selected display intensity
+        range.
+
+      </p>
+
+      <p>
+
+        Three-dimensional volume rendering is distinct
+        from cortical surface extraction, skull
+        segmentation and quantitative anatomical
+        reconstruction. The application does not
+        perform tissue segmentation.
+
+      </p>
+
+    </section>
+
+    <section class="docs-section">
+
+      <h2>
+        Automatic MRI Intensity Scaling
+      </h2>
+
+      <p>
+
+        MRI signal intensities are generally expressed
+        in arbitrary units and can vary substantially
+        between scanners, acquisition sequences
+        and individual imaging datasets.
+
+      </p>
+
+      <p>
+
+        This application uses NiiVue's automatic
+        intensity scaling to establish a suitable
+        initial display range. Robust intensity
+        limits can reduce the influence of extreme
+        voxel intensities on image contrast.
+
+      </p>
+
+      <p>
+
+        Users can adjust the minimum and maximum
+        displayed intensity values, restore the
+        initial display range or select the automatic
+        contrast function.
+
+      </p>
+
+      <p>
+
+        These operations affect visualisation only.
+        They do not change the source NIfTI voxel
+        values, spatial transformations or acquisition
+        metadata.
+
+      </p>
+
+      <p>
+
+        This application provides an alternative
+        visualisation environment to the
+
+        <a href="nifti_viewer.html">
+          Neuropsis interactive NIfTI and MRI viewer
+        </a>,
+
+        particularly when automatic intensity scaling,
+        three-dimensional head rendering or
+        combined anatomical views are desired.
+
+      </p>
+
+    </section>
+
+    <section class="docs-section">
+
+      <h2>
+        Supported Neuroimaging Data
+      </h2>
+
+      <p>
+
+        Compatible NIfTI acquisitions may include
+        T1-weighted structural MRI, T2-weighted MRI,
+        T2*-weighted imaging, FLAIR, susceptibility-weighted
+        imaging, diffusion MRI, functional MRI and
+        existing quantitative imaging maps.
+
+      </p>
+
+      <p>
+
+        Four-dimensional NIfTI datasets can be explored
+        using individual volume or time-point selection,
+        where supported by the installed NiiVue version.
+
+      </p>
+
+      <h3>
+        DICOM to NIfTI conversion
+      </h3>
+
+      <p>
+
+        For imaging acquisitions stored in DICOM format,
+        use the
+
+        <a href="dicom_converter.html">
+          Neuropsis online DICOM to NIfTI converter
+        </a>.
+
+        The converter uses dcm2niix and WebAssembly
+        to convert MRI acquisition directories into
+        NIfTI volumes locally within the browser.
+
+      </p>
+
+      <p>
+
+        Converted NIfTI files can subsequently be opened
+        in this three-dimensional visualisation application
+        without uploading imaging data to a remote server.
+
+      </p>
+
+    </section>
+
+    <section class="docs-section">
+
+      <h2>
+        Data Privacy and Research Use
+      </h2>
+
+      <p>
+
+        The application uses browser-based file APIs
+        and WebGL2 rendering. Selected NIfTI files
+        are loaded locally and are not intentionally
+        transferred to Neuropsis or another
+        imaging-processing service.
+
+      </p>
+
+      <p>
+
+        Structural MRI files may retain identifiable
+        facial anatomy, and filenames or associated
+        metadata may contain identifying information.
+
+        Local processing does not, by itself,
+        guarantee compliance with institutional
+        privacy requirements or applicable
+        health-information legislation.
+
+      </p>
+
+      <p>
+
+        MNI-space reference anatomy and individual
+        native-space MRI volumes are treated separately.
+        Spatially normalised atlases should not be
+        interpreted as subject-specific anatomical
+        labels without appropriate spatial registration.
+
+      </p>
+
+      <div class="notice">
+
+        <strong>
+          Research and educational use.
+        </strong>
+
+        This application is not a validated medical
+        device and is not intended for clinical
+        diagnosis or treatment planning.
+
       </div>
 
-      <div id="gridWrap">
-        <div class="panel"><canvas id="axCanvas"></canvas></div>
-        <div class="panel"><canvas id="corCanvas"></canvas></div>
-        <div class="panel"><canvas id="sagCanvas"></canvas></div>
-        <div class="panel"><canvas id="renCanvas"></canvas></div>
+    </section>
+
+    <section class="docs-section">
+
+      <h2>
+        Visualisation Engine
+      </h2>
+
+      <p>
+
+        The Neuropsis 3D Brain, Head and MRI Visualiser
+        integrates the open-source
+
+        <a href="https://github.com/niivue/niivue"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          NiiVue
+
+        </a>
+
+        neuroimaging visualisation library.
+
+      </p>
+
+      <p>
+
+        NiiVue uses WebGL2 to provide hardware-accelerated
+        rendering of volumetric neuroimaging data
+        and anatomical surface meshes directly
+        within modern web browsers.
+
+      </p>
+
+      <div class="reference">
+
+        <strong>NiiVue</strong>
+
+        <br>
+
+        Open-source browser-based neuroimaging
+        visualisation software.
+
+        <br>
+
+        <a href="https://niivue.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          NiiVue documentation and project information
+
+        </a>
+
       </div>
-    </div>
-  </div>
-</div>
+
+    </section>
+
+    <footer>
+
+      <div class="brand">
+
+        NEUROPSIS
+
+      </div>
+
+      Developed by Remy Cohan
+
+      <br>
+
+      Neuroscience · Neuroimaging · Research Tools
+
+      <br>
+
+      <a href="mailto:remycohan@neuropsis.org">
+
+        remycohan@neuropsis.org
+
+      </a>
+
+    </footer>
+
+  </article>
+
+</main>
+
+<!-- ========================================================
+     APPLICATION LOGIC
+
+     One NiiVue instance.
+     One WebGL canvas.
+     Native multiplanar rendering.
+
+     No additional WebGL contexts are created when changing
+     visualisation modes.
+     ======================================================== -->
 
 <script>
+
+'use strict';
+
 (() => {
-  // ---------- my paths ----------
-  const DEMO_MESH_URL  = "/assets/neurop/mni152_2009.mz3";
-  const ATLAS_NII_URL  = "/assets/neurop/MNI152_T1_1mm_desikan_adjusted.nii.gz";
-  const ATLAS_LUT_URL  = "/assets/neurop/MNI152_T1_1mm_desikan_adjusted.txt";
 
-  // ---------- grab this pesky Niivue class (works with both UMD globals) ----------
+  // ======================================================
+  // Local assets and application state
+  // ======================================================
+
+  const $ = id => document.getElementById(id);
+
+  const namespace =
+    window.niivue ||
+    window.Niivue ||
+    {};
+
   const NiivueClass =
-    (window.niivue && window.niivue.Niivue) ||
-    (window.Niivue && window.Niivue.Niivue) ||
-    window.Niivue;
+    namespace.Niivue ||
+    (
+      typeof window.Niivue === 'function'
+        ? window.Niivue
+        : null
+    );
 
-  // ---------- UI ----------
-  const statusPill = document.getElementById("statusPill");
-  const labelBox   = document.getElementById("labelBox");
-  const atlasOpacity = document.getElementById("atlasOpacity");
-  const fileInput  = document.getElementById("fileInput");
+  const DEMO_MESH_URL =
+    '/assets/neurop/mni152_2009.mz3';
 
-  const btnAtlas   = document.getElementById("btnAtlas");
-  const btnReset   = document.getElementById("btnReset");
-  const btn3plane  = document.getElementById("btn3plane");
-  const btn3d      = document.getElementById("btn3d");
-  const btn4panel  = document.getElementById("btn4panel");
-  const btnLoadUser= document.getElementById("btnLoadUser");
-  const btnSkull   = document.getElementById("btnSkull");
+  let nv = null;
 
-  const singleWrap = document.getElementById("singleWrap");
-  const gridWrap   = document.getElementById("gridWrap");
+  let ready = false;
 
-  function setStatusOk(msg="Ready"){ statusPill.className="statusPill ok"; statusPill.textContent=msg; }
-  function setStatusErr(msg="Error"){ statusPill.className="statusPill err"; statusPill.textContent=msg; }
+  let busy = false;
 
-  function setModeButtons(mode){
-    [btn3plane, btn3d, btn4panel].forEach(b => b.classList.remove("on"));
-    if(mode==="3plane") btn3plane.classList.add("on");
-    if(mode==="3d")     btn3d.classList.add("on");
-    if(mode==="4panel") btn4panel.classList.add("on");
+  let source = 'none';
+
+  let mode = 'cortex';
+
+  let lastFile = null;
+
+  let objectURL = null;
+
+  let originalWindow = null;
+
+  const modeButtons = [
+    ...document.querySelectorAll('[data-mode]')
+  ];
+
+  const modeTitles = {
+
+    cortex: 'MNI cortical surface',
+
+    head: '3D head / volume rendering',
+
+    four: 'Four-panel MRI',
+
+    three: 'Three-plane MRI',
+
+    axial: 'Axial MRI',
+
+    coronal: 'Coronal MRI',
+
+    sagittal: 'Sagittal MRI'
+
+  };
+
+  // ======================================================
+  // Interface helpers
+  // ======================================================
+
+  function setStatus(message, type = '') {
+
+    $('status').textContent = message;
+
+    $('status').className =
+      'status ' + type;
+
   }
 
-  function showSingle(){ gridWrap.style.display="none"; singleWrap.style.display="block"; }
-  function showGrid(){ singleWrap.style.display="none"; gridWrap.style.display="grid"; }
+  function setOverlay(message = '') {
 
-  // ---------- NiiVue instances ----------
-  let nvSingle = null;
-  let nvAx=null, nvCor=null, nvSag=null, nvRen=null;
+    $('overlay').textContent = message;
 
-  let currentMode = "3d";
-  let atlasLoaded = false;
-  let userVolumeObjectUrl = null;
+    $('overlay').hidden = !message;
 
-  // ---------- Helpers ----------
-  function draw(nv){ try { nv.drawScene && nv.drawScene(); } catch(e) {} }
-
-  function hide3DRedAxes(nv){
-    // I do not like “red axis lines” in 3D. So, I am gonna turn it off.
-    if(nv?.opts) nv.opts.showCrosshair = false;
-    draw(nv);
   }
 
-  function show2DCrosshair(nv){
-    if(nv?.opts) nv.opts.showCrosshair = true;
-    draw(nv);
+  function currentVolume() {
+
+    if (source !== 'user') return null;
+
+    return nv?.volumes?.[0] || null;
+
   }
 
-  function safeSetSliceType(nv, sliceType){
-    if(!nv) return;
-    if(typeof nv.setSliceType === "function") nv.setSliceType(sliceType);
-    else nv.sliceType = sliceType;
-    draw(nv);
-  }
+  function updateControls() {
 
-  function safeClear(nv){
-    if(!nv) return;
-    try { nv.removeAllMeshes && nv.removeAllMeshes(); } catch(e) {}
-    try { nv.removeAllVolumes && nv.removeAllVolumes(); } catch(e) {}
-    // fallback
-    if(Array.isArray(nv.meshes)) nv.meshes = [];
-    if(Array.isArray(nv.volumes)) nv.volumes = [];
-    draw(nv);
-  }
+    const available =
+      ready && !busy;
 
-  async function safeLoadMesh(nv, url){
-    // Prefer loadMeshes on newer builds (mine 0.66 case)
-    if(typeof nv.loadMeshes === "function"){
-      try { await nv.loadMeshes([{ url }]); draw(nv); return; } catch(e) {}
-      try { await nv.loadMeshes([url]); draw(nv); return; } catch(e) {}
+    const hasVolume =
+      available && Boolean(currentVolume());
+
+    $('choose').disabled = !available;
+
+    $('file').disabled = !available;
+
+    $('cortex').disabled = !available;
+
+    $('restore').disabled =
+      !available ||
+      !lastFile ||
+      source === 'user';
+
+    for (const button of modeButtons) {
+
+      button.disabled = !hasVolume;
+
     }
-    if(typeof nv.addMeshFromUrl === "function"){ await nv.addMeshFromUrl(url); draw(nv); return; }
-    if(typeof nv.loadMesh === "function"){ await nv.loadMesh(url); draw(nv); return; }
-    throw new Error("No supported mesh loader in this NiiVue build.");
+
+    for (const id of [
+
+      'auto',
+
+      'resetWindow',
+
+      'low',
+
+      'high',
+
+      'apply',
+
+      'smooth',
+
+      'cross'
+
+    ]) {
+
+      $(id).disabled = !hasVolume;
+
+    }
+
+    $('resetView').disabled =
+      !available || source === 'none';
+
+    $('shot').disabled =
+      !available || source === 'none';
+
+    $('frame').disabled = !hasVolume;
+
   }
 
-  async function safeLoadVolumeUrl(nv, url){
-    if(typeof nv.loadVolumes === "function"){ await nv.loadVolumes([{ url }]); draw(nv); return; }
-    if(typeof nv.addVolumesFromUrl === "function"){ await nv.addVolumesFromUrl([{ url }]); draw(nv); return; }
-    if(typeof nv.loadFromUrl === "function"){ await nv.loadFromUrl(url); draw(nv); return; }
-    throw new Error("No supported volume loader in this NiiVue build.");
+  function draw(updateVolume = false) {
+
+    if (!nv) return;
+
+    if (
+      updateVolume &&
+      typeof nv.updateGLVolume === 'function'
+    ) {
+
+      nv.updateGLVolume();
+
+    }
+
+    if (typeof nv.drawScene === 'function') {
+
+      nv.drawScene();
+
+    }
+
   }
 
-  async function safeAddAtlas(nv){
-    if(typeof nv.addLabelFromUrl === "function"){
-      await nv.addLabelFromUrl(ATLAS_NII_URL, ATLAS_LUT_URL);
-      draw(nv);
+  // ======================================================
+  // Visualisation modes
+  //
+  // Prefer named NiiVue slice constants.
+  // Numerical values are compatibility fallbacks only.
+  // ======================================================
+
+  function setMode(nextMode) {
+
+    if (!nv) return;
+
+    if (
+      nextMode !== 'cortex' &&
+      !currentVolume()
+    ) {
+
       return;
+
     }
-    // fallback: load atlas as 2nd volume
-    await safeLoadVolumeUrl(nv, ATLAS_NII_URL);
-  }
 
-  function applyAtlasOpacity(nv, alpha){
-    if(!nv) return;
-    // if atlas is volume[1], set opacity there
-    if(Array.isArray(nv.volumes) && nv.volumes.length > 1){
-      try { nv.volumes[1].opacity = alpha; } catch(e) {}
-    }
-    draw(nv);
-  }
+    const sliceTypes = {
 
-  // ---------- Create viewers ----------
-  function createNv(canvas){
-    const nv = new NiivueClass({
-      backColor: [0,0,0,1],
-      isNearestInterpolation: true
-    });
-    nv.attachToCanvas(canvas);
+      cortex: nv.sliceTypeRender ?? 4,
 
-    if(nv.opts){
-      nv.opts.showCrosshair = true;                 // keep crosshair in 2D
-      nv.opts.crosshairColor = [1,0,0,1];
-    }
-    if(typeof nv.onLocationChange === "function"){
-      nv.onLocationChange = (data) => { if(data?.label) labelBox.textContent = data.label; };
-    }
-    return nv;
-  }
+      head: nv.sliceTypeRender ?? 4,
 
-  function destroy4Panel(){
-    [nvAx,nvCor,nvSag,nvRen].forEach(nv => { try { nv?.destroy && nv.destroy(); } catch(e){} });
-    nvAx=nvCor=nvSag=nvRen=null;
-  }
+      four: nv.sliceTypeMultiplanar ?? 3,
 
-  async function initSingle(){
-    if(nvSingle) return;
-    nvSingle = createNv(document.getElementById("singleCanvas"));
-  }
+      three: nv.sliceTypeMultiplanar ?? 3,
 
-  async function init4Panel(){
-    destroy4Panel();
-    nvAx  = createNv(document.getElementById("axCanvas"));
-    nvCor = createNv(document.getElementById("corCanvas"));
-    nvSag = createNv(document.getElementById("sagCanvas"));
-    nvRen = createNv(document.getElementById("renCanvas"));
+      axial: nv.sliceTypeAxial ?? 0,
 
-    safeSetSliceType(nvAx, 0);
-    safeSetSliceType(nvCor, 1);
-    safeSetSliceType(nvSag, 2);
-    safeSetSliceType(nvRen, 4);
-    hide3DRedAxes(nvRen);
-  }
+      coronal: nv.sliceTypeCoronal ?? 1,
 
-  // ---------- Actions ----------
-  async function loadDemoMeshIntoCurrentView(){
-    setStatusOk("Loading…");
-    labelBox.textContent = "—";
-    atlasLoaded = false;
+      sagittal: nv.sliceTypeSagittal ?? 2
 
-    try{
-      if(currentMode === "4panel"){
-        showGrid();
-        await init4Panel();
-        safeClear(nvRen);
-        await safeLoadMesh(nvRen, DEMO_MESH_URL);
-        safeSetSliceType(nvRen, 4);
-        hide3DRedAxes(nvRen);
+    };
+
+    // Configure NiiVue's native multiplanar layout.
+
+    if (
+      nextMode === 'four' ||
+      nextMode === 'three'
+    ) {
+
+      const includeRender =
+        nextMode === 'four';
+
+      nv.opts.multiplanarForceRender =
+        includeRender;
+
+      const alwaysRender =
+        namespace.SHOW_RENDER?.ALWAYS ?? 1;
+
+      const neverRender =
+        namespace.SHOW_RENDER?.NEVER ?? 0;
+
+      nv.opts.multiplanarShowRender =
+        includeRender
+          ? alwaysRender
+          : neverRender;
+
+      nv.opts.multiplanarEqualSize = true;
+
+      // Layout 2: grid.
+      // Layout 3: horizontal row.
+
+      const layout =
+        includeRender ? 2 : 3;
+
+      if (
+        typeof nv.setMultiplanarLayout === 'function'
+      ) {
+
+        nv.setMultiplanarLayout(layout);
+
       } else {
-        showSingle();
-        await initSingle();
-        safeClear(nvSingle);
-        await safeLoadMesh(nvSingle, DEMO_MESH_URL);
-        safeSetSliceType(nvSingle, 3);
-        hide3DRedAxes(nvSingle);
-      }
-      setStatusOk("Ready");
-    } catch(e){
-      console.error(e);
-      setStatusErr("Mesh failed");
-    }
-  }
 
-  async function loadUserNifti(){
-    const f = fileInput.files?.[0];
-    if(!f){ setStatusErr("No file selected"); return; }
+        nv.opts.multiplanarLayout = layout;
 
-    setStatusOk("Loading…");
-    labelBox.textContent = "—";
-
-    if(userVolumeObjectUrl) URL.revokeObjectURL(userVolumeObjectUrl);
-    userVolumeObjectUrl = URL.createObjectURL(f);
-
-    try{
-      if(currentMode === "4panel"){
-        showGrid();
-        await init4Panel();
-        [nvAx,nvCor,nvSag,nvRen].forEach(safeClear);
-        await Promise.all([nvAx,nvCor,nvSag,nvRen].map(nv => safeLoadVolumeUrl(nv, userVolumeObjectUrl)));
-        safeSetSliceType(nvAx,0); safeSetSliceType(nvCor,1); safeSetSliceType(nvSag,2);
-        safeSetSliceType(nvRen,4);
-        hide3DRedAxes(nvRen);
-        if(atlasLoaded) await Promise.all([nvAx,nvCor,nvSag,nvRen].map(nv => safeAddAtlas(nv)));
-        [nvAx,nvCor,nvSag,nvRen].forEach(nv => applyAtlasOpacity(nv, parseFloat(atlasOpacity.value)));
-      } else {
-        showSingle();
-        await initSingle();
-        safeClear(nvSingle);
-        await safeLoadVolumeUrl(nvSingle, userVolumeObjectUrl);
-        if(currentMode === "3d"){ safeSetSliceType(nvSingle,3); hide3DRedAxes(nvSingle); }
-        else { safeSetSliceType(nvSingle,2); show2DCrosshair(nvSingle); }
-        if(atlasLoaded) await safeAddAtlas(nvSingle);
-        applyAtlasOpacity(nvSingle, parseFloat(atlasOpacity.value));
       }
 
-      setStatusOk("Ready");
-    } catch(e){
-      console.error(e);
-      setStatusErr("NIfTI failed");
     }
+
+    // Suppress crosshairs in the 3D rendering.
+
+    nv.opts.show3Dcrosshair = false;
+
+    // Preserve optional crosshairs in anatomical planes.
+
+    nv.opts.crosshairWidth =
+      $('cross').checked ? 1 : 0;
+
+    if (
+      typeof nv.setSliceType !== 'function'
+    ) {
+
+      throw new Error(
+        'The installed NiiVue version does not support view switching.'
+      );
+
+    }
+
+    nv.setSliceType(
+      sliceTypes[nextMode]
+    );
+
+    mode = nextMode;
+
+    // Update active mode buttons.
+
+    for (const button of modeButtons) {
+
+      button.setAttribute(
+
+        'aria-pressed',
+
+        String(
+          button.dataset.mode === nextMode
+        )
+
+      );
+
+    }
+
+    $('cortex').setAttribute(
+
+      'aria-pressed',
+
+      String(nextMode === 'cortex')
+
+    );
+
+    $('viewTitle').textContent =
+      modeTitles[nextMode];
+
+    if (source === 'user') {
+
+      $('viewDetail').textContent =
+        nextMode === 'four'
+
+          ? 'Axial · Coronal · Sagittal · 3D'
+
+          : lastFile?.name || 'Loaded MRI';
+
+    } else {
+
+      $('viewDetail').textContent =
+        'Interactive 3D reference model';
+
+    }
+
+    // Context-specific instructions.
+
+    if (
+      nextMode === 'cortex' ||
+      nextMode === 'head'
+    ) {
+
+      $('modeHelp').textContent =
+        'Drag to rotate the anatomy. Scroll to zoom.';
+
+    } else if (nextMode === 'four') {
+
+      $('modeHelp').textContent =
+        'Scroll over anatomical slices to navigate. ' +
+        'Drag the 3D panel to rotate the head.';
+
+    } else {
+
+      $('modeHelp').textContent =
+        'Scroll to change slices. Click to reposition ' +
+        'the crosshair.';
+
+    }
+
+    draw();
+
   }
 
-  async function addAtlasEverywhere(){
-    setStatusOk("Loading…");
-    try{
-      if(currentMode === "4panel"){
-        await init4Panel();
-        await Promise.all([nvAx,nvCor,nvSag,nvRen].map(nv => safeAddAtlas(nv)));
-        [nvAx,nvCor,nvSag,nvRen].forEach(nv => applyAtlasOpacity(nv, parseFloat(atlasOpacity.value)));
-      } else {
-        await initSingle();
-        await safeAddAtlas(nvSingle);
-        applyAtlasOpacity(nvSingle, parseFloat(atlasOpacity.value));
+  // ======================================================
+  // Scene management
+  //
+  // Do not manually replace NiiVue's internal arrays.
+  // Use the available public removal methods.
+  // ======================================================
+
+  function clearScene() {
+
+    if (!nv) return;
+
+    if (
+      typeof nv.removeAllMeshes === 'function'
+    ) {
+
+      nv.removeAllMeshes();
+
+    } else if (
+      typeof nv.removeMesh === 'function'
+    ) {
+
+      for (const mesh of [...(nv.meshes || [])]) {
+
+        nv.removeMesh(mesh);
+
       }
-      atlasLoaded = true;
-      setStatusOk("Ready");
-    } catch(e){
-      console.error(e);
-      setStatusErr("Atlas failed");
+
     }
+
+    if (
+      typeof nv.removeAllVolumes === 'function'
+    ) {
+
+      nv.removeAllVolumes();
+
+    } else if (
+      typeof nv.removeVolume === 'function'
+    ) {
+
+      for (const volume of [...(nv.volumes || [])]) {
+
+        nv.removeVolume(volume);
+
+      }
+
+    }
+
+    if (objectURL) {
+
+      URL.revokeObjectURL(objectURL);
+
+      objectURL = null;
+
+    }
+
+    source = 'none';
+
+    originalWindow = null;
+
+    $('frameWrap').hidden = true;
+
+    $('location').textContent = '';
+
+    $('low').value = '';
+
+    $('high').value = '';
+
   }
 
-  function setMode(mode){
-    currentMode = mode;
-    setModeButtons(mode);
+  // ======================================================
+  // Asynchronous operation management
+  // ======================================================
 
-    if(mode === "4panel"){
-      showGrid();
-      init4Panel().then(async () => {
-        // if we already loaded a user file, populate panels
-        if(userVolumeObjectUrl){
-          [nvAx,nvCor,nvSag,nvRen].forEach(safeClear);
-          await Promise.all([nvAx,nvCor,nvSag,nvRen].map(nv => safeLoadVolumeUrl(nv, userVolumeObjectUrl)));
-          safeSetSliceType(nvAx,0); safeSetSliceType(nvCor,1); safeSetSliceType(nvSag,2);
-          safeSetSliceType(nvRen,4); hide3DRedAxes(nvRen);
-          if(atlasLoaded) await Promise.all([nvAx,nvCor,nvSag,nvRen].map(nv => safeAddAtlas(nv)));
-          [nvAx,nvCor,nvSag,nvRen].forEach(nv => applyAtlasOpacity(nv, parseFloat(atlasOpacity.value)));
+  async function runTask(message, callback) {
+
+    if (!ready || busy) return;
+
+    busy = true;
+
+    updateControls();
+
+    setStatus(message, 'busy');
+
+    setOverlay(message);
+
+    try {
+
+      await callback();
+
+      setStatus('Ready');
+
+    } catch (error) {
+
+      console.error(error);
+
+      setStatus(
+
+        error.message || String(error),
+
+        'error'
+
+      );
+
+    } finally {
+
+      setOverlay('');
+
+      busy = false;
+
+      updateControls();
+
+    }
+
+  }
+
+  // ======================================================
+  // Default MNI cortical surface
+  // ======================================================
+
+  async function showCortex() {
+
+    await runTask(
+
+      'Loading MNI cortical surface…',
+
+      async () => {
+
+        clearScene();
+
+        $('filename').textContent =
+          'MNI cortical model';
+
+        $('info').textContent =
+          'MNI152 cortical surface mesh';
+
+        await nv.loadMeshes([
+
+          {
+            url: DEMO_MESH_URL
+          }
+
+        ]);
+
+        if (!nv.meshes?.length) {
+
+          throw new Error(
+            'The MNI cortical surface could not be loaded.'
+          );
+
         }
-      });
-      return;
+
+        source = 'cortex';
+
+        setMode('cortex');
+
+      }
+
+    );
+
+  }
+
+  // ======================================================
+  // Automatic and manual intensity scaling
+  // ======================================================
+
+  function getIntensityLimits(volume) {
+
+    if (!volume) return null;
+
+    const minimum =
+      Number(volume.cal_min);
+
+    const maximum =
+      Number(volume.cal_max);
+
+    if (
+
+      Number.isFinite(minimum) &&
+
+      Number.isFinite(maximum) &&
+
+      maximum > minimum
+
+    ) {
+
+      return [minimum, maximum];
+
     }
 
-    showSingle();
-    initSingle().then(() => {
-      // make BOTH "3-plane" and "3D" show the 3D render in the single view
-      if (mode === "3d" || mode === "3plane") {
-        safeSetSliceType(nvSingle, 4);   // 4 = 3D render (your build)
-        hide3DRedAxes(nvSingle);
-      } else {
-        safeSetSliceType(nvSingle, 2);   // (keep as fallback if you ever add other modes)
-        show2DCrosshair(nvSingle);
+    return null;
+
+  }
+
+  function updateIntensityInputs() {
+
+    const limits =
+      getIntensityLimits(currentVolume());
+
+    if (!limits) return;
+
+    $('low').value =
+      String(
+        Number(limits[0].toPrecision(7))
+      );
+
+    $('high').value =
+      String(
+        Number(limits[1].toPrecision(7))
+      );
+
+  }
+
+  function applyIntensityWindow(minimum, maximum) {
+
+    const volume = currentVolume();
+
+    if (!volume) return;
+
+    if (
+
+      !Number.isFinite(minimum) ||
+
+      !Number.isFinite(maximum) ||
+
+      minimum >= maximum
+
+    ) {
+
+      throw new Error(
+        'The display maximum must exceed the display minimum.'
+      );
+
+    }
+
+    volume.cal_min = minimum;
+
+    volume.cal_max = maximum;
+
+    draw(true);
+
+    updateIntensityInputs();
+
+  }
+
+  function applyAutoContrast() {
+
+    const volume = currentVolume();
+
+    if (!volume) return;
+
+    let minimum =
+      Number(volume.robust_min);
+
+    let maximum =
+      Number(volume.robust_max);
+
+    // Fall back to the initial calibrated display range
+    // if the local NiiVue build does not expose robust limits.
+
+    if (
+
+      !Number.isFinite(minimum) ||
+
+      !Number.isFinite(maximum) ||
+
+      maximum <= minimum
+
+    ) {
+
+      const fallback =
+
+        originalWindow ||
+
+        getIntensityLimits(volume) ||
+
+        [0, 1];
+
+      minimum = fallback[0];
+
+      maximum = fallback[1];
+
+    }
+
+    applyIntensityWindow(
+      minimum,
+      maximum
+    );
+
+  }
+
+  // ======================================================
+  // MRI header and acquisition information
+  // ======================================================
+
+  function updateImageInformation() {
+
+    const volume = currentVolume();
+
+    if (!volume) return;
+
+    const header = volume.hdr;
+
+    const dimensions =
+      header?.dims || [];
+
+    const pixelDimensions =
+      header?.pixDims || [];
+
+    const information = [
+
+      lastFile?.name || 'NIfTI image'
+
+    ];
+
+    if (dimensions.length >= 4) {
+
+      const dimensionCount = Math.min(
+
+        7,
+
+        Number(dimensions[0]) || 3
+
+      );
+
+      const size = Array.from(dimensions)
+
+        .slice(1, dimensionCount + 1)
+
+        .join(' × ');
+
+      information.push(
+        'Dimensions: ' + size
+      );
+
+    }
+
+    if (pixelDimensions.length >= 4) {
+
+      const unitCode =
+        Number(header.xyzt_units) & 7;
+
+      const units = {
+
+        1: 'm',
+
+        2: 'mm',
+
+        3: 'µm'
+
+      };
+
+      const voxelSize = Array.from(pixelDimensions)
+
+        .slice(1, 4)
+
+        .map(value =>
+
+          Number(
+            Math.abs(value).toFixed(3)
+          )
+
+        )
+
+        .join(' × ');
+
+      information.push(
+
+        'Voxel spacing: ' +
+
+        voxelSize +
+
+        ' ' +
+
+        (units[unitCode] || '(units unspecified)')
+
+      );
+
+    }
+
+    if (lastFile) {
+
+      information.push(
+
+        'File size: ' +
+
+        (lastFile.size / 1048576).toFixed(2) +
+
+        ' MiB'
+
+      );
+
+    }
+
+    if (header?.datatypeCode != null) {
+
+      information.push(
+
+        'Datatype code: ' +
+
+        header.datatypeCode
+
+      );
+
+    }
+
+    if (header?.qform_code != null) {
+
+      information.push(
+
+        'qform: ' + header.qform_code
+
+      );
+
+    }
+
+    if (header?.sform_code != null) {
+
+      information.push(
+
+        'sform: ' + header.sform_code
+
+      );
+
+    }
+
+    $('info').textContent =
+      information.join('\n');
+
+    // Configure volume/time-point selection for 4D data.
+
+    const frameCount = Number(
+
+      volume.nFrame4D ||
+
+      dimensions[4] ||
+
+      1
+
+    );
+
+    const supportsFrames =
+
+      frameCount > 1 &&
+
+      typeof nv.setFrame4D === 'function';
+
+    $('frameWrap').hidden =
+      !supportsFrames;
+
+    $('frame').max =
+      String(
+        Math.max(0, frameCount - 1)
+      );
+
+    $('frame').value = '0';
+
+    $('frameLabel').textContent =
+      '1 / ' + frameCount;
+
+  }
+
+  // ======================================================
+  // Load user NIfTI
+  //
+  // Both the file browser and drag-and-drop call the same
+  // function. The filename is displayed independently of
+  // the browser's native file input.
+  // ======================================================
+
+  async function loadNifti(file) {
+
+    if (!file || busy || !ready) return;
+
+    if (!/\.nii(?:\.gz)?$/i.test(file.name)) {
+
+      setStatus(
+
+        'Choose a .nii or .nii.gz file. ' +
+        'For DICOM acquisitions, use the converter.',
+
+        'error'
+
+      );
+
+      return;
+
+    }
+
+    lastFile = file;
+
+    await runTask(
+
+      'Loading ' + file.name + '…',
+
+      async () => {
+
+        clearScene();
+
+        $('filename').textContent =
+          file.name;
+
+        $('info').textContent =
+          'Reading NIfTI image…';
+
+        objectURL =
+          URL.createObjectURL(file);
+
+        try {
+
+          await nv.loadVolumes([
+
+            {
+
+              url: objectURL,
+
+              name: file.name,
+
+              colormap: 'gray',
+
+              opacity: 1
+
+            }
+
+          ]);
+
+          if (!nv.volumes?.length) {
+
+            throw new Error(
+              'No valid NIfTI volume was loaded.'
+            );
+
+          }
+
+          source = 'user';
+
+          originalWindow =
+            getIntensityLimits(
+              currentVolume()
+            );
+
+          updateIntensityInputs();
+
+          updateImageInformation();
+
+          // Apply robust display scaling if available.
+
+          applyAutoContrast();
+
+          // Automatically display orthogonal anatomical
+          // slices and the 3D head render.
+
+          setMode('four');
+
+        } catch (error) {
+
+          $('info').textContent =
+
+            'Unable to load this NIfTI image. ' +
+
+            'Choose another file or return to the MNI cortex.';
+
+          throw error;
+
+        }
+
       }
-    
-      if (atlasLoaded) applyAtlasOpacity(nvSingle, parseFloat(atlasOpacity.value));
-    });
+
+    );
+
   }
 
-  // ---------- Events ----------
-  btnSkull.addEventListener("click", async () => {
-    currentMode = "3d";          // FORCE single view
-    setModeButtons("3d");
-    showSingle();
-    await loadDemoMeshIntoCurrentView();
-  });
+  // ======================================================
+  // Synchronous control actions
+  // ======================================================
 
-  btnAtlas.addEventListener("click", addAtlasEverywhere);
-  btnLoadUser.addEventListener("click", loadUserNifti);
+  function safeAction(callback) {
 
-  btn3plane.addEventListener("click", () => setMode("3plane"));
-  btn3d.addEventListener("click", () => setMode("3d"));
-  btn4panel.addEventListener("click", () => setMode("4panel"));
+    if (busy || !ready) return;
 
-  atlasOpacity.addEventListener("input", (e) => {
-    const a = parseFloat(e.target.value);
-    if(currentMode === "4panel") [nvAx,nvCor,nvSag,nvRen].forEach(nv => applyAtlasOpacity(nv, a));
-    else applyAtlasOpacity(nvSingle, a);
-  });
+    try {
 
-  // drag/drop over viewer
-  const viewerEl = document.querySelector(".viewer");
-  viewerEl.addEventListener("dragover", e => e.preventDefault());
-  viewerEl.addEventListener("drop", async (e) => {
-    e.preventDefault();
-    const f = e.dataTransfer?.files?.[0];
-    if(!f) return;
-    const dt = new DataTransfer();
-    dt.items.add(f);
-    fileInput.files = dt.files;
-    await loadUserNifti();
-  });
+      callback();
 
-  // ---------- Init ----------
-  if(!NiivueClass){
-    setStatusErr("NiiVue missing");
-    console.error("NiiVue class not found. Check /assets/vendor/niivue/niivue.umd.js");
-    return;
+      setStatus('Ready');
+
+    } catch (error) {
+
+      console.error(error);
+
+      setStatus(
+
+        error.message || String(error),
+
+        'error'
+
+      );
+
+    }
+
   }
 
-  // Start: demo mesh in 3D
-  setMode("3d");
-  loadDemoMeshIntoCurrentView();
+  // ======================================================
+  // File browser
+  // ======================================================
+
+  $('choose').addEventListener(
+
+    'click',
+
+    () => {
+
+      $('file').click();
+
+    }
+
+  );
+
+  $('file').addEventListener(
+
+    'change',
+
+    event => {
+
+      const file =
+        event.target.files?.[0];
+
+      // Reset the input so that the same file can
+      // subsequently be selected again.
+
+      event.target.value = '';
+
+      if (file) {
+
+        loadNifti(file);
+
+      }
+
+    }
+
+  );
+
+  // ======================================================
+  // Cortex and MRI switching
+  // ======================================================
+
+  $('cortex').addEventListener(
+
+    'click',
+
+    showCortex
+
+  );
+
+  $('restore').addEventListener(
+
+    'click',
+
+    () => {
+
+      if (lastFile) {
+
+        loadNifti(lastFile);
+
+      }
+
+    }
+
+  );
+
+  // ======================================================
+  // Anatomical view controls
+  // ======================================================
+
+  for (const button of modeButtons) {
+
+    button.addEventListener(
+
+      'click',
+
+      () => {
+
+        safeAction(() => {
+
+          setMode(button.dataset.mode);
+
+        });
+
+      }
+
+    );
+
+  }
+
+  // ======================================================
+  // Intensity controls
+  // ======================================================
+
+  $('auto').addEventListener(
+
+    'click',
+
+    () => {
+
+      safeAction(applyAutoContrast);
+
+    }
+
+  );
+
+  $('resetWindow').addEventListener(
+
+    'click',
+
+    () => {
+
+      safeAction(() => {
+
+        if (originalWindow) {
+
+          applyIntensityWindow(
+            ...originalWindow
+          );
+
+        }
+
+      });
+
+    }
+
+  );
+
+  $('apply').addEventListener(
+
+    'click',
+
+    () => {
+
+      safeAction(() => {
+
+        if (
+
+          !$('low').value ||
+
+          !$('high').value
+
+        ) {
+
+          throw new Error(
+            'Enter both display intensity limits.'
+          );
+
+        }
+
+        applyIntensityWindow(
+
+          Number($('low').value),
+
+          Number($('high').value)
+
+        );
+
+      });
+
+    }
+
+  );
+
+  // ======================================================
+  // Interpolation controls
+  // ======================================================
+
+  $('smooth').addEventListener(
+
+    'change',
+
+    () => {
+
+      safeAction(() => {
+
+        const nearestNeighbour =
+          !$('smooth').checked;
+
+        nv.opts.isNearestInterpolation =
+          nearestNeighbour;
+
+        if (
+          typeof nv.setInterpolation === 'function'
+        ) {
+
+          nv.setInterpolation(
+            nearestNeighbour
+          );
+
+        }
+
+        draw(true);
+
+      });
+
+    }
+
+  );
+
+  // ======================================================
+  // Crosshair controls
+  // ======================================================
+
+  $('cross').addEventListener(
+
+    'change',
+
+    () => {
+
+      safeAction(() => {
+
+        nv.opts.show3Dcrosshair = false;
+
+        nv.opts.crosshairWidth =
+          $('cross').checked ? 1 : 0;
+
+        draw();
+
+      });
+
+    }
+
+  );
+
+  // ======================================================
+  // Four-dimensional MRI
+  // ======================================================
+
+  $('frame').addEventListener(
+
+    'input',
+
+    () => {
+
+      safeAction(() => {
+
+        const volume = currentVolume();
+
+        if (!volume) return;
+
+        if (
+          typeof nv.setFrame4D !== 'function'
+        ) {
+
+          throw new Error(
+            'Volume selection is unavailable in this NiiVue build.'
+          );
+
+        }
+
+        const frame =
+          Number($('frame').value);
+
+        nv.setFrame4D(
+
+          volume.id,
+
+          frame
+
+        );
+
+        $('frameLabel').textContent =
+
+          (frame + 1) +
+
+          ' / ' +
+
+          (Number($('frame').max) + 1);
+
+      });
+
+    }
+
+  );
+
+  // ======================================================
+  // Camera and view reset
+  // ======================================================
+
+  $('resetView').addEventListener(
+
+    'click',
+
+    () => {
+
+      safeAction(() => {
+
+        if (
+
+          typeof nv.setRenderAzimuthElevation ===
+          'function'
+
+        ) {
+
+          nv.setRenderAzimuthElevation(
+
+            110,
+
+            15
+
+          );
+
+        }
+
+        if (
+          typeof nv.setScale === 'function'
+        ) {
+
+          nv.setScale(1);
+
+        }
+
+        if (nv.scene) {
+
+          nv.scene.crosshairPos = [
+
+            0.5,
+
+            0.5,
+
+            0.5
+
+          ];
+
+          if ('pan2Dxyzmm' in nv.scene) {
+
+            nv.scene.pan2Dxyzmm = [
+
+              0,
+
+              0,
+
+              0,
+
+              1
+
+            ];
+
+          }
+
+        }
+
+        draw();
+
+      });
+
+    }
+
+  );
+
+  // ======================================================
+  // Screenshot export
+  // ======================================================
+
+  $('shot').addEventListener(
+
+    'click',
+
+    () => {
+
+      safeAction(() => {
+
+        if (
+          typeof nv.saveScene === 'function'
+        ) {
+
+          Promise.resolve(
+
+            nv.saveScene(
+              'Neuropsis_MRI.png'
+            )
+
+          ).catch(error => {
+
+            setStatus(
+
+              error.message,
+
+              'error'
+
+            );
+
+          });
+
+          return;
+
+        }
+
+        // Fallback for builds without saveScene().
+
+        draw();
+
+        $('gl').toBlob(
+
+          blob => {
+
+            if (!blob) {
+
+              setStatus(
+
+                'Screenshot unavailable in this browser.',
+
+                'error'
+
+              );
+
+              return;
+
+            }
+
+            const url =
+              URL.createObjectURL(blob);
+
+            const link =
+              document.createElement('a');
+
+            link.href = url;
+
+            link.download =
+              'Neuropsis_MRI.png';
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            setTimeout(
+
+              () => URL.revokeObjectURL(url),
+
+              30000
+
+            );
+
+          },
+
+          'image/png'
+
+        );
+
+      });
+
+    }
+
+  );
+
+  // ======================================================
+  // Drag-and-drop support
+  //
+  // Disable NiiVue's internal drag-and-drop handler so that
+  // the application controls file loading and its filename.
+  // ======================================================
+
+  for (const target of [
+
+    $('dropZone'),
+
+    $('viewer')
+
+  ]) {
+
+    target.addEventListener(
+
+      'dragover',
+
+      event => {
+
+        event.preventDefault();
+
+        if (!busy && ready) {
+
+          target.classList.add('over');
+
+        }
+
+        if (event.dataTransfer) {
+
+          event.dataTransfer.dropEffect =
+
+            busy || !ready
+
+              ? 'none'
+
+              : 'copy';
+
+        }
+
+      }
+
+    );
+
+    target.addEventListener(
+
+      'dragleave',
+
+      () => {
+
+        target.classList.remove('over');
+
+      }
+
+    );
+
+    target.addEventListener(
+
+      'drop',
+
+      event => {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        target.classList.remove('over');
+
+        if (busy || !ready) return;
+
+        const files = Array.from(
+
+          event.dataTransfer?.files || []
+
+        );
+
+        if (files.length !== 1) {
+
+          setStatus(
+
+            'Drop one NIfTI image at a time. ' +
+
+            'For DICOM folders, use the converter.',
+
+            'error'
+
+          );
+
+          return;
+
+        }
+
+        loadNifti(files[0]);
+
+      }
+
+    );
+
+  }
+
+  // Prevent accidental browser navigation when an
+  // imaging file is dropped outside the viewer.
+
+  window.addEventListener(
+
+    'dragover',
+
+    event => {
+
+      if (
+        event.dataTransfer?.types.includes('Files')
+      ) {
+
+        event.preventDefault();
+
+      }
+
+    }
+
+  );
+
+  window.addEventListener(
+
+    'drop',
+
+    event => {
+
+      event.preventDefault();
+
+    }
+
+  );
+
+  // ======================================================
+  // WebGL context error handling
+  // ======================================================
+
+  $('gl').addEventListener(
+
+    'webglcontextlost',
+
+    event => {
+
+      event.preventDefault();
+
+      ready = false;
+
+      updateControls();
+
+      setStatus(
+
+        'Graphics context lost. Reload the page.',
+
+        'error'
+
+      );
+
+      setOverlay(
+
+        'The WebGL graphics context was lost. ' +
+
+        'Reload the page to restore the viewer.'
+
+      );
+
+    }
+
+  );
+
+  // ======================================================
+  // Resource cleanup
+  // ======================================================
+
+  window.addEventListener(
+
+    'pagehide',
+
+    event => {
+
+      if (!event.persisted && objectURL) {
+
+        URL.revokeObjectURL(objectURL);
+
+        objectURL = null;
+
+      }
+
+    }
+
+  );
+
+  // ======================================================
+  // Initialise NiiVue
+  //
+  // IMPORTANT:
+  //
+  // Await attachToCanvas() before loading any volumes or
+  // cortical meshes.
+  //
+  // Only one NiiVue instance is created throughout the
+  // application lifecycle.
+  // ======================================================
+
+  async function initialiseViewer() {
+
+    try {
+
+      if (!NiivueClass) {
+
+        throw new Error(
+
+          'The local NiiVue library could not be loaded. ' +
+
+          'Verify /assets/vendor/niivue/niivue.umd.js.'
+
+        );
+
+      }
+
+      nv = new NiivueClass({
+
+        // Pure black rendering background.
+
+        backColor: [0, 0, 0, 1],
+
+        // Smooth structural MRI display.
+
+        isNearestInterpolation: false,
+
+        // No distracting crosshairs in 3D.
+
+        show3Dcrosshair: false,
+
+        crosshairWidth: 1,
+
+        crosshairColor: [1, 0, 0, 1],
+
+        // Application-managed drag and drop.
+
+        dragAndDropEnabled: false,
+
+        // Automatic intensity scaling.
+
+        trustCalMinMax: false,
+
+        // Equal anatomical panel sizes.
+
+        multiplanarEqualSize: true
+
+      });
+
+      // Wait for WebGL initialisation.
+
+      await nv.attachToCanvas(
+
+        $('gl')
+
+      );
+
+      // Anatomical location readout.
+
+      nv.onLocationChange = data => {
+
+        if (!currentVolume()) return;
+
+        const millimetres =
+          data?.mm;
+
+        if (
+
+          millimetres &&
+
+          millimetres.length >= 3
+
+        ) {
+
+          const position = Array.from(millimetres)
+
+            .slice(0, 3)
+
+            .map(value =>
+
+              Number(value).toFixed(1)
+
+            )
+
+            .join(', ');
+
+          $('location').textContent =
+
+            'Position: ' +
+
+            position +
+
+            ' mm';
+
+        }
+
+      };
+
+      ready = true;
+
+      updateControls();
+
+      // Initial application view:
+      // the existing MNI cortical surface.
+
+      await showCortex();
+
+    } catch (error) {
+
+      console.error(error);
+
+      ready = false;
+
+      updateControls();
+
+      setStatus(
+
+        error.message || String(error),
+
+        'error'
+
+      );
+
+      setOverlay(
+
+        'Viewer initialisation failed.\n' +
+
+        error.message
+
+      );
+
+    }
+
+  }
+
+  // ======================================================
+  // Application startup
+  // ======================================================
+
+  initialiseViewer();
+
 })();
+
 </script>
+
 </body>
+
 </html>
