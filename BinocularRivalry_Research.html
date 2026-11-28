@@ -1,0 +1,7287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+
+  <!-- =========================================================
+       SEO
+       ========================================================= -->
+
+  <title>Online Binocular Rivalry Experiment | Visual Psychophysics | Neuropsis</title>
+
+  <meta name="description" content="Free online binocular rivalry experiment for visual neuroscience, psychophysics and neuro-ophthalmology research. Configurable dichoptic gratings, Gabors, eye dominance, spatial frequency, stereoscope calibration, perceptual dominance analysis and Excel export.">
+
+  <meta name="keywords" content="binocular rivalry, binocular rivalry experiment, online binocular rivalry, dichoptic stimulation, visual psychophysics, neuroscience, neuro-ophthalmology, visual perception, visual cortex, mirror stereoscope, perceptual alternation, ocular dominance, Gabor stimuli, sinusoidal gratings, perceptual dominance, Remy Cohan, Neuropsis">
+
+  <meta name="author" content="Remy Cohan">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Neuropsis Binocular Rivalry">
+  <meta name="theme-color" content="#101c29">
+
+  <link rel="canonical" href="https://neuropsis.org/BinocularRivalry_Research.html">
+
+  <!-- Open Graph -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neuropsis">
+  <meta property="og:title" content="Binocular Rivalry Research Edition | Neuropsis">
+  <meta property="og:description" content="A configurable browser-based binocular rivalry experiment for dichoptic visual psychophysics and neuro-ophthalmology research.">
+  <meta property="og:url" content="https://neuropsis.org/BinocularRivalry_Research.html">
+  <meta property="og:locale" content="en_CA">
+
+  <!-- Twitter -->
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Neuropsis | Binocular Rivalry Research Edition">
+  <meta name="twitter:description" content="Free browser-based binocular rivalry research software with dichoptic stimulus calibration, continuous percept reporting and experimental data export.">
+
+  <!-- Structured data -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Neuropsis Binocular Rivalry",
+    "alternateName": "Binocular Rivalry Research Edition",
+    "softwareVersion": "2.0.0",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Visual Psychophysics Research Software",
+    "operatingSystem": "Windows, macOS, Linux",
+    "browserRequirements": "Modern desktop browser with JavaScript, Canvas and fullscreen support",
+    "description": "Browser-based binocular rivalry research software with configurable dichoptic stimuli, stereoscope alignment, continuous percept reporting, experimental metadata and perceptual dominance analysis.",
+    "url": "https://neuropsis.org/BinocularRivalry_Research.html",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Remy Cohan",
+      "url": "https://neuropsis.org/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Neuropsis",
+      "url": "https://neuropsis.org/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CAD"
+    },
+    "featureList": [
+      "Binocular rivalry experiments",
+      "Dichoptic sinusoidal gratings",
+      "Gaussian Gabor apertures",
+      "Independent stimulus contrast",
+      "Mirror stereoscope alignment",
+      "Eye dominance configuration",
+      "Counterbalanced stimulus assignment",
+      "Continuous percept reporting",
+      "Experimental metadata export",
+      "Perceptual dominance analysis",
+      "Excel workbook export",
+      "Local data recovery"
+    ]
+  }
+  </script>
+
+  <!-- SheetJS: pinned version for legacy Excel compatibility -->
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <style>
+
+    /* =========================================================
+       NEUROPSIS
+       Binocular Rivalry Research Edition
+       ========================================================= */
+
+    :root {
+      --navy: #142433;
+      --navy-deep: #101c29;
+      --panel: #192b3a;
+      --panel-light: #203646;
+      --input-bg: #101f2c;
+      --line: #364b5a;
+      --text: #e8edf0;
+      --muted: #a1b2be;
+      --gold: #b5a07d;
+      --gold-light: #d5c3a4;
+      --success: #8bb5a6;
+      --danger: #edaaaa;
+      --blue: #89a9c4;
+      --stim-bg: rgb(128, 128, 128);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--navy-deep);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    a {
+      color: var(--gold-light);
+      text-underline-offset: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    /* =========================================================
+       Screens
+       ========================================================= */
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    #setupScreen,
+    #resultsScreen {
+      overflow-y: auto;
+      background: var(--navy-deep);
+    }
+
+    .workspace {
+      width: min(1420px, 100%);
+      padding: 30px 45px 60px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       Header and branding
+       ========================================================= */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 35px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: #f0eee7;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 5px;
+    }
+
+    .brand-caption {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .top-navigation {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .top-navigation a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .top-navigation a:hover {
+      color: var(--gold-light);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      align-items: center;
+      gap: 30px;
+      padding: 40px;
+      background: var(--navy);
+      border-top: 2px solid var(--gold);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -1.4px;
+      margin: 0 0 18px;
+      color: #f5f2eb;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -.3px;
+      margin: 0 0 17px;
+      color: #edf0f2;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--gold-light);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: #b5c3cd;
+      line-height: 1.85;
+      font-size: 13px;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-art-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .edition {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       Researcher workspace
+       ========================================================= */
+
+    .runtime-info {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin: 20px 0 27px;
+    }
+
+    .runtime-info > div {
+      background: var(--navy);
+      padding: 15px;
+      min-width: 0;
+    }
+
+    .runtime-label {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .runtime-value {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 35px 0 20px;
+    }
+
+    .section-heading span {
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .card h2 {
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: minmax(110px, 1fr) minmax(100px, 1fr);
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .field label {
+      color: #d5dfe5;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .field small {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    input, select {
+      min-width: 0;
+      width: 100%;
+      padding: 9px 10px;
+      color: var(--text);
+      background: var(--input-bg);
+      border: 1px solid #476071;
+      border-radius: 3px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="color"] {
+      padding: 3px;
+      height: 38px;
+    }
+
+    input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--gold);
+    }
+
+    input[type="file"] {
+      font-size: 11px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 12px 0;
+      font-size: 12px;
+      color: #d4dee5;
+    }
+
+    .check-row input {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    button {
+      border: 1px solid #597080;
+      border-radius: 3px;
+      background: #253d4f;
+      color: #eff2f4;
+      min-height: 40px;
+      padding: 10px 17px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+
+    button:hover {
+      background: #345266;
+      border-color: var(--gold);
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--gold-light);
+    }
+
+    button.secondary {
+      background: transparent;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .status {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      border-left: 2px solid var(--gold);
+      background: #142431;
+      color: var(--muted);
+      padding: 12px 15px;
+      margin: 15px 0;
+      font-size: 12px;
+    }
+
+    .status.error {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .status.ok {
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .conditional {
+      display: none;
+    }
+
+    .conditional.visible {
+      display: block;
+    }
+
+    .launch-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--gold);
+      padding: 25px;
+      margin-top: 25px;
+    }
+
+    .key {
+      display: inline-block;
+      border: 1px solid #627787;
+      padding: 2px 8px;
+      background: #213747;
+      border-radius: 3px;
+      color: #edf0f2;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .instruction-strip {
+      padding: 15px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* =========================================================
+       Participant-facing experimental screens
+
+       Deliberately isolated from the branded researcher UI.
+       ========================================================= */
+
+    #experimentScreen,
+    #messageScreen,
+    #calibrationScreen {
+      background: var(--stim-bg);
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      user-select: none;
+      line-height: 1.4;
+    }
+
+    #experimentScreen,
+    #messageScreen {
+      cursor: none;
+    }
+
+    #eyeStage,
+    #calibrationStage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .eye-target {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stimulus-holder {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .stimulus-holder canvas,
+    .stimulus-holder img {
+      display: block;
+      max-width: none;
+      max-height: none;
+    }
+
+    .fixation {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .fixation .h,
+    .fixation .v {
+      position: absolute;
+      background: #000;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .fusion-frame {
+      position: absolute;
+      inset: -7px;
+      border: 2px solid #222;
+      pointer-events: none;
+    }
+
+    #trialLabel {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 1px 2px #000;
+      display: none;
+    }
+
+    #instructionOverlay {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1000px, 90vw);
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 1px 2px #000;
+      pointer-events: none;
+      display: none;
+    }
+
+    #instructionOverlay .small {
+      display: block;
+      font-size: 16px;
+      font-weight: normal;
+      margin-top: 8px;
+    }
+
+    #messageScreen.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .message-box {
+      width: min(850px, 90vw);
+      font-size: 30px;
+      line-height: 1.4;
+      text-shadow: 0 1px 2px #333;
+    }
+
+    .message-box .small {
+      font-size: 18px;
+      margin-top: 18px;
+    }
+
+    /* =========================================================
+       Calibration
+       ========================================================= */
+
+    .calibration-instructions {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: min(1000px, 90vw);
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 17px;
+      text-shadow: 0 1px 2px #333;
+      pointer-events: none;
+    }
+
+    .calibration-controls {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(850px, 95vw);
+      background: #202020;
+      padding: 15px;
+      border: 1px solid #555;
+      font-size: 12px;
+    }
+
+    .calibration-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .calibration-controls input {
+      background: #111;
+      color: white;
+      border-color: #777;
+    }
+
+    /* =========================================================
+       Results
+       ========================================================= */
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline {
+      margin: 18px 0;
+    }
+
+    .timeline-bar {
+      position: relative;
+      width: 100%;
+      height: 28px;
+      background: #344550;
+      overflow: hidden;
+    }
+
+    .timeline-segment {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+
+    .timeline-segment.left {
+      background: #6e9fc5;
+    }
+
+    .timeline-segment.mixed {
+      background: #baa27c;
+    }
+
+    .timeline-segment.right {
+      background: #79ac99;
+    }
+
+    .timeline-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 15px 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      color: var(--gold-light);
+    }
+
+    /* =========================================================
+       Indexable scientific documentation
+       ========================================================= */
+
+    .documentation {
+      margin-top: 50px;
+      border-top: 1px solid var(--line);
+    }
+
+    .article {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+      max-width: 100%;
+    }
+
+    .article h2 {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: 400;
+    }
+
+    .article p {
+      color: var(--muted);
+      max-width: 1000px;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+    }
+
+    details:last-child {
+      border-bottom: none;
+    }
+
+    summary {
+      color: #d7e1e7;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    details p {
+      padding-top: 12px;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    @media (max-width: 1150px) {
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workspace {
+        padding: 25px;
+      }
+
+    }
+
+    @media (max-width: 760px) {
+
+      .workspace {
+        padding: 18px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 25px;
+      }
+
+      .hero-art {
+        display: none;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .runtime-info,
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .calibration-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .field {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     RESEARCHER SETUP
+     ========================================================= -->
+
+<section id="setupScreen" class="screen active">
+
+  <div class="workspace">
+
+    <header class="topbar">
+
+      <a href="index.html" class="brand">
+        NEUROPSIS
+
+        <span class="brand-caption">
+          Neuroscience &amp; Neuroimaging
+        </span>
+      </a>
+
+      <nav class="top-navigation" aria-label="Research tools">
+
+        <a href="index.html">Home</a>
+
+        <a href="nifti_viewer.html">MRI Viewer</a>
+
+        <a href="dicom_converter.html">DICOM Converter</a>
+
+        <a href="BinocularRivalry.html">Original Edition</a>
+
+      </nav>
+
+    </header>
+
+    <header class="hero">
+
+      <div>
+
+        <div class="eyebrow">
+          Visual Psychophysics / Research Tools
+        </div>
+
+        <h1>Binocular Rivalry.</h1>
+
+        <div class="edition">
+          Research Edition · 2.0.0
+        </div>
+
+        <p style="margin-top:16px;">
+          A configurable experimental platform for investigating
+          binocular competition, perceptual alternations and
+          interocular dominance using dichoptic visual stimulation.
+        </p>
+
+        <p>
+          Designed for visual neuroscience and neuro-ophthalmology
+          research with mirror stereoscopes and compatible
+          dichoptic presentation systems.
+        </p>
+
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+
+        <svg viewBox="0 0 260 150">
+
+          <defs>
+
+            <pattern id="leftGrating"
+                     width="12"
+                     height="12"
+                     patternUnits="userSpaceOnUse"
+                     patternTransform="rotate(45)">
+
+              <rect width="12" height="12" fill="#aab7c1"/>
+              <rect width="6" height="12" fill="#223646"/>
+
+            </pattern>
+
+            <pattern id="rightGrating"
+                     width="12"
+                     height="12"
+                     patternUnits="userSpaceOnUse"
+                     patternTransform="rotate(-45)">
+
+              <rect width="12" height="12" fill="#aab7c1"/>
+              <rect width="6" height="12" fill="#223646"/>
+
+            </pattern>
+
+          </defs>
+
+          <circle cx="65" cy="65" r="48"
+                  fill="url(#leftGrating)"
+                  stroke="#b5a07d" stroke-width="1.2"/>
+
+          <circle cx="195" cy="65" r="48"
+                  fill="url(#rightGrating)"
+                  stroke="#b5a07d" stroke-width="1.2"/>
+
+          <g stroke="#101c29" stroke-width="2">
+
+            <path d="M57 65H73M65 57V73"/>
+            <path d="M187 65H203M195 57V73"/>
+
+          </g>
+
+          <g stroke="#b5a07d"
+             stroke-width="1"
+             stroke-dasharray="3 4"
+             fill="none">
+
+            <path d="M65 118L130 142L195 118"/>
+
+          </g>
+
+          <g fill="#a9b8c3"
+             font-family="Arial"
+             font-size="8"
+             text-anchor="middle">
+
+            <text x="65" y="10">STIMULUS A</text>
+            <text x="195" y="10">STIMULUS B</text>
+
+          </g>
+
+        </svg>
+
+        <div class="hero-art-caption">
+          Dichoptic presentation · Schematic
+        </div>
+
+      </div>
+
+    </header>
+
+    <div id="libraryStatus" class="status">
+      Checking Excel export support...
+    </div>
+
+    <div class="runtime-info">
+
+      <div>
+        <span class="runtime-label">Browser viewport</span>
+        <span id="viewportInfo" class="runtime-value"></span>
+      </div>
+
+      <div>
+        <span class="runtime-label">Device-pixel ratio</span>
+        <span id="dprInfo" class="runtime-value"></span>
+      </div>
+
+      <div>
+        <span class="runtime-label">Estimated display pixels</span>
+        <span id="displayPixelInfo" class="runtime-value"></span>
+      </div>
+
+      <div>
+        <span class="runtime-label">Fullscreen</span>
+        <span id="fullscreenInfo" class="runtime-value">No</span>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+
+      <span>01</span>
+      <h2>Experimental configuration</h2>
+
+    </div>
+
+    <div class="grid">
+
+      <!-- Run configuration -->
+
+      <div class="card">
+
+        <h2>Experimental run</h2>
+
+        <div class="field">
+          <label for="filename">Output filename</label>
+          <input id="filename"
+                 value="sub-012_mt_post.xls"
+                 autocomplete="off"
+                 spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="participantID">Participant ID</label>
+          <input id="participantID"
+                 placeholder="Optional coded ID"
+                 autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="condition">Experimental condition</label>
+          <input id="condition"
+                 placeholder="e.g. Baseline, M1, V1, Sham">
+        </div>
+
+        <div class="field">
+          <label for="dominantEye">Physical dominant eye</label>
+
+          <select id="dominantEye">
+            <option value="right">Right eye</option>
+            <option value="left">Left eye</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dominantScreenSide">Dominant eye views</label>
+
+          <select id="dominantScreenSide">
+            <option value="right">Right screen stimulus</option>
+            <option value="left">Left screen stimulus</option>
+          </select>
+
+          <small>
+            Determine this from the actual stereoscope routing.
+            Physical eye and screen position are not necessarily
+            interchangeable.
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="stimulusATarget">Initial stimulus A assignment</label>
+
+          <select id="stimulusATarget">
+            <option value="dominant">Dominant eye</option>
+            <option value="nondominant">Non-dominant eye</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="assignmentMode">Assignment across trials</label>
+
+          <select id="assignmentMode">
+            <option value="fixed">Fixed (Original)</option>
+            <option value="alternating">Alternating</option>
+            <option value="balanced">Randomised and balanced</option>
+          </select>
+
+          <small>
+            Randomised-balanced mode shuffles the assignment
+            schedule. With an odd number of trials, assignments
+            differ by one trial.
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="trials">Number of trials</label>
+          <input id="trials" type="number"
+                 min="1" max="100" step="1" value="6">
+        </div>
+
+        <div class="field">
+          <label for="trialDuration">Trial duration (s)</label>
+          <input id="trialDuration" type="number"
+                 min="1" max="3600" step="0.1" value="60">
+        </div>
+
+        <label class="check-row">
+          <input id="practice" type="checkbox" checked>
+          Show practice screen
+        </label>
+
+        <label class="check-row">
+          <input id="insertZeroRows" type="checkbox" checked>
+          Preserve legacy zero rows between trials
+        </label>
+
+        <label class="check-row">
+          <input id="showTrialNumber" type="checkbox">
+          Show trial number during viewing
+        </label>
+
+      </div>
+
+      <!-- Display geometry -->
+
+      <div class="card">
+
+        <h2>Display and geometry</h2>
+
+        <div class="field">
+          <label for="stimulusSize">Stimulus diameter (px)</label>
+          <input id="stimulusSize" type="number"
+                 min="40" max="3000" step="1" value="396">
+        </div>
+
+        <div class="field">
+          <label for="eyeSeparation">Stimulus edge gap (px)</label>
+          <input id="eyeSeparation" type="number"
+                 min="0" max="6000" step="1" value="564">
+        </div>
+
+        <div class="field">
+          <label for="leftOffsetX">Left horizontal offset (px)</label>
+          <input id="leftOffsetX" type="number"
+                 min="-2000" max="2000" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <label for="leftOffsetY">Left vertical offset (px)</label>
+          <input id="leftOffsetY" type="number"
+                 min="-2000" max="2000" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <label for="rightOffsetX">Right horizontal offset (px)</label>
+          <input id="rightOffsetX" type="number"
+                 min="-2000" max="2000" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <label for="rightOffsetY">Right vertical offset (px)</label>
+          <input id="rightOffsetY" type="number"
+                 min="-2000" max="2000" step="1" value="0">
+        </div>
+
+        <div class="field">
+          <label for="fixationSize">Fixation half-size (px)</label>
+          <input id="fixationSize" type="number"
+                 min="1" max="100" step="1" value="10">
+        </div>
+
+        <div class="field">
+          <label for="fixationWidth">Fixation width (px)</label>
+          <input id="fixationWidth" type="number"
+                 min="1" max="20" step="1" value="3">
+        </div>
+
+        <div class="field">
+          <label for="screenWidthCm">Display width (cm)</label>
+          <input id="screenWidthCm" type="number"
+                 min="5" max="500" step="0.1" value="60">
+        </div>
+
+        <div class="field">
+          <label for="viewDistanceCm">Viewing distance (cm)</label>
+          <input id="viewDistanceCm" type="number"
+                 min="5" max="500" step="0.1" value="67">
+        </div>
+
+        <label class="check-row">
+          <input id="devicePixels" type="checkbox" checked>
+          Interpret sizes as estimated physical display pixels
+        </label>
+
+        <label class="check-row">
+          <input id="fusionFrames" type="checkbox">
+          Show fusion frames during experimental trials
+        </label>
+
+        <p>
+          Use a calibrated desktop display at a fixed viewing
+          distance. Verify physical stimulus dimensions through
+          the stereoscope. Device-pixel ratio is an estimate,
+          not an independent physical measurement.
+        </p>
+
+      </div>
+
+      <!-- Stimulus configuration -->
+
+      <div class="card">
+
+        <h2>Stimulus configuration</h2>
+
+        <div class="field">
+          <label for="stimulusMode">Stimulus mode</label>
+
+          <select id="stimulusMode">
+            <option value="grayscale">Grayscale gratings</option>
+            <option value="colour">Colour gratings / Gabors</option>
+            <option value="media">Separate images / GIFs</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="maskMode">Aperture</label>
+
+          <select id="maskMode">
+            <option value="circle">Circular</option>
+            <option value="gaussian">Gaussian (Gabor)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="spatialMode">Spatial-frequency calculation</label>
+
+          <select id="spatialMode">
+            <option value="original">Original / Legacy</option>
+            <option value="standard">Standard visual angle</option>
+            <option value="cycles">Direct cycles per stimulus</option>
+          </select>
+        </div>
+
+        <p>
+          Original preserves the historical formula and 0.62
+          correction factor. Standard is recommended for new
+          experiments with independently calibrated geometry.
+        </p>
+
+        <div class="field">
+          <label for="sf">Spatial frequency (cpd)</label>
+          <input id="sf" type="number"
+                 min="0.01" max="30" step="0.01" value="0.5">
+        </div>
+
+        <div id="cyclesField" class="conditional">
+
+          <div class="field">
+            <label for="cyclesPerStimulus">Cycles per stimulus</label>
+            <input id="cyclesPerStimulus" type="number"
+                   min="0.1" max="100" step="0.1" value="4">
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="orientationA">Orientation A (degrees)</label>
+          <input id="orientationA" type="number"
+                 min="-360" max="360" step="1" value="45">
+        </div>
+
+        <div class="field">
+          <label for="orientationB">Orientation B (degrees)</label>
+          <input id="orientationB" type="number"
+                 min="-360" max="360" step="1" value="135">
+        </div>
+
+        <div id="grayscaleContrastFields">
+
+          <div class="field">
+            <label for="grayscaleContrastA">Contrast A (0–1)</label>
+            <input id="grayscaleContrastA" type="number"
+                   min="0" max="1" step="0.01" value="1">
+          </div>
+
+          <div class="field">
+            <label for="grayscaleContrastB">Contrast B (0–1)</label>
+            <input id="grayscaleContrastB" type="number"
+                   min="0" max="1" step="0.01" value="1">
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="orientationConvention">Orientation convention</label>
+
+          <select id="orientationConvention">
+            <option value="original">Original modulation axis</option>
+            <option value="bars">Visible grating-bar axis</option>
+          </select>
+        </div>
+
+        <p>
+          In Original mode, the visible bars are perpendicular
+          to the spatial-modulation axis. The original
+          implementation is preserved by default.
+        </p>
+
+      </div>
+
+      <!-- Colour -->
+
+      <div id="colourCard" class="card conditional">
+
+        <h2>Colour configuration</h2>
+
+        <div class="field">
+          <label for="colourA">Stimulus A colour</label>
+          <input id="colourA" type="color" value="#ff0000">
+        </div>
+
+        <div class="field">
+          <label for="colourB">Stimulus B colour</label>
+          <input id="colourB" type="color" value="#00ff00">
+        </div>
+
+        <div class="field">
+          <label for="colourContrastA">Stimulus A contrast</label>
+          <input id="colourContrastA" type="number"
+                 min="0" max="1" step="0.01" value="0.44">
+        </div>
+
+        <div class="field">
+          <label for="colourContrastB">Stimulus B contrast</label>
+          <input id="colourContrastB" type="number"
+                 min="0" max="1" step="0.01" value="0.52">
+        </div>
+
+        <p>
+          RGB values and digital contrast are not equivalent
+          to photometrically measured luminance or equiluminance.
+          Independently calibrate both stimuli.
+        </p>
+
+      </div>
+
+      <!-- Media -->
+
+      <div id="mediaCard" class="card conditional">
+
+        <h2>Custom media</h2>
+
+        <div class="field">
+          <label for="mediaA">Stimulus A</label>
+          <input id="mediaA" type="file" accept="image/*,.gif">
+        </div>
+
+        <div class="field">
+          <label for="mediaB">Stimulus B</label>
+          <input id="mediaB" type="file" accept="image/*,.gif">
+        </div>
+
+        <p>
+          Images remain local. GIF playback is controlled
+          by the browser and is not intended for precise
+          temporal-frequency or flicker experiments.
+        </p>
+
+      </div>
+
+      <!-- Display calibration -->
+
+      <div class="card">
+
+        <h2>Photometric calibration</h2>
+
+        <div class="field">
+          <label for="gammaMode">Grayscale rendering</label>
+
+          <select id="gammaMode">
+            <option value="original">Original digital intensity</option>
+            <option value="corrected">Power-law gamma correction</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="displayGamma">Measured display gamma</label>
+          <input id="displayGamma" type="number"
+                 min="0.5" max="4" step="0.01" value="2.2">
+        </div>
+
+        <div class="field">
+          <label for="calibrationNotes">Calibration notes</label>
+          <input id="calibrationNotes"
+                 placeholder="Display / photometer / date">
+        </div>
+
+        <p>
+          Gamma correction is optional and applies to grayscale
+          grating intensity only. The fixed RGB grey background
+          is retained, so background luminance matching must
+          be verified separately.
+        </p>
+
+        <p>
+          Original rendering remains the default for
+          compatibility with earlier experiments.
+        </p>
+
+      </div>
+
+      <!-- Response keys -->
+
+      <div class="card">
+
+        <h2>Percept reporting</h2>
+
+        <div class="field">
+          <label for="leftKey">Left stimulus percept</label>
+          <select id="leftKey" data-default="KeyA"></select>
+        </div>
+
+        <div class="field">
+          <label for="mixedKey">Mixed / piecemeal percept</label>
+          <select id="mixedKey" data-default="KeyS"></select>
+        </div>
+
+        <div class="field">
+          <label for="rightKey">Right stimulus percept</label>
+          <select id="rightKey" data-default="KeyD"></select>
+        </div>
+
+        <p>
+          Reports refer to the stimulus presented on the
+          corresponding screen side, not necessarily the
+          physical left or right eye.
+        </p>
+
+        <p>
+          Legacy response codes are unchanged:
+          1 = left, 2 = mixed, 3 = right.
+        </p>
+
+        <p>
+          Hold one response key continuously while that
+          percept dominates. Releasing all keys represents
+          unreported viewing time.
+        </p>
+
+      </div>
+
+      <!-- Data quality -->
+
+      <div class="card">
+
+        <h2>Experimental quality control</h2>
+
+        <label class="check-row">
+          <input id="strictFullscreen" type="checkbox" checked>
+          Abort experimental run if fullscreen is exited
+        </label>
+
+        <label class="check-row">
+          <input id="strictGeometry" type="checkbox" checked>
+          Abort if viewport or device scaling changes
+        </label>
+
+        <label class="check-row">
+          <input id="abortOnBlur" type="checkbox" checked>
+          Abort if experimental window loses keyboard focus
+        </label>
+
+        <div class="field">
+          <label for="longFrameThreshold">Long-frame threshold (ms)</label>
+
+          <input id="longFrameThreshold" type="number"
+                 min="10" max="500" step="1" value="50">
+        </div>
+
+        <div id="geometryStatus" class="status">
+          Fullscreen geometry has not been verified.
+        </div>
+
+        <p>
+          Frame timestamps and interruptions are recorded
+          for quality control. Browser timestamps are not
+          direct measurements of physical stimulus onset.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+
+      <span>02</span>
+      <h2>Calibration and preparation</h2>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h2>Dichoptic alignment</h2>
+
+        <p>
+          Present matched fusion targets before starting.
+          Adjust independent horizontal and vertical offsets
+          until the two targets fuse through the stereoscope.
+        </p>
+
+        <div class="actions">
+
+          <button id="calibrateButton" type="button">
+            Open fusion calibration
+          </button>
+
+          <button id="previewButton"
+                  type="button" class="secondary">
+            Preview stimuli
+          </button>
+
+        </div>
+
+        <div id="calibrationStatus" class="status">
+          Fusion calibration not confirmed.
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Spatial-frequency information</h2>
+
+        <div id="spatialInfo" class="status">
+          Calculating approximate stimulus geometry...
+        </div>
+
+        <p>
+          Geometry estimates become most meaningful in
+          fullscreen with the entire calibrated display
+          occupied by the browser.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Output and recovery</h2>
+
+        <p>
+          Compatible browsers can save directly to an Excel
+          workbook after each completed trial. Local recovery
+          is attempted independently of file access.
+        </p>
+
+        <div class="actions">
+
+          <button id="prepareOutputButton" type="button">
+            Select output file
+          </button>
+
+          <button id="downloadRecoveryButton"
+                  type="button" class="secondary" disabled>
+            Recover previous run
+          </button>
+
+          <button id="clearRecoveryButton"
+                  type="button" class="secondary">
+            Clear recoveries
+          </button>
+
+        </div>
+
+        <div id="outputStatus" class="status">
+          No output prepared.
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+
+      <span>03</span>
+      <h2>Begin experiment</h2>
+
+    </div>
+
+    <div class="launch-panel">
+
+      <div class="instruction-strip">
+
+        Hold <span class="key" id="leftKeyLabel">A</span>
+        for the left stimulus,
+
+        <span class="key" id="mixedKeyLabel">S</span>
+        for mixed percepts, and
+
+        <span class="key" id="rightKeyLabel">D</span>
+        for the right stimulus.
+
+        Press <span class="key">SPACE</span> between trials.
+
+      </div>
+
+      <div class="actions">
+
+        <button id="startButton"
+                type="button"
+                class="primary"
+                disabled>
+          Start experiment
+        </button>
+
+        <button id="resetButton"
+                type="button"
+                class="secondary">
+          Reset original defaults
+        </button>
+
+      </div>
+
+      <p class="subtle" style="margin-top:17px;">
+
+        Research use only. The experiment requires a compatible
+        dichoptic viewing apparatus and an appropriately calibrated
+        display. Do not interpret uncalibrated results as clinical
+        measurements.
+
+      </p>
+
+    </div>
+
+    <!-- =====================================================
+         SCIENTIFIC DOCUMENTATION
+         ===================================================== -->
+
+    <div class="documentation">
+
+      <article class="article">
+
+        <h2>Online Binocular Rivalry Experiment</h2>
+
+        <p>
+          Binocular rivalry is a phenomenon of visual perception
+          in which incompatible images presented separately
+          to the two eyes compete for perceptual dominance.
+          Conscious perception typically alternates between
+          the competing images, with periods of exclusive
+          dominance and mixed or piecemeal perception.
+        </p>
+
+        <p>
+          This Neuropsis research application provides a
+          browser-based implementation of dichoptic visual
+          psychophysics with configurable spatial frequency,
+          orientation, contrast, aperture, ocular assignment
+          and continuous percept reporting.
+        </p>
+
+        <p>
+          Researchers can examine perceptual stability,
+          interocular predominance, perceptual switching and
+          mixed-percept duration in experimental investigations
+          of visual processing.
+        </p>
+
+      </article>
+
+      <article class="article">
+
+        <h2>Experimental Methods</h2>
+
+        <p>
+          Stimuli are generated using sinusoidal spatial
+          modulation with either a circular aperture or a
+          Gaussian envelope. Custom images can also be
+          presented independently to each screen position.
+        </p>
+
+        <p>
+          Physical eye dominance and stereoscope routing
+          are configured separately. The Research Edition
+          supports fixed, alternating and randomised-balanced
+          stimulus assignments.
+        </p>
+
+        <p>
+          Experimental timing uses monotonic browser timestamps
+          and animation-frame callbacks. These timestamps
+          require independent hardware validation before
+          being interpreted as precise display-onset measurements.
+        </p>
+
+        <p>
+          The
+          <a href="BinocularRivalry.html">
+            Original Edition
+          </a>
+          remains available for compatibility with the
+          historical experiment.
+        </p>
+
+      </article>
+
+      <article class="article">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+
+          <summary>
+            What is binocular rivalry?
+          </summary>
+
+          <p>
+            Binocular rivalry occurs when incompatible visual
+            stimuli are presented separately to the two eyes,
+            producing alternating or mixed conscious percepts
+            rather than a consistently fused image.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Do I need a mirror stereoscope?
+          </summary>
+
+          <p>
+            This application presents separate stimuli in two
+            screen locations. A mirror stereoscope or another
+            suitable dichoptic presentation arrangement is
+            necessary for controlled delivery to individual eyes.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Can I manipulate spatial frequency and contrast?
+          </summary>
+
+          <p>
+            Yes. The application includes configurable spatial
+            frequency, stimulus diameter, orientation, contrast,
+            colour and Gaussian or circular apertures.
+            Physical luminance and visual-angle calibration
+            must be independently verified.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            What experimental data are exported?
+          </summary>
+
+          <p>
+            The Excel workbook contains the original six-column
+            response worksheet, experimental configuration,
+            trial quality-control records and descriptive
+            perceptual outcomes.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Are the experimental data uploaded?
+          </summary>
+
+          <p>
+            Experimental responses and custom stimulus images
+            are processed locally by the application. The
+            Excel library is loaded from an external software
+            distribution server. Local recovery data remain in
+            browser storage until explicitly removed.
+          </p>
+
+        </details>
+
+      </article>
+
+      <article class="article">
+
+        <h2>Scientific References</h2>
+
+        <p>
+          Blake R, Logothetis NK. Visual competition.
+          <em>Nature Reviews Neuroscience.</em>
+          2002;3:13–21.
+          <a href="https://doi.org/10.1038/nrn701">
+            doi:10.1038/nrn701
+          </a>.
+        </p>
+
+        <p>
+          Bridges D, Pitiot A, MacAskill MR, Peirce JW.
+          The timing mega-study: comparing a range of
+          experiment generators, both lab-based and online.
+          <em>PeerJ.</em> 2020;8:e9414.
+          <a href="https://doi.org/10.7717/peerj.9414">
+            doi:10.7717/peerj.9414
+          </a>.
+        </p>
+
+        <p>
+          This software is intended for research and educational
+          applications. It is not a validated diagnostic instrument.
+        </p>
+
+      </article>
+
+    </div>
+
+    <footer>
+
+      <div>
+        NEUROPSIS · Developed by Remy Cohan
+      </div>
+
+      <div>
+        <a href="mailto:remycohan@neuropsis.org">
+          remycohan@neuropsis.org
+        </a>
+      </div>
+
+    </footer>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+     FUSION CALIBRATION SCREEN
+     ========================================================= -->
+
+<section id="calibrationScreen" class="screen">
+
+  <div id="calibrationStage">
+
+    <div id="calibrationLeft" class="eye-target">
+      <div id="calibrationLeftHolder" class="stimulus-holder"></div>
+    </div>
+
+    <div id="calibrationRight" class="eye-target">
+      <div id="calibrationRightHolder" class="stimulus-holder"></div>
+    </div>
+
+  </div>
+
+  <div class="calibration-instructions">
+
+    Dichoptic alignment and fusion
+
+    <div style="font-size:14px; margin-top:8px;">
+      Adjust the stereoscope and stimulus offsets until the
+      corresponding targets fuse into a single stable image.
+      The complementary markers should both be visible.
+    </div>
+
+  </div>
+
+  <div class="calibration-controls">
+
+    <div class="calibration-grid">
+
+      <label>
+        Left X
+        <input id="calLX" type="number"
+               min="-2000" max="2000" step="1">
+      </label>
+
+      <label>
+        Left Y
+        <input id="calLY" type="number"
+               min="-2000" max="2000" step="1">
+      </label>
+
+      <label>
+        Right X
+        <input id="calRX" type="number"
+               min="-2000" max="2000" step="1">
+      </label>
+
+      <label>
+        Right Y
+        <input id="calRY" type="number"
+               min="-2000" max="2000" step="1">
+      </label>
+
+    </div>
+
+    <p id="calibrationWarning"
+       style="margin-top:10px; font-size:12px;"></p>
+
+    <div class="actions">
+
+      <button id="confirmCalibration" type="button">
+        Confirm alignment
+      </button>
+
+      <button id="cancelCalibration" type="button">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+     PARTICIPANT EXPERIMENT SCREEN
+     ========================================================= -->
+
+<section id="experimentScreen" class="screen">
+
+  <div id="eyeStage">
+
+    <div id="leftEyeTarget" class="eye-target">
+      <div id="leftStimulus" class="stimulus-holder"></div>
+    </div>
+
+    <div id="rightEyeTarget" class="eye-target">
+      <div id="rightStimulus" class="stimulus-holder"></div>
+    </div>
+
+    <div id="trialLabel"></div>
+    <div id="instructionOverlay"></div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+     NEUTRAL MESSAGE SCREEN
+     ========================================================= -->
+
+<section id="messageScreen" class="screen">
+
+  <div class="message-box">
+
+    <div id="messageMain"></div>
+    <div id="messageSmall" class="small"></div>
+
+  </div>
+
+</section>
+
+<!-- =========================================================
+     RESULTS DASHBOARD
+     ========================================================= -->
+
+<section id="resultsScreen" class="screen">
+
+  <div class="workspace">
+
+    <header class="topbar">
+
+      <div class="brand">NEUROPSIS</div>
+
+      <span class="edition">
+        Experimental results
+      </span>
+
+    </header>
+
+    <h1>Perceptual dynamics.</h1>
+
+    <div id="resultsStatus" class="status"></div>
+
+    <div id="resultsMetrics" class="metrics"></div>
+
+    <div class="card">
+
+      <h2>Continuous perceptual timeline</h2>
+
+      <div class="legend">
+
+        <span>
+          <i style="background:#6e9fc5;"></i>
+          Left stimulus
+        </span>
+
+        <span>
+          <i style="background:#baa27c;"></i>
+          Mixed percept
+        </span>
+
+        <span>
+          <i style="background:#79ac99;"></i>
+          Right stimulus
+        </span>
+
+        <span>
+          <i style="background:#344550;"></i>
+          Unreported
+        </span>
+
+      </div>
+
+      <div id="timelineContainer"></div>
+
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+
+      <h2>Trial-level outcomes</h2>
+
+      <p>
+        Completed, uninterrupted trials are included in the
+        aggregate descriptive outcomes. Aborted or invalid
+        trials remain available in the exported workbook.
+      </p>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Trial</th>
+              <th>Status</th>
+              <th>Stimulus A</th>
+              <th>Left (%)</th>
+              <th>Mixed (%)</th>
+              <th>Right (%)</th>
+              <th>Unreported (%)</th>
+              <th>Alternations/min</th>
+              <th>Long frames</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="resultsTableBody"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+
+      <h2>Export experimental data</h2>
+
+      <p>
+        Sheet1 preserves the historical six-column format.
+        Additional worksheets contain experimental metadata,
+        trial quality-control records, response events and
+        descriptive results.
+      </p>
+
+      <div class="actions">
+
+        <button id="downloadButton"
+                class="primary"
+                type="button">
+          Download Excel workbook (.xls)
+        </button>
+
+        <button id="downloadJSON"
+                class="secondary"
+                type="button">
+          Download complete JSON record
+        </button>
+
+        <button id="returnButton"
+                class="secondary"
+                type="button">
+          Return to setup
+        </button>
+
+      </div>
+
+      <div id="finalSaveStatus" class="status"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+(() => {
+
+  'use strict';
+
+  // =========================================================
+  // Application constants
+  // =========================================================
+
+  const APP = Object.freeze({
+
+    name: 'Neuropsis Binocular Rivalry',
+
+    edition: 'Research Edition',
+
+    version: '2.0.0'
+
+  });
+
+  // Preserve the exact historical spreadsheet structure.
+
+  const HEADERS = [
+    'grating ID',
+    'SF',
+    'orientation',
+    'button',
+    'start',
+    'duration'
+  ];
+
+  const ZERO_ROW = [0, 0, 0, 0, 0, 0];
+
+  const RESPONSE_TYPES = Object.freeze({
+
+    left: Object.freeze({
+      button: 1,
+      label: 'left'
+    }),
+
+    mixed: Object.freeze({
+      button: 2,
+      label: 'mixed'
+    }),
+
+    right: Object.freeze({
+      button: 3,
+      label: 'right'
+    })
+
+  });
+
+  const RESPONSE_KEY_OPTIONS = [
+
+    ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => ({
+      code: `Key${letter}`,
+      label: letter
+    })),
+
+    ...'1234567890'.split('').map(digit => ({
+      code: `Digit${digit}`,
+      label: digit
+    })),
+
+    { code: 'ArrowLeft', label: 'Left arrow' },
+
+    { code: 'ArrowDown', label: 'Down arrow' },
+
+    { code: 'ArrowRight', label: 'Right arrow' }
+
+  ];
+
+  const RECOVERY_PREFIX =
+    'neuropsis-br-research-recovery:';
+
+  const $ = id => document.getElementById(id);
+
+  const opposite = side => side === 'left'
+    ? 'right'
+    : 'left';
+
+  // =========================================================
+  // Application state
+  // =========================================================
+
+  let state = {
+
+    phase: 'setup',
+
+    config: null,
+
+    fileHandle: null,
+
+    preparedFilename: null,
+
+    outputPrepared: false,
+
+    runID: null,
+
+    startedAt: null,
+
+    endedAt: null,
+
+    runStatus: 'not_started',
+
+    assignmentSchedule: [],
+
+    trialIndex: 0,
+
+    trialRecords: [],
+
+    rowsByTrial: [],
+
+    responseEvents: [],
+
+    activeResponse: null,
+
+    trialStartMs: null,
+
+    trialDeadlineMs: null,
+
+    animationId: null,
+
+    lastFrameMs: null,
+
+    longFrameCount: 0,
+
+    frameIntervals: [],
+
+    mediaUrls: [],
+
+    runtime: null,
+
+    calibration: null,
+
+    calibrationConfig: null,
+
+    recoveryHealthy: true,
+
+    fileSaveError: null,
+
+    saveQueue: Promise.resolve(),
+
+    abortReason: null,
+
+    finishing: false,
+
+    generation: 0
+
+  };
+
+  const screens = [
+
+    'setupScreen',
+
+    'experimentScreen',
+
+    'messageScreen',
+
+    'calibrationScreen',
+
+    'resultsScreen'
+
+  ];
+
+  function setScreen(id) {
+
+    for (const screen of screens) {
+
+      $(screen).classList.toggle(
+        'active',
+        screen === id
+      );
+
+    }
+
+    if (
+      id === 'setupScreen' ||
+      id === 'resultsScreen'
+    ) {
+
+      $(id).scrollTop = 0;
+
+    }
+
+  }
+
+  function setStatus(id, message, type = '') {
+
+    const element = $(id);
+
+    element.textContent = message;
+
+    element.className =
+      `status ${type}`.trim();
+
+  }
+
+  function round(value, precision = 7) {
+
+    return Number.isFinite(value)
+      ? Number(value.toFixed(precision))
+      : null;
+
+  }
+
+  function numberValue(
+    id,
+    label,
+    min = -Infinity,
+    max = Infinity
+  ) {
+
+    const raw = $(id).value.trim();
+
+    const value = Number(raw);
+
+    if (
+      raw === '' ||
+      !Number.isFinite(value) ||
+      value < min ||
+      value > max
+    ) {
+
+      throw new Error(
+        `${label} must be between ${min} and ${max}.`
+      );
+
+    }
+
+    return value;
+
+  }
+
+  function integerValue(id, label, min, max) {
+
+    const value = numberValue(id, label, min, max);
+
+    if (!Number.isInteger(value)) {
+
+      throw new Error(
+        `${label} must be a whole number.`
+      );
+
+    }
+
+    return value;
+
+  }
+
+  function normalizeFilename(value) {
+
+    let filename = value.trim();
+
+    if (!filename) {
+
+      throw new Error('Enter an output filename.');
+
+    }
+
+    filename = filename.replace(/[\\/:*?"<>|]/g, '_');
+
+    if (!filename.toLowerCase().endsWith('.xls')) {
+
+      filename += '.xls';
+
+    }
+
+    return filename;
+
+  }
+
+  function uniqueRunID() {
+
+    return globalThis.crypto?.randomUUID?.() ||
+
+      `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  }
+
+  // =========================================================
+  // Response keys
+  // =========================================================
+
+  function keyLabel(code) {
+
+    return RESPONSE_KEY_OPTIONS.find(
+      option => option.code === code
+    )?.label || code;
+
+  }
+
+  function populateResponseKeys() {
+
+    for (const id of [
+      'leftKey',
+      'mixedKey',
+      'rightKey'
+    ]) {
+
+      const select = $(id);
+
+      select.replaceChildren();
+
+      for (const option of RESPONSE_KEY_OPTIONS) {
+
+        select.add(
+          new Option(option.label, option.code)
+        );
+
+      }
+
+      select.value = select.dataset.default;
+
+    }
+
+  }
+
+  function readResponseKeys() {
+
+    const keys = {
+
+      left: $('leftKey').value,
+
+      mixed: $('mixedKey').value,
+
+      right: $('rightKey').value
+
+    };
+
+    if (new Set(Object.values(keys)).size !== 3) {
+
+      throw new Error(
+        'The three response keys must be different.'
+      );
+
+    }
+
+    return keys;
+
+  }
+
+  function updateResponseInstructions() {
+
+    $('leftKeyLabel').textContent =
+      keyLabel($('leftKey').value);
+
+    $('mixedKeyLabel').textContent =
+      keyLabel($('mixedKey').value);
+
+    $('rightKeyLabel').textContent =
+      keyLabel($('rightKey').value);
+
+  }
+
+  function responseInstruction(config) {
+
+    const keys = config.responseKeys;
+
+    return (
+
+      `${keyLabel(keys.left)} = left stimulus · ` +
+
+      `${keyLabel(keys.mixed)} = mixed · ` +
+
+      `${keyLabel(keys.right)} = right stimulus`
+
+    );
+
+  }
+
+  function responseForCode(code) {
+
+    const keys = state.config?.responseKeys;
+
+    if (!keys) return null;
+
+    for (const label of ['left', 'mixed', 'right']) {
+
+      if (keys[label] === code) {
+
+        return RESPONSE_TYPES[label];
+
+      }
+
+    }
+
+    return null;
+
+  }
+
+  // =========================================================
+  // Read experimental configuration
+  // =========================================================
+
+  function readConfig() {
+
+    const config = {
+
+      filename: normalizeFilename($('filename').value),
+
+      participantID: $('participantID').value.trim(),
+
+      condition: $('condition').value.trim(),
+
+      dominantEye: $('dominantEye').value,
+
+      dominantScreenSide: $('dominantScreenSide').value,
+
+      stimulusATarget: $('stimulusATarget').value,
+
+      assignmentMode: $('assignmentMode').value,
+
+      trials: integerValue(
+        'trials', 'Number of trials', 1, 100
+      ),
+
+      trialDurationS: numberValue(
+        'trialDuration', 'Trial duration', 1, 3600
+      ),
+
+      practice: $('practice').checked,
+
+      insertZeroRows: $('insertZeroRows').checked,
+
+      showTrialNumber: $('showTrialNumber').checked,
+
+      stimulusSizePx: integerValue(
+        'stimulusSize', 'Stimulus diameter', 40, 3000
+      ),
+
+      eyeGapPx: numberValue(
+        'eyeSeparation', 'Stimulus edge gap', 0, 6000
+      ),
+
+      leftOffsetX: numberValue(
+        'leftOffsetX', 'Left horizontal offset', -2000, 2000
+      ),
+
+      leftOffsetY: numberValue(
+        'leftOffsetY', 'Left vertical offset', -2000, 2000
+      ),
+
+      rightOffsetX: numberValue(
+        'rightOffsetX', 'Right horizontal offset', -2000, 2000
+      ),
+
+      rightOffsetY: numberValue(
+        'rightOffsetY', 'Right vertical offset', -2000, 2000
+      ),
+
+      fixationHalfSizePx: numberValue(
+        'fixationSize', 'Fixation half-size', 1, 100
+      ),
+
+      fixationWidthPx: numberValue(
+        'fixationWidth', 'Fixation width', 1, 20
+      ),
+
+      screenWidthCm: numberValue(
+        'screenWidthCm', 'Screen width', 5, 500
+      ),
+
+      viewingDistanceCm: numberValue(
+        'viewDistanceCm', 'Viewing distance', 5, 500
+      ),
+
+      useDevicePixels: $('devicePixels').checked,
+
+      fusionFrames: $('fusionFrames').checked,
+
+      stimulusMode: $('stimulusMode').value,
+
+      maskMode: $('maskMode').value,
+
+      spatialMode: $('spatialMode').value,
+
+      spatialFrequencyCpd: numberValue(
+        'sf', 'Spatial frequency', 0.01, 30
+      ),
+
+      cyclesPerStimulus: numberValue(
+        'cyclesPerStimulus', 'Cycles per stimulus', 0.1, 100
+      ),
+
+      orientationA: numberValue(
+        'orientationA', 'Orientation A', -360, 360
+      ),
+
+      orientationB: numberValue(
+        'orientationB', 'Orientation B', -360, 360
+      ),
+
+      orientationConvention:
+        $('orientationConvention').value,
+
+      grayscaleContrastA: numberValue(
+        'grayscaleContrastA', 'Contrast A', 0, 1
+      ),
+
+      grayscaleContrastB: numberValue(
+        'grayscaleContrastB', 'Contrast B', 0, 1
+      ),
+
+      gammaMode: $('gammaMode').value,
+
+      displayGamma: numberValue(
+        'displayGamma', 'Display gamma', 0.5, 4
+      ),
+
+      calibrationNotes: $('calibrationNotes').value.trim(),
+
+      responseKeys: readResponseKeys(),
+
+      colourA: $('colourA').value,
+
+      colourB: $('colourB').value,
+
+      colourContrastA: numberValue(
+        'colourContrastA', 'Colour contrast A', 0, 1
+      ),
+
+      colourContrastB: numberValue(
+        'colourContrastB', 'Colour contrast B', 0, 1
+      ),
+
+      mediaA: $('mediaA').files[0] || null,
+
+      mediaB: $('mediaB').files[0] || null,
+
+      strictFullscreen: $('strictFullscreen').checked,
+
+      strictGeometry: $('strictGeometry').checked,
+
+      abortOnBlur: $('abortOnBlur').checked,
+
+      longFrameThresholdMs: numberValue(
+        'longFrameThreshold', 'Long-frame threshold', 10, 500
+      )
+
+    };
+
+    if (
+
+      config.stimulusMode === 'media' &&
+
+      (!config.mediaA || !config.mediaB)
+
+    ) {
+
+      throw new Error(
+        'Select both custom stimulus files.'
+      );
+
+    }
+
+    return config;
+
+  }
+
+  function serializableConfig(config) {
+
+    if (!config) return null;
+
+    const copy = { ...config };
+
+    copy.mediaA = config.mediaA ? {
+
+      name: config.mediaA.name,
+
+      size: config.mediaA.size,
+
+      type: config.mediaA.type,
+
+      lastModified: config.mediaA.lastModified
+
+    } : null;
+
+    copy.mediaB = config.mediaB ? {
+
+      name: config.mediaB.name,
+
+      size: config.mediaB.size,
+
+      type: config.mediaB.type,
+
+      lastModified: config.mediaB.lastModified
+
+    } : null;
+
+    return copy;
+
+  }
+
+  // =========================================================
+  // Display geometry and spatial frequency
+  // =========================================================
+
+  function pxToCss(px, config) {
+
+    return config.useDevicePixels
+
+      ? px / window.devicePixelRatio
+
+      : px;
+
+  }
+
+  function displayWidthPx(config) {
+
+    return window.innerWidth *
+
+      (config.useDevicePixels
+        ? window.devicePixelRatio
+        : 1);
+
+  }
+
+  function standardScreenAngle(config) {
+
+    return (
+
+      2 * Math.atan(
+
+        config.screenWidthCm /
+
+        (2 * config.viewingDistanceCm)
+
+      ) * 180 / Math.PI
+
+    );
+
+  }
+
+  function computeCyclesPerPixel(config) {
+
+    if (config.spatialMode === 'cycles') {
+
+      return config.cyclesPerStimulus /
+
+        config.stimulusSizePx;
+
+    }
+
+    if (config.spatialMode === 'original') {
+
+      // Historical calculation.
+      // Deliberately preserved for compatibility.
+
+      const originalAngle =
+
+        2 * Math.atan(
+
+          config.screenWidthCm /
+
+          config.viewingDistanceCm
+
+        ) * 180 / Math.PI;
+
+      return (
+
+        config.spatialFrequencyCpd *
+
+        0.62 *
+
+        originalAngle /
+
+        displayWidthPx(config)
+
+      );
+
+    }
+
+    return (
+
+      config.spatialFrequencyCpd *
+
+      standardScreenAngle(config) /
+
+      displayWidthPx(config)
+
+    );
+
+  }
+
+  function geometryInformation(config) {
+
+    const widthPx = displayWidthPx(config);
+
+    const stimulusWidthCm =
+
+      config.stimulusSizePx /
+
+      widthPx *
+
+      config.screenWidthCm;
+
+    const stimulusAngle =
+
+      2 * Math.atan(
+
+        stimulusWidthCm /
+
+        (2 * config.viewingDistanceCm)
+
+      ) * 180 / Math.PI;
+
+    const cyclesPerPixel =
+
+      computeCyclesPerPixel(config);
+
+    const cyclesAcrossStimulus =
+
+      cyclesPerPixel * config.stimulusSizePx;
+
+    const averageCpd =
+
+      cyclesAcrossStimulus / stimulusAngle;
+
+    return {
+
+      estimatedDisplayWidthPx: widthPx,
+
+      standardScreenAngleDeg:
+        standardScreenAngle(config),
+
+      estimatedStimulusWidthCm:
+        stimulusWidthCm,
+
+      estimatedStimulusAngleDeg:
+        stimulusAngle,
+
+      cyclesPerPixel,
+
+      cyclesAcrossStimulus,
+
+      approximateStimulusCpd:
+        averageCpd
+
+    };
+
+  }
+
+  function captureRuntime(config) {
+
+    return {
+
+      capturedAt: new Date().toISOString(),
+
+      userAgent: navigator.userAgent,
+
+      platform: navigator.platform,
+
+      viewportWidthCss: window.innerWidth,
+
+      viewportHeightCss: window.innerHeight,
+
+      screenWidthCss: window.screen.width,
+
+      screenHeightCss: window.screen.height,
+
+      devicePixelRatio: window.devicePixelRatio,
+
+      fullscreen: Boolean(document.fullscreenElement),
+
+      geometry: geometryInformation(config),
+
+      estimatedRefreshHz: null
+
+    };
+
+  }
+
+  function updateRuntimeInfo() {
+
+    $('viewportInfo').textContent =
+
+      `${window.innerWidth} × ${window.innerHeight} CSS px`;
+
+    $('dprInfo').textContent =
+
+      window.devicePixelRatio.toFixed(3);
+
+    $('displayPixelInfo').textContent =
+
+      `${Math.round(window.innerWidth * window.devicePixelRatio)} × ` +
+
+      `${Math.round(window.innerHeight * window.devicePixelRatio)}`;
+
+    $('fullscreenInfo').textContent =
+
+      document.fullscreenElement ? 'Yes' : 'No';
+
+  }
+
+  function positions(config) {
+
+    const separationCss = pxToCss(
+
+      config.stimulusSizePx + config.eyeGapPx,
+
+      config
+
+    );
+
+    return {
+
+      left: {
+
+        x: window.innerWidth / 2 -
+
+          separationCss / 2 +
+
+          pxToCss(config.leftOffsetX, config),
+
+        y: window.innerHeight / 2 +
+
+          pxToCss(config.leftOffsetY, config)
+
+      },
+
+      right: {
+
+        x: window.innerWidth / 2 +
+
+          separationCss / 2 +
+
+          pxToCss(config.rightOffsetX, config),
+
+        y: window.innerHeight / 2 +
+
+          pxToCss(config.rightOffsetY, config)
+
+      }
+
+    };
+
+  }
+
+  function geometryProblem(config, calibration = false) {
+
+    const p = positions(config);
+
+    const sizeCss = pxToCss(
+      config.stimulusSizePx,
+      config
+    );
+
+    const radius = sizeCss / 2 +
+
+      ((config.fusionFrames || calibration) ? 9 : 0);
+
+    for (const side of ['left', 'right']) {
+
+      const target = p[side];
+
+      if (
+
+        target.x - radius < 0 ||
+
+        target.x + radius > window.innerWidth ||
+
+        target.y - radius < 0 ||
+
+        target.y + radius > window.innerHeight
+
+      ) {
+
+        return `${side} stimulus extends outside the display.`;
+
+      }
+
+    }
+
+    if (
+
+      Math.abs(p.right.x - p.left.x) < 2 * radius &&
+
+      Math.abs(p.right.y - p.left.y) < 2 * radius
+
+    ) {
+
+      return 'The stimulus bounding regions overlap.';
+
+    }
+
+    if (p.left.x >= p.right.x) {
+
+      return 'Left and right screen locations have been reversed.';
+
+    }
+
+    if (
+
+      config.stimulusMode !== 'media' &&
+
+      computeCyclesPerPixel(config) >= 0.5
+
+    ) {
+
+      return 'Spatial frequency reaches or exceeds the digital Nyquist limit.';
+
+    }
+
+    return null;
+
+  }
+
+  function updateSpatialInfo() {
+
+    try {
+
+      const config = readConfig();
+
+      if (config.stimulusMode === 'media') {
+
+        setStatus(
+
+          'spatialInfo',
+
+          'Spatial-frequency calculations are not applied to custom media.'
+
+        );
+
+      } else {
+
+        const g = geometryInformation(config);
+
+        setStatus(
+
+          'spatialInfo',
+
+          `Estimated stimulus diameter: ${g.estimatedStimulusAngleDeg.toFixed(2)}°\n` +
+
+          `Cycles across stimulus: ${g.cyclesAcrossStimulus.toFixed(3)}\n` +
+
+          `Approximate mean spatial frequency: ${g.approximateStimulusCpd.toFixed(3)} cpd\n` +
+
+          'These are viewport-based estimates.'
+
+        );
+
+      }
+
+      const issue = geometryProblem(config);
+
+      setStatus(
+
+        'geometryStatus',
+
+        issue ||
+
+        'Stimuli fit the current viewport. Verify again in fullscreen.',
+
+        issue ? 'error' : 'ok'
+
+      );
+
+    } catch (error) {
+
+      setStatus('geometryStatus', error.message, 'error');
+
+    }
+
+  }
+
+  function updateConditionalControls() {
+
+    const mode = $('stimulusMode').value;
+
+    $('grayscaleContrastFields').style.display =
+
+      mode === 'grayscale' ? 'block' : 'none';
+
+    $('colourCard').classList.toggle(
+
+      'visible',
+
+      mode === 'colour'
+
+    );
+
+    $('mediaCard').classList.toggle(
+
+      'visible',
+
+      mode === 'media'
+
+    );
+
+    $('cyclesField').classList.toggle(
+
+      'visible',
+
+      $('spatialMode').value === 'cycles'
+
+    );
+
+  }
+
+  // =========================================================
+  // Counterbalancing
+  // =========================================================
+
+  function buildAssignmentSchedule(config) {
+
+    const firstTarget = config.stimulusATarget;
+
+    const otherTarget =
+
+      firstTarget === 'dominant'
+
+        ? 'nondominant'
+
+        : 'dominant';
+
+    const schedule = [];
+
+    for (let i = 0; i < config.trials; i++) {
+
+      if (config.assignmentMode === 'fixed') {
+
+        schedule.push(firstTarget);
+
+      } else {
+
+        schedule.push(
+
+          i % 2 === 0
+
+            ? firstTarget
+
+            : otherTarget
+
+        );
+
+      }
+
+    }
+
+    if (config.assignmentMode === 'balanced') {
+
+      // Fisher-Yates randomisation.
+      // The realised schedule is retained in the workbook.
+
+      for (let i = schedule.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [schedule[i], schedule[j]] =
+
+          [schedule[j], schedule[i]];
+
+      }
+
+    }
+
+    return schedule;
+
+  }
+
+  function stimulusASide(config, target) {
+
+    return target === 'dominant'
+
+      ? config.dominantScreenSide
+
+      : opposite(config.dominantScreenSide);
+
+  }
+
+  function physicalEyeForSide(config, side) {
+
+    return side === config.dominantScreenSide
+
+      ? config.dominantEye
+
+      : opposite(config.dominantEye);
+
+  }
+
+  // =========================================================
+  // Stimulus generation
+  // =========================================================
+
+  function hexToRgb(hex) {
+
+    const clean = hex.replace('#', '');
+
+    return {
+
+      r: parseInt(clean.slice(0, 2), 16),
+
+      g: parseInt(clean.slice(2, 4), 16),
+
+      b: parseInt(clean.slice(4, 6), 16)
+
+    };
+
+  }
+
+  function createGratingCanvas(
+    config,
+    orientationDeg,
+    contrast,
+    colourHex = null
+  ) {
+
+    const size = config.stimulusSizePx;
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = size;
+
+    canvas.height = size;
+
+    canvas.style.width = `${pxToCss(size, config)}px`;
+
+    canvas.style.height = `${pxToCss(size, config)}px`;
+
+    const ctx = canvas.getContext('2d', {
+
+      alpha: true
+
+    });
+
+    if (!ctx) {
+
+      throw new Error('Canvas rendering is unavailable.');
+
+    }
+
+    const image = ctx.createImageData(size, size);
+
+    const data = image.data;
+
+    const centre = (size - 1) / 2;
+
+    const radius = size / 2;
+
+    // Preserve the original orientation convention unless
+    // the researcher explicitly selects visible-bar orientation.
+
+    const angle =
+
+      config.orientationConvention === 'bars'
+
+        ? orientationDeg + 90
+
+        : orientationDeg;
+
+    const theta = angle * Math.PI / 180;
+
+    const cosT = Math.cos(theta);
+
+    const sinT = Math.sin(theta);
+
+    const cyclesPerPx = computeCyclesPerPixel(config);
+
+    const tint = colourHex
+
+      ? hexToRgb(colourHex)
+
+      : null;
+
+    const sigma = size / 6;
+
+    let p = 0;
+
+    for (let y = 0; y < size; y++) {
+
+      const dy = y - centre;
+
+      for (let x = 0; x < size; x++) {
+
+        const dx = x - centre;
+
+        const r2 = dx * dx + dy * dy;
+
+        const inside = r2 <= radius * radius;
+
+        let alpha;
+
+        if (config.maskMode === 'circle') {
+
+          alpha = inside ? 255 : 0;
+
+        } else {
+
+          alpha = inside
+
+            ? Math.round(
+
+                255 * Math.exp(
+
+                  -r2 / (2 * sigma * sigma)
+
+                )
+
+              )
+
+            : 0;
+
+        }
+
+        const rotatedX =
+
+          dx * cosT + dy * sinT;
+
+        const wave =
+
+          Math.cos(
+
+            2 * Math.PI * cyclesPerPx * rotatedX
+
+          );
+
+        let level = Math.max(
+
+          0,
+
+          Math.min(
+
+            1,
+
+            0.5 + 0.5 * contrast * wave
+
+          )
+
+        );
+
+        if (tint) {
+
+          data[p] = Math.round(tint.r * level);
+
+          data[p + 1] = Math.round(tint.g * level);
+
+          data[p + 2] = Math.round(tint.b * level);
+
+        } else {
+
+          if (config.gammaMode === 'corrected') {
+
+            level = Math.pow(
+
+              level,
+
+              1 / config.displayGamma
+
+            );
+
+          }
+
+          const gray = Math.round(255 * level);
+
+          data[p] = gray;
+
+          data[p + 1] = gray;
+
+          data[p + 2] = gray;
+
+        }
+
+        data[p + 3] = alpha;
+
+        p += 4;
+
+      }
+
+    }
+
+    ctx.putImageData(image, 0, 0);
+
+    return canvas;
+
+  }
+
+  function createFixation(config) {
+
+    const fixation = document.createElement('div');
+
+    fixation.className = 'fixation';
+
+    const half = pxToCss(
+
+      config.fixationHalfSizePx,
+
+      config
+
+    );
+
+    const width = Math.max(
+
+      1,
+
+      pxToCss(config.fixationWidthPx, config)
+
+    );
+
+    fixation.style.width = `${2 * half}px`;
+
+    fixation.style.height = `${2 * half}px`;
+
+    const h = document.createElement('div');
+
+    h.className = 'h';
+
+    h.style.width = `${2 * half}px`;
+
+    h.style.height = `${width}px`;
+
+    const v = document.createElement('div');
+
+    v.className = 'v';
+
+    v.style.width = `${width}px`;
+
+    v.style.height = `${2 * half}px`;
+
+    fixation.append(h, v);
+
+    return fixation;
+
+  }
+
+  function clearMediaUrls() {
+
+    for (const url of state.mediaUrls) {
+
+      URL.revokeObjectURL(url);
+
+    }
+
+    state.mediaUrls = [];
+
+  }
+
+  async function createMediaElement(file, config) {
+
+    const image = document.createElement('img');
+
+    const url = URL.createObjectURL(file);
+
+    state.mediaUrls.push(url);
+
+    image.src = url;
+
+    image.alt = '';
+
+    image.draggable = false;
+
+    image.style.width =
+
+      `${pxToCss(config.stimulusSizePx, config)}px`;
+
+    image.style.height =
+
+      `${pxToCss(config.stimulusSizePx, config)}px`;
+
+    image.style.objectFit = 'contain';
+
+    if (config.maskMode === 'circle') {
+
+      image.style.borderRadius = '50%';
+
+    } else {
+
+      image.style.maskImage =
+
+        'radial-gradient(circle, black 0%, transparent 65%)';
+
+    }
+
+    await image.decode();
+
+    return image;
+
+  }
+
+  async function makeStimulusPair(config, target) {
+
+    clearMediaUrls();
+
+    let a;
+
+    let b;
+
+    if (config.stimulusMode === 'media') {
+
+      [a, b] = await Promise.all([
+
+        createMediaElement(config.mediaA, config),
+
+        createMediaElement(config.mediaB, config)
+
+      ]);
+
+    } else if (config.stimulusMode === 'colour') {
+
+      a = createGratingCanvas(
+
+        config,
+
+        config.orientationA,
+
+        config.colourContrastA,
+
+        config.colourA
+
+      );
+
+      b = createGratingCanvas(
+
+        config,
+
+        config.orientationB,
+
+        config.colourContrastB,
+
+        config.colourB
+
+      );
+
+    } else {
+
+      a = createGratingCanvas(
+
+        config,
+
+        config.orientationA,
+
+        config.grayscaleContrastA
+
+      );
+
+      b = createGratingCanvas(
+
+        config,
+
+        config.orientationB,
+
+        config.grayscaleContrastB
+
+      );
+
+    }
+
+    return stimulusASide(config, target) === 'left'
+
+      ? { left: a, right: b }
+
+      : { left: b, right: a };
+
+  }
+
+  function layoutEyeTargets(
+    config,
+    leftID = 'leftEyeTarget',
+    rightID = 'rightEyeTarget'
+  ) {
+
+    const p = positions(config);
+
+    $(leftID).style.left = `${p.left.x}px`;
+
+    $(leftID).style.top = `${p.left.y}px`;
+
+    $(rightID).style.left = `${p.right.x}px`;
+
+    $(rightID).style.top = `${p.right.y}px`;
+
+  }
+
+  async function renderStimuli(config, target, generation) {
+
+    const issue = geometryProblem(config);
+
+    if (issue) throw new Error(issue);
+
+    const pair = await makeStimulusPair(config, target);
+
+    if (generation !== state.generation) return false;
+
+    $('leftStimulus').replaceChildren(
+
+      pair.left,
+
+      createFixation(config)
+
+    );
+
+    $('rightStimulus').replaceChildren(
+
+      pair.right,
+
+      createFixation(config)
+
+    );
+
+    if (config.fusionFrames) {
+
+      for (const id of ['leftStimulus', 'rightStimulus']) {
+
+        const frame = document.createElement('div');
+
+        frame.className = 'fusion-frame';
+
+        $(id).append(frame);
+
+      }
+
+    }
+
+    layoutEyeTargets(config);
+
+    return true;
+
+  }
+
+  function blankStimuli() {
+
+    $('leftStimulus').replaceChildren();
+
+    $('rightStimulus').replaceChildren();
+
+    $('trialLabel').style.display = 'none';
+
+    $('instructionOverlay').style.display = 'none';
+
+  }
+
+  function showInstruction(main = '', small = '') {
+
+    const overlay = $('instructionOverlay');
+
+    overlay.replaceChildren();
+
+    if (!main) {
+
+      overlay.style.display = 'none';
+
+      return;
+
+    }
+
+    const mainNode = document.createElement('span');
+
+    mainNode.textContent = main;
+
+    overlay.append(mainNode);
+
+    if (small) {
+
+      const smallNode = document.createElement('span');
+
+      smallNode.className = 'small';
+
+      smallNode.textContent = small;
+
+      overlay.append(smallNode);
+
+    }
+
+    overlay.style.display = 'block';
+
+  }
+
+  function showMessage(main, small = '') {
+
+    $('messageMain').textContent = main;
+
+    $('messageSmall').textContent = small;
+
+    setScreen('messageScreen');
+
+  }
+
+  // =========================================================
+  // Fullscreen and refresh-rate estimation
+  // =========================================================
+
+  async function requestFullscreen() {
+
+    if (!document.fullscreenElement) {
+
+      if (!document.documentElement.requestFullscreen) {
+
+        throw new Error(
+
+          'Fullscreen is unavailable in this browser. Use a compatible desktop browser.'
+
+        );
+
+      }
+
+      await document.documentElement.requestFullscreen({
+
+        navigationUI: 'hide'
+
+      });
+
+    }
+
+    await new Promise(resolve => {
+
+      requestAnimationFrame(() => {
+
+        requestAnimationFrame(resolve);
+
+      });
+
+    });
+
+    updateRuntimeInfo();
+
+  }
+
+  async function exitFullscreen() {
+
+    if (document.fullscreenElement) {
+
+      try {
+
+        await document.exitFullscreen();
+
+      } catch (_) {}
+
+    }
+
+  }
+
+  function median(values) {
+
+    if (!values.length) return null;
+
+    const sorted = [...values].sort((a, b) => a - b);
+
+    const middle = Math.floor(sorted.length / 2);
+
+    return sorted.length % 2
+
+      ? sorted[middle]
+
+      : (sorted[middle - 1] + sorted[middle]) / 2;
+
+  }
+
+  async function estimateRefreshRate() {
+
+    const intervals = [];
+
+    let previous = null;
+
+    for (let i = 0; i < 30; i++) {
+
+      const timestamp = await new Promise(resolve => {
+
+        requestAnimationFrame(resolve);
+
+      });
+
+      if (previous !== null) {
+
+        intervals.push(timestamp - previous);
+
+      }
+
+      previous = timestamp;
+
+    }
+
+    const interval = median(
+
+      intervals.filter(value => value > 0)
+
+    );
+
+    return interval ? round(1000 / interval, 2) : null;
+
+  }
+
+  // =========================================================
+  // Dichoptic fusion calibration
+  // =========================================================
+
+  function calibrationSignature(config) {
+
+    return JSON.stringify({
+
+      size: config.stimulusSizePx,
+
+      gap: config.eyeGapPx,
+
+      leftX: config.leftOffsetX,
+
+      leftY: config.leftOffsetY,
+
+      rightX: config.rightOffsetX,
+
+      rightY: config.rightOffsetY,
+
+      pixels: config.useDevicePixels,
+
+      widthCm: config.screenWidthCm,
+
+      distanceCm: config.viewingDistanceCm,
+
+      eye: config.dominantEye,
+
+      routing: config.dominantScreenSide
+
+    });
+
+  }
+
+  function createCalibrationTarget(config, side) {
+
+    const size = config.stimulusSizePx;
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = size;
+
+    canvas.height = size;
+
+    canvas.style.width = `${pxToCss(size, config)}px`;
+
+    canvas.style.height = `${pxToCss(size, config)}px`;
+
+    const ctx = canvas.getContext('2d');
+
+    const centre = size / 2;
+
+    ctx.fillStyle = 'rgb(128,128,128)';
+
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.lineWidth = Math.max(2, size / 150);
+
+    ctx.strokeStyle = '#111';
+
+    ctx.strokeRect(3, 3, size - 6, size - 6);
+
+    ctx.beginPath();
+
+    ctx.arc(
+
+      centre,
+
+      centre,
+
+      size * 0.36,
+
+      0,
+
+      Math.PI * 2
+
+    );
+
+    ctx.stroke();
+
+    ctx.strokeStyle = '#eee';
+
+    ctx.beginPath();
+
+    ctx.arc(
+
+      centre,
+
+      centre,
+
+      size * 0.30,
+
+      0,
+
+      Math.PI * 2
+
+    );
+
+    ctx.stroke();
+
+    // Complementary dichoptic markers.
+
+    ctx.lineWidth = Math.max(3, size / 100);
+
+    ctx.beginPath();
+
+    if (side === 'left') {
+
+      ctx.moveTo(centre - size * 0.15, size * 0.22);
+
+      ctx.lineTo(centre + size * 0.15, size * 0.22);
+
+    } else {
+
+      ctx.moveTo(centre - size * 0.15, size * 0.78);
+
+      ctx.lineTo(centre + size * 0.15, size * 0.78);
+
+    }
+
+    ctx.stroke();
+
+    return canvas;
+
+  }
+
+  function updateCalibrationPositions() {
+
+    const config = state.calibrationConfig;
+
+    if (!config) return;
+
+    try {
+
+      config.leftOffsetX = numberValue(
+
+        'calLX', 'Left X', -2000, 2000
+
+      );
+
+      config.leftOffsetY = numberValue(
+
+        'calLY', 'Left Y', -2000, 2000
+
+      );
+
+      config.rightOffsetX = numberValue(
+
+        'calRX', 'Right X', -2000, 2000
+
+      );
+
+      config.rightOffsetY = numberValue(
+
+        'calRY', 'Right Y', -2000, 2000
+
+      );
+
+      layoutEyeTargets(
+
+        config,
+
+        'calibrationLeft',
+
+        'calibrationRight'
+
+      );
+
+      const issue = geometryProblem(config, true);
+
+      $('calibrationWarning').textContent =
+
+        issue || 'Both calibration targets fit the viewport.';
+
+      $('confirmCalibration').disabled = Boolean(issue);
+
+    } catch (error) {
+
+      $('calibrationWarning').textContent = error.message;
+
+      $('confirmCalibration').disabled = true;
+
+    }
+
+  }
+
+  async function openCalibration() {
+
+    if (state.phase !== 'setup') return;
+
+    try {
+
+      const config = readConfig();
+
+      state.phase = 'calibration_loading';
+
+      await requestFullscreen();
+
+      state.calibrationConfig = config;
+
+      $('calLX').value = config.leftOffsetX;
+
+      $('calLY').value = config.leftOffsetY;
+
+      $('calRX').value = config.rightOffsetX;
+
+      $('calRY').value = config.rightOffsetY;
+
+      $('calibrationLeftHolder').replaceChildren(
+
+        createCalibrationTarget(config, 'left'),
+
+        createFixation(config)
+
+      );
+
+      $('calibrationRightHolder').replaceChildren(
+
+        createCalibrationTarget(config, 'right'),
+
+        createFixation(config)
+
+      );
+
+      state.phase = 'calibration';
+
+      updateCalibrationPositions();
+
+      setScreen('calibrationScreen');
+
+    } catch (error) {
+
+      state.phase = 'setup';
+
+      await exitFullscreen();
+
+      setStatus('calibrationStatus', error.message, 'error');
+
+    }
+
+  }
+
+  async function closeCalibration(confirmAlignment) {
+
+    if (state.phase !== 'calibration') return;
+
+    const config = state.calibrationConfig;
+
+    if (confirmAlignment) {
+
+      updateCalibrationPositions();
+
+      if ($('confirmCalibration').disabled) return;
+
+      $('leftOffsetX').value = config.leftOffsetX;
+
+      $('leftOffsetY').value = config.leftOffsetY;
+
+      $('rightOffsetX').value = config.rightOffsetX;
+
+      $('rightOffsetY').value = config.rightOffsetY;
+
+      state.calibration = {
+
+        confirmedAt: new Date().toISOString(),
+
+        signature: calibrationSignature(config),
+
+        devicePixelRatio: window.devicePixelRatio,
+
+        viewportWidthCss: window.innerWidth,
+
+        viewportHeightCss: window.innerHeight,
+
+        method: 'Researcher-confirmed dichoptic alignment'
+
+      };
+
+      setStatus(
+
+        'calibrationStatus',
+
+        'Fusion alignment confirmed. Offsets retained.',
+
+        'ok'
+
+      );
+
+    }
+
+    state.calibrationConfig = null;
+
+    state.phase = 'setup';
+
+    await exitFullscreen();
+
+    setScreen('setupScreen');
+
+    updateSpatialInfo();
+
+  }
+
+  // =========================================================
+  // Preview
+  // =========================================================
+
+  async function previewStimuli() {
+
+    if (state.phase !== 'setup') return;
+
+    try {
+
+      const config = readConfig();
+
+      state.phase = 'preview_loading';
+
+      const generation = ++state.generation;
+
+      await requestFullscreen();
+
+      const rendered = await renderStimuli(
+
+        config,
+
+        config.stimulusATarget,
+
+        generation
+
+      );
+
+      if (!rendered) return;
+
+      state.phase = 'preview';
+
+      showInstruction(
+
+        'Stimulus preview',
+
+        `${config.dominantEye} eye dominant · ` +
+
+        `Stimulus A to ${config.stimulusATarget} eye · ` +
+
+        'Press SPACE or ESCAPE to return.'
+
+      );
+
+      setScreen('experimentScreen');
+
+    } catch (error) {
+
+      state.phase = 'setup';
+
+      await exitFullscreen();
+
+      setStatus('outputStatus', error.message, 'error');
+
+    }
+
+  }
+
+  async function endPreview() {
+
+    ++state.generation;
+
+    state.phase = 'setup';
+
+    blankStimuli();
+
+    clearMediaUrls();
+
+    await exitFullscreen();
+
+    setScreen('setupScreen');
+
+    updateRuntimeInfo();
+
+  }
+
+  // =========================================================
+  // Data recovery and persistence
+  // =========================================================
+
+  function snapshotRun() {
+
+    return {
+
+      schemaVersion: 2,
+
+      application: APP,
+
+      runID: state.runID,
+
+      startedAt: state.startedAt,
+
+      endedAt: state.endedAt,
+
+      savedAt: new Date().toISOString(),
+
+      runStatus: state.runStatus,
+
+      abortReason: state.abortReason,
+
+      config: serializableConfig(state.config),
+
+      runtime: state.runtime,
+
+      calibration: state.calibration,
+
+      assignmentSchedule: state.assignmentSchedule,
+
+      trialRecords: state.trialRecords,
+
+      rowsByTrial: state.rowsByTrial,
+
+      responseEvents: state.responseEvents
+
+    };
+
+  }
+
+  function recoveryKey() {
+
+    return RECOVERY_PREFIX + state.runID;
+
+  }
+
+  function saveRecovery(snapshot = snapshotRun()) {
+
+    if (!snapshot.runID) return false;
+
+    try {
+
+      localStorage.setItem(
+
+        RECOVERY_PREFIX + snapshot.runID,
+
+        JSON.stringify(snapshot)
+
+      );
+
+      state.recoveryHealthy = true;
+
+      return true;
+
+    } catch (error) {
+
+      state.recoveryHealthy = false;
+
+      console.error('Local recovery failed:', error);
+
+      return false;
+
+    }
+
+  }
+
+  function findRecoveries() {
+
+    const recoveries = [];
+
+    try {
+
+      for (let i = 0; i < localStorage.length; i++) {
+
+        const key = localStorage.key(i);
+
+        if (!key?.startsWith(RECOVERY_PREFIX)) continue;
+
+        try {
+
+          const payload = JSON.parse(
+
+            localStorage.getItem(key)
+
+          );
+
+          if (
+
+            payload?.runID &&
+
+            Array.isArray(payload.trialRecords)
+
+          ) {
+
+            recoveries.push({ key, payload });
+
+          }
+
+        } catch (_) {}
+
+      }
+
+    } catch (error) {
+
+      console.warn('Local storage unavailable:', error);
+
+    }
+
+    recoveries.sort((a, b) =>
+
+      String(b.payload.savedAt).localeCompare(
+
+        String(a.payload.savedAt)
+
+      )
+
+    );
+
+    $('downloadRecoveryButton').disabled =
+
+      recoveries.length === 0 || !window.XLSX;
+
+    return recoveries;
+
+  }
+
+  // =========================================================
+  // Descriptive perceptual analysis
+  // =========================================================
+
+  function mean(values) {
+
+    return values.length
+
+      ? values.reduce((sum, value) => sum + value, 0) /
+
+        values.length
+
+      : null;
+
+  }
+
+  function analyseTrial(record, rawRows = []) {
+
+    const duration = Math.max(0, record.durationS || 0);
+
+    const rows = [...rawRows].sort((a, b) => a[4] - b[4]);
+
+    const intervals = [];
+
+    let cursor = 0;
+
+    for (const row of rows) {
+
+      const start = Math.max(
+
+        cursor,
+
+        Math.min(duration, Number(row[4]))
+
+      );
+
+      const end = Math.min(
+
+        duration,
+
+        Number(row[4]) + Number(row[5])
+
+      );
+
+      const button = Number(row[3]);
+
+      if (
+
+        ![1, 2, 3].includes(button) ||
+
+        !Number.isFinite(start) ||
+
+        !Number.isFinite(end) ||
+
+        end <= start
+
+      ) continue;
+
+      intervals.push({
+
+        button,
+
+        start,
+
+        end,
+
+        duration: end - start
+
+      });
+
+      cursor = end;
+
+    }
+
+    let left = 0;
+
+    let mixed = 0;
+
+    let right = 0;
+
+    let dominant = 0;
+
+    let nondominant = 0;
+
+    let stimulusA = 0;
+
+    let stimulusB = 0;
+
+    let directAlternations = 0;
+
+    let exclusiveAlternations = 0;
+
+    let reversions = 0;
+
+    let lastExclusive = null;
+
+    let previous = null;
+
+    let mixedSinceExclusive = false;
+
+    const exclusiveDurations = [];
+
+    for (const interval of intervals) {
+
+      const button = interval.button;
+
+      const seconds = interval.duration;
+
+      if (
+
+        previous &&
+
+        interval.start - previous.end > 0.000001
+
+      ) {
+
+        // Do not infer transitions across unreported gaps.
+
+        lastExclusive = null;
+
+        mixedSinceExclusive = false;
+
+        previous = null;
+
+      }
+
+      if (button === 2) {
+
+        mixed += seconds;
+
+        if (lastExclusive !== null) {
+
+          mixedSinceExclusive = true;
+
+        }
+
+      } else {
+
+        const side = button === 1 ? 'left' : 'right';
+
+        if (button === 1) left += seconds;
+
+        if (button === 3) right += seconds;
+
+        exclusiveDurations.push(seconds);
+
+        if (side === record.dominantScreenSide) {
+
+          dominant += seconds;
+
+        } else {
+
+          nondominant += seconds;
+
+        }
+
+        if (side === record.stimulusASide) {
+
+          stimulusA += seconds;
+
+        } else {
+
+          stimulusB += seconds;
+
+        }
+
+        if (lastExclusive !== null) {
+
+          if (button !== lastExclusive) {
+
+            exclusiveAlternations++;
+
+            if (previous?.button !== 2) {
+
+              directAlternations++;
+
+            }
+
+          } else if (mixedSinceExclusive) {
+
+            reversions++;
+
+          }
+
+        }
+
+        lastExclusive = button;
+
+        mixedSinceExclusive = false;
+
+      }
+
+      previous = interval;
+
+    }
+
+    const reported = left + mixed + right;
+
+    const unreported = Math.max(0, duration - reported);
+
+    const exclusive = left + right;
+
+    const percent = value => duration > 0
+
+      ? round(100 * value / duration, 4)
+
+      : null;
+
+    return {
+
+      trial: record.trial,
+
+      status: record.status,
+
+      durationS: round(duration),
+
+      leftS: round(left),
+
+      mixedS: round(mixed),
+
+      rightS: round(right),
+
+      unreportedS: round(unreported),
+
+      reportedS: round(reported),
+
+      dominantS: round(dominant),
+
+      nondominantS: round(nondominant),
+
+      stimulusAS: round(stimulusA),
+
+      stimulusBS: round(stimulusB),
+
+      leftPercent: percent(left),
+
+      mixedPercent: percent(mixed),
+
+      rightPercent: percent(right),
+
+      unreportedPercent: percent(unreported),
+
+      dominantPercent: percent(dominant),
+
+      dominantExclusivePercent: exclusive > 0
+
+        ? round(100 * dominant / exclusive, 4)
+
+        : null,
+
+      exclusiveAlternations,
+
+      directAlternations,
+
+      reversions,
+
+      alternationsPerMinute: duration > 0
+
+        ? round(exclusiveAlternations * 60 / duration, 4)
+
+        : null,
+
+      meanExclusiveReportS: mean(exclusiveDurations),
+
+      medianExclusiveReportS: median(exclusiveDurations),
+
+      exclusiveDurations,
+
+      intervals
+
+    };
+
+  }
+
+  function analyseRun(snapshot) {
+
+    const trials = snapshot.trialRecords.map(record =>
+
+      analyseTrial(
+
+        record,
+
+        snapshot.rowsByTrial[record.trial - 1] || []
+
+      )
+
+    );
+
+    const valid = trials.filter(trial =>
+
+      trial.status === 'completed'
+
+    );
+
+    const sum = key => valid.reduce(
+
+      (total, trial) => total + (trial[key] || 0),
+
+      0
+
+    );
+
+    const totalTime = sum('durationS');
+
+    const exclusive = sum('leftS') + sum('rightS');
+
+    const percent = value => totalTime > 0
+
+      ? round(100 * value / totalTime, 4)
+
+      : null;
+
+    const durations = valid.flatMap(
+
+      trial => trial.exclusiveDurations
+
+    );
+
+    return {
+
+      trials,
+
+      summary: {
+
+        completedTrials: valid.length,
+
+        recordedTrials: trials.length,
+
+        totalTimeS: round(totalTime),
+
+        leftPercent: percent(sum('leftS')),
+
+        rightPercent: percent(sum('rightS')),
+
+        mixedPercent: percent(sum('mixedS')),
+
+        unreportedPercent: percent(sum('unreportedS')),
+
+        dominantPercent: percent(sum('dominantS')),
+
+        nondominantPercent: percent(sum('nondominantS')),
+
+        stimulusAPercent: percent(sum('stimulusAS')),
+
+        stimulusBPercent: percent(sum('stimulusBS')),
+
+        dominantExclusivePercent: exclusive > 0
+
+          ? round(100 * sum('dominantS') / exclusive, 4)
+
+          : null,
+
+        exclusiveAlternations: sum('exclusiveAlternations'),
+
+        directAlternations: sum('directAlternations'),
+
+        reversions: sum('reversions'),
+
+        alternationsPerMinute: totalTime > 0
+
+          ? round(
+
+              60 * sum('exclusiveAlternations') / totalTime,
+
+              4
+
+            )
+
+          : null,
+
+        meanExclusiveReportS: mean(durations),
+
+        medianExclusiveReportS: median(durations)
+
+      }
+
+    };
+
+  }
+
+  // =========================================================
+  // Excel export
+  // =========================================================
+
+  function addObjectSheet(workbook, name, records) {
+
+    const worksheet = records.length
+
+      ? XLSX.utils.json_to_sheet(records)
+
+      : XLSX.utils.aoa_to_sheet([['No records']]);
+
+    XLSX.utils.book_append_sheet(
+
+      workbook,
+
+      worksheet,
+
+      name
+
+    );
+
+  }
+
+  function flattenObject(object, prefix = '', rows = []) {
+
+    for (const [key, value] of Object.entries(object || {})) {
+
+      const field = prefix ? `${prefix}.${key}` : key;
+
+      if (
+
+        value !== null &&
+
+        typeof value === 'object' &&
+
+        !Array.isArray(value)
+
+      ) {
+
+        flattenObject(value, field, rows);
+
+      } else {
+
+        rows.push([
+
+          field,
+
+          Array.isArray(value)
+
+            ? JSON.stringify(value)
+
+            : value ?? ''
+
+        ]);
+
+      }
+
+    }
+
+    return rows;
+
+  }
+
+  function buildWorkbook(snapshot) {
+
+    if (!window.XLSX) {
+
+      throw new Error('The Excel library has not loaded.');
+
+    }
+
+    const workbook = XLSX.utils.book_new();
+
+    const rows = [HEADERS.slice()];
+
+    for (let i = 0; i < snapshot.rowsByTrial.length; i++) {
+
+      const trialRows = [
+
+        ...(snapshot.rowsByTrial[i] || [])
+
+      ].sort((a, b) => a[4] - b[4]);
+
+      for (const row of trialRows) {
+
+        rows.push(row.slice());
+
+      }
+
+      if (
+
+        snapshot.config?.insertZeroRows &&
+
+        i < snapshot.rowsByTrial.length - 1
+
+      ) {
+
+        rows.push(ZERO_ROW.slice());
+
+      }
+
+    }
+
+    // Excel 97-2003 has a 65,536-row worksheet limit.
+    // Fail explicitly instead of silently dropping responses.
+
+    if (rows.length > 65536) {
+
+      throw new Error(
+
+        'The response worksheet exceeds the .xls row limit. Export the complete JSON record instead.'
+
+      );
+
+    }
+
+    const legacySheet = XLSX.utils.aoa_to_sheet(rows);
+
+    legacySheet['!cols'] = [
+
+      { wch: 12 },
+
+      { wch: 10 },
+
+      { wch: 13 },
+
+      { wch: 10 },
+
+      { wch: 15 },
+
+      { wch: 15 }
+
+    ];
+
+    XLSX.utils.book_append_sheet(
+
+      workbook,
+
+      legacySheet,
+
+      'Sheet1'
+
+    );
+
+    const metadataRows = [
+
+      ['Parameter', 'Value'],
+
+      ...flattenObject(snapshot.application, 'application'),
+
+      ['Run ID', snapshot.runID],
+
+      ['Started at', snapshot.startedAt],
+
+      ['Ended at', snapshot.endedAt],
+
+      ['Run status', snapshot.runStatus],
+
+      ['Abort reason', snapshot.abortReason || ''],
+
+      ...flattenObject(snapshot.config, 'config'),
+
+      ...flattenObject(snapshot.runtime, 'runtime'),
+
+      ...flattenObject(snapshot.calibration, 'calibration'),
+
+      ['Assignment schedule',
+
+        JSON.stringify(snapshot.assignmentSchedule)],
+
+      ['Legacy SF column',
+
+        'Configured nominal cpd; not necessarily realised cpd'],
+
+      ['Legacy orientation column',
+
+        'Configured orientation A, retained for compatibility'],
+
+      ['Button 1', 'Left screen stimulus percept'],
+
+      ['Button 2', 'Mixed / piecemeal percept'],
+
+      ['Button 3', 'Right screen stimulus percept'],
+
+      ['Time units', 'Seconds relative to estimated trial onset'],
+
+      ['Predominance denominator',
+
+        'Measured trial duration, including unreported time'],
+
+      ['Exclusive report duration',
+
+        'Continuous reported interval; not necessarily an entire perceptual episode'],
+
+      ['Alternation definition',
+
+        'Change between exclusive percept identities, including through mixed reports but excluding unreported gaps'],
+
+      ['Timing limitation',
+
+        'Browser frame timestamps require external hardware validation']
+
+    ];
+
+    const metadataSheet =
+
+      XLSX.utils.aoa_to_sheet(metadataRows);
+
+    metadataSheet['!cols'] = [
+
+      { wch: 44 },
+
+      { wch: 100 }
+
+    ];
+
+    XLSX.utils.book_append_sheet(
+
+      workbook,
+
+      metadataSheet,
+
+      'Metadata'
+
+    );
+
+    addObjectSheet(
+
+      workbook,
+
+      'Trials',
+
+      snapshot.trialRecords
+
+    );
+
+    if (snapshot.responseEvents.length > 65535) {
+
+      throw new Error(
+
+        'The detailed response-event worksheet exceeds the .xls row limit. Export JSON instead.'
+
+      );
+
+    }
+
+    addObjectSheet(
+
+      workbook,
+
+      'ResponseEvents',
+
+      snapshot.responseEvents
+
+    );
+
+    const analysis = analyseRun(snapshot);
+
+    addObjectSheet(
+
+      workbook,
+
+      'TrialResults',
+
+      analysis.trials.map(trial => {
+
+        const {
+
+          intervals,
+
+          exclusiveDurations,
+
+          ...record
+
+        } = trial;
+
+        return record;
+
+      })
+
+    );
+
+    const summaryRows = [
+
+      ['Outcome', 'Value'],
+
+      ...Object.entries(analysis.summary)
+
+    ];
+
+    const summarySheet =
+
+      XLSX.utils.aoa_to_sheet(summaryRows);
+
+    summarySheet['!cols'] = [
+
+      { wch: 35 },
+
+      { wch: 22 }
+
+    ];
+
+    XLSX.utils.book_append_sheet(
+
+      workbook,
+
+      summarySheet,
+
+      'Summary'
+
+    );
+
+    return workbook;
+
+  }
+
+  function workbookBytes(snapshot) {
+
+    return XLSX.write(
+
+      buildWorkbook(snapshot),
+
+      {
+
+        bookType: 'xls',
+
+        type: 'array'
+
+      }
+
+    );
+
+  }
+
+  async function writeSnapshot(handle, snapshot) {
+
+    const bytes = workbookBytes(snapshot);
+
+    const writable = await handle.createWritable();
+
+    try {
+
+      await writable.write(bytes);
+
+      await writable.close();
+
+    } catch (error) {
+
+      await writable.abort().catch(() => {});
+
+      throw error;
+
+    }
+
+  }
+
+  function saveProgress() {
+
+    // Snapshot before asynchronous operations.
+    // Serialise all file writes to prevent competing saves.
+
+    const snapshot = JSON.parse(
+
+      JSON.stringify(snapshotRun())
+
+    );
+
+    const recovered = saveRecovery(snapshot);
+
+    const handle = state.fileHandle;
+
+    state.saveQueue = state.saveQueue
+
+      .catch(() => {})
+
+      .then(async () => {
+
+        if (!handle || state.fileHandle !== handle) {
+
+          return recovered;
+
+        }
+
+        try {
+
+          await writeSnapshot(handle, snapshot);
+
+          state.fileSaveError = null;
+
+          return true;
+
+        } catch (error) {
+
+          state.fileSaveError = error.message;
+
+          state.fileHandle = null;
+
+          console.error('Direct saving failed:', error);
+
+          return recovered;
+
+        }
+
+      });
+
+    return state.saveQueue;
+
+  }
+
+  function downloadWorkbook(snapshot = snapshotRun()) {
+
+    try {
+
+      XLSX.writeFile(
+
+        buildWorkbook(snapshot),
+
+        snapshot.config.filename,
+
+        { bookType: 'xls' }
+
+      );
+
+      return true;
+
+    } catch (error) {
+
+      alert(error.message);
+
+      return false;
+
+    }
+
+  }
+
+  function downloadJSON(snapshot = snapshotRun()) {
+
+    const fullRecord = {
+
+      ...snapshot,
+
+      analysis: analyseRun(snapshot)
+
+    };
+
+    const blob = new Blob(
+
+      [JSON.stringify(fullRecord, null, 2)],
+
+      { type: 'application/json' }
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+
+    link.download =
+
+      snapshot.config.filename.replace(/\.xls$/i, '') +
+
+      '.json';
+
+    document.body.append(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+  }
+
+  // =========================================================
+  // Prepare output
+  // =========================================================
+
+  async function prepareOutput() {
+
+    if (state.phase !== 'setup') return;
+
+    try {
+
+      if (!window.XLSX) {
+
+        throw new Error('The Excel export library failed to load.');
+
+      }
+
+      const config = readConfig();
+
+      $('filename').value = config.filename;
+
+      state.outputPrepared = false;
+
+      state.fileHandle = null;
+
+      $('startButton').disabled = true;
+
+      if (
+
+        'showSaveFilePicker' in window &&
+
+        window.isSecureContext
+
+      ) {
+
+        const handle = await window.showSaveFilePicker({
+
+          suggestedName: config.filename,
+
+          types: [{
+
+            description: 'Excel 97–2003 Workbook',
+
+            accept: {
+
+              'application/vnd.ms-excel': ['.xls']
+
+            }
+
+          }]
+
+        });
+
+        const existingFile = await handle.getFile();
+
+        if (
+
+          existingFile.size > 0 &&
+
+          !confirm(
+
+            'This file already contains data. Starting this run may replace its contents. Continue?'
+
+          )
+
+        ) {
+
+          throw new Error('Existing output file was not selected.');
+
+        }
+
+        state.fileHandle = handle;
+
+        config.filename = handle.name;
+
+        $('filename').value = handle.name;
+
+        setStatus(
+
+          'outputStatus',
+
+          `Selected: ${handle.name}\n` +
+
+          'The workbook will be updated during the experimental run.',
+
+          'ok'
+
+        );
+
+      } else {
+
+        setStatus(
+
+          'outputStatus',
+
+          'Direct file saving is unavailable. Use local recovery and manual export at the end.',
+
+          'ok'
+
+        );
+
+      }
+
+      state.preparedFilename = config.filename;
+
+      state.outputPrepared = true;
+
+      $('startButton').disabled = false;
+
+    } catch (error) {
+
+      state.outputPrepared = false;
+
+      state.fileHandle = null;
+
+      $('startButton').disabled = true;
+
+      setStatus(
+
+        'outputStatus',
+
+        error.name === 'AbortError'
+
+          ? 'Output selection cancelled.'
+
+          : error.message,
+
+        'error'
+
+      );
+
+    }
+
+  }
+
+  // =========================================================
+  // Experimental response timing
+  // =========================================================
+
+  function eventTimeMs(event) {
+
+    const now = performance.now();
+
+    const timestamp = Number(event.timeStamp);
+
+    return (
+
+      Number.isFinite(timestamp) &&
+
+      Math.abs(timestamp - now) < 60000
+
+    )
+
+      ? timestamp
+
+      : now;
+
+  }
+
+  function currentRecord() {
+
+    return state.trialRecords[state.trialIndex] || null;
+
+  }
+
+  function recordResponseEnd(endMs, closure = 'keyup') {
+
+    const response = state.activeResponse;
+
+    if (
+
+      !response ||
+
+      state.trialStartMs === null
+
+    ) return;
+
+    state.activeResponse = null;
+
+    const effectiveEnd = Math.min(
+
+      endMs,
+
+      state.trialDeadlineMs ?? endMs
+
+    );
+
+    const startMs = response.startMs;
+
+    const duration = Math.max(
+
+      0,
+
+      (effectiveEnd - startMs) / 1000
+
+    );
+
+    if (duration <= 0) return;
+
+    const relativeStart = Math.max(
+
+      0,
+
+      (startMs - state.trialStartMs) / 1000
+
+    );
+
+    const row = [
+
+      state.trialIndex + 1,
+
+      state.config.spatialFrequencyCpd,
+
+      state.config.orientationA,
+
+      response.button,
+
+      round(relativeStart),
+
+      round(duration)
+
+    ];
+
+    state.rowsByTrial[state.trialIndex].push(row);
+
+    const record = currentRecord();
+
+    const side = response.button === 1
+
+      ? 'left'
+
+      : response.button === 3
+
+        ? 'right'
+
+        : 'mixed';
+
+    const stimulusIdentity = side === 'mixed'
+
+      ? 'mixed'
+
+      : side === record.stimulusASide
+
+        ? 'A'
+
+        : 'B';
+
+    state.responseEvents.push({
+
+      trial: state.trialIndex + 1,
+
+      button: response.button,
+
+      response: side,
+
+      key: response.code,
+
+      startS: round(relativeStart),
+
+      durationS: round(duration),
+
+      endS: round(relativeStart + duration),
+
+      closure,
+
+      stimulusIdentity,
+
+      physicalEye: side === 'mixed'
+
+        ? 'mixed'
+
+        : physicalEyeForSide(state.config, side),
+
+      dominance: side === 'mixed'
+
+        ? 'mixed'
+
+        : side === state.config.dominantScreenSide
+
+          ? 'dominant'
+
+          : 'nondominant'
+
+    });
+
+  }
+
+  function onKeyDown(event) {
+
+    // Never intercept ordinary typing on the setup screen.
+
+    if (
+
+      state.phase === 'setup' ||
+
+      state.phase === 'finished' ||
+
+      state.phase.startsWith('calibration')
+
+    ) return;
+
+    const code = event.code;
+
+    const response = responseForCode(code);
+
+    if (
+
+      code === 'Space' ||
+
+      code === 'Escape' ||
+
+      response
+
+    ) {
+
+      event.preventDefault();
+
+    }
+
+    if (event.repeat) return;
+
+    if (code === 'Escape') {
+
+      if (state.phase.startsWith('preview')) {
+
+        endPreview();
+
+      } else if (isRunActive()) {
+
+        abortExperiment('Experiment ended with ESCAPE.');
+
+      }
+
+      return;
+
+    }
+
+    if (
+
+      state.phase === 'trial' &&
+
+      response &&
+
+      state.trialStartMs !== null
+
+    ) {
+
+      if (state.activeResponse?.code === code) return;
+
+      const time = Math.max(
+
+        eventTimeMs(event),
+
+        state.trialStartMs
+
+      );
+
+      if (time >= state.trialDeadlineMs) return;
+
+      // One reported percept at any instant.
+
+      recordResponseEnd(time, 'response_switch');
+
+      state.activeResponse = {
+
+        code,
+
+        button: response.button,
+
+        startMs: time
+
+      };
+
+      return;
+
+    }
+
+    if (code === 'Space') {
+
+      if (state.phase === 'preview') {
+
+        endPreview();
+
+      } else if (
+
+        state.phase === 'practice' ||
+
+        state.phase === 'ready'
+
+      ) {
+
+        startTrial(0);
+
+      } else if (state.phase === 'intertrial') {
+
+        startTrial(state.trialIndex + 1);
+
+      }
+
+    }
+
+  }
+
+  function onKeyUp(event) {
+
+    if (
+
+      state.phase !== 'trial' ||
+
+      !responseForCode(event.code)
+
+    ) return;
+
+    event.preventDefault();
+
+    if (state.activeResponse?.code === event.code) {
+
+      recordResponseEnd(
+
+        eventTimeMs(event),
+
+        'keyup'
+
+      );
+
+    }
+
+  }
+
+  // =========================================================
+  // Experimental lifecycle
+  // =========================================================
+
+  function isRunActive() {
+
+    return [
+
+      'starting',
+
+      'practice',
+
+      'ready',
+
+      'preparing_trial',
+
+      'trial',
+
+      'saving',
+
+      'intertrial'
+
+    ].includes(state.phase);
+
+  }
+
+  async function startExperiment() {
+
+    if (state.phase !== 'setup') return;
+
+    if (!state.outputPrepared) {
+
+      setStatus(
+
+        'outputStatus',
+
+        'Prepare the output file first.',
+
+        'error'
+
+      );
+
+      return;
+
+    }
+
+    try {
+
+      const config = readConfig();
+
+      if (config.filename !== state.preparedFilename) {
+
+        throw new Error(
+
+          'The filename has changed. Prepare the output file again.'
+
+        );
+
+      }
+
+      state.phase = 'starting';
+
+      $('startButton').disabled = true;
+
+      state.config = config;
+
+      state.runID = uniqueRunID();
+
+      state.startedAt = new Date().toISOString();
+
+      state.endedAt = null;
+
+      state.runStatus = 'running';
+
+      state.abortReason = null;
+
+      state.finishing = false;
+
+      state.trialIndex = 0;
+
+      state.trialRecords = [];
+
+      state.rowsByTrial = [];
+
+      state.responseEvents = [];
+
+      state.activeResponse = null;
+
+      state.trialStartMs = null;
+
+      state.trialDeadlineMs = null;
+
+      state.fileSaveError = null;
+
+      state.saveQueue = Promise.resolve();
+
+      state.assignmentSchedule =
+
+        buildAssignmentSchedule(config);
+
+      const generation = ++state.generation;
+
+      await requestFullscreen();
+
+      if (generation !== state.generation) return;
+
+      const issue = geometryProblem(config);
+
+      if (issue) throw new Error(issue);
+
+      state.runtime = captureRuntime(config);
+
+      if (
+
+        !state.calibration ||
+
+        state.calibration.signature !== calibrationSignature(config) ||
+
+        state.calibration.devicePixelRatio !== window.devicePixelRatio ||
+
+        state.calibration.viewportWidthCss !== window.innerWidth ||
+
+        state.calibration.viewportHeightCss !== window.innerHeight
+
+      ) {
+
+        state.calibration = null;
+
+      }
+
+      if (!state.calibration) {
+
+        const proceed = confirm(
+
+          'Fusion alignment has not been confirmed for this configuration. Continue without recorded calibration?'
+
+        );
+
+        if (!proceed) {
+
+          throw new Error('Run cancelled before stimulus presentation.');
+
+        }
+
+      }
+
+      showMessage(
+
+        'Preparing experiment',
+
+        'Measuring the current browser frame interval.'
+
+      );
+
+      state.runtime.estimatedRefreshHz =
+
+        await estimateRefreshRate();
+
+      if (generation !== state.generation) return;
+
+      const saved = await saveProgress();
+
+      if (generation !== state.generation) return;
+
+      if (!saved) {
+
+        throw new Error(
+
+          'Neither direct saving nor local recovery is available. The experiment was not started.'
+
+        );
+
+      }
+
+      if (config.practice) {
+
+        const rendered = await renderStimuli(
+
+          config,
+
+          state.assignmentSchedule[0],
+
+          generation
+
+        );
+
+        if (!rendered) return;
+
+        state.phase = 'practice';
+
+        $('trialLabel').style.display = 'none';
+
+        showInstruction(
+
+          'Practice',
+
+          responseInstruction(config) +
+
+          ' · Hold one key at a time. Press SPACE to begin.'
+
+        );
+
+        setScreen('experimentScreen');
+
+      } else {
+
+        state.phase = 'ready';
+
+        showMessage(
+
+          'Ready',
+
+          responseInstruction(config) +
+
+          ' · Press SPACE to begin.'
+
+        );
+
+      }
+
+    } catch (error) {
+
+      if (state.finishing || state.phase === 'finished') return;
+
+      state.phase = 'setup';
+
+      state.runStatus = 'not_started';
+
+      ++state.generation;
+
+      blankStimuli();
+
+      clearMediaUrls();
+
+      await exitFullscreen();
+
+      setScreen('setupScreen');
+
+      $('startButton').disabled = !state.outputPrepared;
+
+      setStatus('outputStatus', error.message, 'error');
+
+    }
+
+  }
+
+  async function startTrial(index) {
+
+    if (
+
+      !['ready', 'practice', 'intertrial'].includes(state.phase)
+
+    ) return;
+
+    if (index >= state.config.trials) {
+
+      finishExperiment();
+
+      return;
+
+    }
+
+    state.phase = 'preparing_trial';
+
+    const generation = ++state.generation;
+
+    state.trialIndex = index;
+
+    state.activeResponse = null;
+
+    state.trialStartMs = null;
+
+    state.trialDeadlineMs = null;
+
+    state.lastFrameMs = null;
+
+    state.longFrameCount = 0;
+
+    state.frameIntervals = [];
+
+    blankStimuli();
+
+    setScreen('messageScreen');
+
+    $('messageMain').textContent = '';
+
+    $('messageSmall').textContent = '';
+
+    try {
+
+      const target = state.assignmentSchedule[index];
+
+      const rendered = await renderStimuli(
+
+        state.config,
+
+        target,
+
+        generation
+
+      );
+
+      if (!rendered) return;
+
+      const aSide = stimulusASide(state.config, target);
+
+      state.rowsByTrial[index] = [];
+
+      state.trialRecords[index] = {
+
+        trial: index + 1,
+
+        status: 'running',
+
+        requestedDurationS: state.config.trialDurationS,
+
+        durationS: 0,
+
+        estimatedVisibleDurationS: null,
+
+        stimulusATarget: target,
+
+        stimulusASide: aSide,
+
+        stimulusAPhysicalEye:
+
+          physicalEyeForSide(state.config, aSide),
+
+        stimulusBPhysicalEye:
+
+          physicalEyeForSide(state.config, opposite(aSide)),
+
+        dominantEye: state.config.dominantEye,
+
+        dominantScreenSide: state.config.dominantScreenSide,
+
+        orientationA: state.config.orientationA,
+
+        orientationB: state.config.orientationB,
+
+        onsetPerformanceMs: null,
+
+        offsetRequestPerformanceMs: null,
+
+        longFrameCount: 0,
+
+        medianFrameIntervalMs: null,
+
+        maximumFrameIntervalMs: null,
+
+        interruption: ''
+
+      };
+
+      $('trialLabel').textContent = String(index + 1);
+
+      $('trialLabel').style.display =
+
+        state.config.showTrialNumber
+
+          ? 'block'
+
+          : 'none';
+
+      showInstruction();
+
+      // Present the prepared stimuli in a frame callback.
+      // This estimates display onset; it does not measure photons.
+
+      state.animationId = requestAnimationFrame(timestamp => {
+
+        if (
+
+          generation !== state.generation ||
+
+          state.phase !== 'preparing_trial'
+
+        ) return;
+
+        setScreen('experimentScreen');
+
+        state.phase = 'trial';
+
+        state.trialStartMs = timestamp;
+
+        state.trialDeadlineMs =
+
+          timestamp + state.config.trialDurationS * 1000;
+
+        state.lastFrameMs = timestamp;
+
+        currentRecord().onsetPerformanceMs = timestamp;
+
+        state.animationId = requestAnimationFrame(
+
+          trialFrame
+
+        );
+
+      });
+
+    } catch (error) {
+
+      abortExperiment(error.message);
+
+    }
+
+  }
+
+  function trialFrame(timestamp) {
+
+    if (state.phase !== 'trial') return;
+
+    const frameDelta = timestamp - state.lastFrameMs;
+
+    state.lastFrameMs = timestamp;
+
+    if (frameDelta > 0) {
+
+      state.frameIntervals.push(frameDelta);
+
+    }
+
+    if (
+
+      frameDelta > state.config.longFrameThresholdMs
+
+    ) {
+
+      state.longFrameCount++;
+
+    }
+
+    if (timestamp >= state.trialDeadlineMs) {
+
+      endTrial(timestamp);
+
+      return;
+
+    }
+
+    state.animationId = requestAnimationFrame(
+
+      trialFrame
+
+    );
+
+  }
+
+  function finalizeCurrentTrial(
+    recordStatus,
+    timestamp,
+    interruption = ''
+  ) {
+
+    const record = currentRecord();
+
+    if (!record || record.status !== 'running') return;
+
+    if (state.trialStartMs !== null) {
+
+      const scoringEnd = Math.min(
+
+        timestamp,
+
+        state.trialDeadlineMs
+
+      );
+
+      recordResponseEnd(
+
+        scoringEnd,
+
+        recordStatus === 'completed'
+
+          ? 'trial_end'
+
+          : 'abort'
+
+      );
+
+      record.durationS = round(
+
+        Math.max(
+
+          0,
+
+          (scoringEnd - state.trialStartMs) / 1000
+
+        )
+
+      );
+
+      record.estimatedVisibleDurationS = round(
+
+        Math.max(
+
+          0,
+
+          (timestamp - state.trialStartMs) / 1000
+
+        )
+
+      );
+
+    }
+
+    record.status = recordStatus;
+
+    record.offsetRequestPerformanceMs = timestamp;
+
+    record.longFrameCount = state.longFrameCount;
+
+    record.medianFrameIntervalMs = median(
+
+      state.frameIntervals
+
+    );
+
+    record.maximumFrameIntervalMs =
+
+      state.frameIntervals.length
+
+        ? state.frameIntervals.reduce(
+
+            (maximum, value) => Math.max(maximum, value),
+
+            0
+
+          )
+
+        : null;
+
+    record.interruption = interruption;
+
+  }
+
+  async function endTrial(timestamp) {
+
+    if (state.phase !== 'trial') return;
+
+    const generation = state.generation;
+
+    state.phase = 'saving';
+
+    cancelAnimationFrame(state.animationId);
+
+    state.animationId = null;
+
+    finalizeCurrentTrial('completed', timestamp);
+
+    // Remove rivalrous stimulation immediately.
+    // Saving never extends the intended stimulus presentation.
+
+    blankStimuli();
+
+    clearMediaUrls();
+
+    showMessage(
+
+      'Trial complete',
+
+      'Saving experimental responses...'
+
+    );
+
+    const saved = await saveProgress();
+
+    if (
+
+      generation !== state.generation ||
+
+      state.phase !== 'saving'
+
+    ) return;
+
+    if (!saved) {
+
+      abortExperiment(
+
+        'Automatic saving and local recovery failed. Export the available data manually.'
+
+      );
+
+      return;
+
+    }
+
+    if (state.trialIndex + 1 >= state.config.trials) {
+
+      finishExperiment();
+
+    } else {
+
+      state.phase = 'intertrial';
+
+      showMessage(
+
+        `Trial ${state.trialIndex + 1} of ${state.config.trials} complete.`,
+
+        'When ready, press SPACE to continue.'
+
+      );
+
+    }
+
+  }
+
+  async function abortExperiment(reason) {
+
+    if (!isRunActive() || state.finishing) return;
+
+    const timestamp = performance.now();
+
+    ++state.generation;
+
+    if (state.animationId !== null) {
+
+      cancelAnimationFrame(state.animationId);
+
+      state.animationId = null;
+
+    }
+
+    if (
+
+      state.phase === 'trial' ||
+
+      state.phase === 'preparing_trial'
+
+    ) {
+
+      finalizeCurrentTrial(
+
+        'aborted',
+
+        timestamp,
+
+        reason
+
+      );
+
+    }
+
+    state.abortReason = reason;
+
+    state.runStatus = 'aborted';
+
+    blankStimuli();
+
+    clearMediaUrls();
+
+    await finishExperiment();
+
+  }
+
+  async function finishExperiment() {
+
+    if (state.finishing) return;
+
+    state.finishing = true;
+
+    ++state.generation;
+
+    state.phase = 'finishing';
+
+    state.endedAt = new Date().toISOString();
+
+    if (state.runStatus !== 'aborted') {
+
+      state.runStatus = 'completed';
+
+    }
+
+    blankStimuli();
+
+    clearMediaUrls();
+
+    showMessage(
+
+      'Experiment ended',
+
+      'Preparing results and saving data...'
+
+    );
+
+    const saved = await saveProgress();
+
+    await exitFullscreen();
+
+    state.phase = 'finished';
+
+    renderResults();
+
+    setScreen('resultsScreen');
+
+    if (state.fileHandle && saved) {
+
+      setStatus(
+
+        'finalSaveStatus',
+
+        `Workbook saved to ${state.fileHandle.name}. ` +
+
+        'A local recovery copy is also retained when browser storage is available.',
+
+        'ok'
+
+      );
+
+    } else {
+
+      let message =
+
+        'Download the Excel workbook or complete JSON record before leaving this page.';
+
+      if (state.fileSaveError) {
+
+        message += `\nDirect saving error: ${state.fileSaveError}`;
+
+      }
+
+      if (!state.recoveryHealthy) {
+
+        message += '\nLocal recovery is unavailable.';
+
+      }
+
+      setStatus(
+
+        'finalSaveStatus',
+
+        message,
+
+        saved ? '' : 'error'
+
+      );
+
+    }
+
+  }
+
+  // =========================================================
+  // Quality-control interruption handling
+  // =========================================================
+
+  function geometryChanged() {
+
+    if (!state.runtime) return false;
+
+    return (
+
+      window.innerWidth !== state.runtime.viewportWidthCss ||
+
+      window.innerHeight !== state.runtime.viewportHeightCss ||
+
+      window.devicePixelRatio !== state.runtime.devicePixelRatio
+
+    );
+
+  }
+
+  function onResize() {
+
+    updateRuntimeInfo();
+
+    if (
+
+      state.phase === 'preview' ||
+
+      state.phase === 'calibration'
+
+    ) {
+
+      // Require recalibration rather than silently changing
+      // the realised stimulus geometry.
+
+      if (state.phase === 'preview') {
+
+        endPreview();
+
+      } else {
+
+        updateCalibrationPositions();
+
+      }
+
+      return;
+
+    }
+
+    if (
+
+      ['practice', 'ready', 'preparing_trial', 'trial',
+
+       'saving', 'intertrial'].includes(state.phase) &&
+
+      geometryChanged()
+
+    ) {
+
+      if (
+
+        state.config.strictGeometry ||
+
+        state.phase === 'trial' ||
+
+        state.phase === 'preparing_trial'
+
+      ) {
+
+        abortExperiment(
+
+          'Viewport dimensions or display scaling changed.'
+
+        );
+
+      }
+
+    }
+
+    if (state.phase === 'setup') {
+
+      updateSpatialInfo();
+
+    }
+
+  }
+
+  function onFullscreenChange() {
+
+    updateRuntimeInfo();
+
+    if (document.fullscreenElement) return;
+
+    if (state.phase === 'preview') {
+
+      endPreview();
+
+      return;
+
+    }
+
+    if (state.phase === 'calibration') {
+
+      closeCalibration(false);
+
+      return;
+
+    }
+
+    if (
+
+      isRunActive() &&
+
+      state.phase !== 'starting' &&
+
+      (
+
+        state.config.strictFullscreen ||
+
+        state.phase === 'trial' ||
+
+        state.phase === 'preparing_trial'
+
+      )
+
+    ) {
+
+      abortExperiment('Fullscreen presentation was interrupted.');
+
+    }
+
+  }
+
+  function onBlur() {
+
+    if (state.phase !== 'trial') return;
+
+    if (state.config.abortOnBlur) {
+
+      abortExperiment('Experimental window lost keyboard focus.');
+
+    } else {
+
+      recordResponseEnd(
+
+        performance.now(),
+
+        'window_blur'
+
+      );
+
+      // Even when abort-on-blur is disabled, the affected
+      // trial is marked invalid by terminating the run.
+
+      abortExperiment(
+
+        'Keyboard focus was lost; response continuity could not be verified.'
+
+      );
+
+    }
+
+  }
+
+  function onVisibilityChange() {
+
+    if (document.hidden && isRunActive()) {
+
+      abortExperiment(
+
+        'The experimental tab became hidden.'
+
+      );
+
+    }
+
+  }
+
+  // =========================================================
+  // Results dashboard
+  // =========================================================
+
+  function formatMetric(value, suffix = '', decimals = 1) {
+
+    return Number.isFinite(value)
+
+      ? value.toFixed(decimals) + suffix
+
+      : 'N/A';
+
+  }
+
+  function renderResults() {
+
+    const snapshot = snapshotRun();
+
+    const analysis = analyseRun(snapshot);
+
+    const summary = analysis.summary;
+
+    const metrics = [
+
+      ['Completed trials',
+
+        `${summary.completedTrials}/${state.config.trials}`],
+
+      ['Dominant-eye predominance',
+
+        formatMetric(summary.dominantPercent, '%')],
+
+      ['Non-dominant-eye predominance',
+
+        formatMetric(summary.nondominantPercent, '%')],
+
+      ['Mixed percept',
+
+        formatMetric(summary.mixedPercent, '%')],
+
+      ['Alternations per minute',
+
+        formatMetric(summary.alternationsPerMinute, '', 2)],
+
+      ['Mean exclusive report',
+
+        formatMetric(summary.meanExclusiveReportS, ' s', 2)],
+
+      ['Median exclusive report',
+
+        formatMetric(summary.medianExclusiveReportS, ' s', 2)],
+
+      ['Unreported viewing time',
+
+        formatMetric(summary.unreportedPercent, '%')]
+
+    ];
+
+    $('resultsMetrics').replaceChildren();
+
+    for (const [label, value] of metrics) {
+
+      const card = document.createElement('div');
+
+      card.className = 'metric';
+
+      const labelNode = document.createElement('div');
+
+      labelNode.className = 'metric-label';
+
+      labelNode.textContent = label;
+
+      const valueNode = document.createElement('div');
+
+      valueNode.className = 'metric-value';
+
+      valueNode.textContent = value;
+
+      card.append(labelNode, valueNode);
+
+      $('resultsMetrics').append(card);
+
+    }
+
+    setStatus(
+
+      'resultsStatus',
+
+      state.runStatus === 'completed'
+
+        ? 'Experiment completed. Aggregate outcomes use completed trials.'
+
+        : `Experiment interrupted: ${state.abortReason || 'Unknown reason'}`,
+
+      state.runStatus === 'completed' ? 'ok' : 'error'
+
+    );
+
+    $('timelineContainer').replaceChildren();
+
+    $('resultsTableBody').replaceChildren();
+
+    for (const result of analysis.trials) {
+
+      const record = state.trialRecords[result.trial - 1];
+
+      const wrapper = document.createElement('div');
+
+      wrapper.className = 'timeline';
+
+      const label = document.createElement('div');
+
+      label.className = 'timeline-label';
+
+      const leftLabel = document.createElement('span');
+
+      leftLabel.textContent =
+
+        `Trial ${result.trial} · ${result.status}`;
+
+      const rightLabel = document.createElement('span');
+
+      rightLabel.textContent =
+
+        `${formatMetric(result.durationS, ' s', 2)}`;
+
+      label.append(leftLabel, rightLabel);
+
+      const bar = document.createElement('div');
+
+      bar.className = 'timeline-bar';
+
+      for (const interval of result.intervals) {
+
+        if (!result.durationS) continue;
+
+        const segment = document.createElement('div');
+
+        const type = interval.button === 1
+
+          ? 'left'
+
+          : interval.button === 2
+
+            ? 'mixed'
+
+            : 'right';
+
+        segment.className =
+
+          `timeline-segment ${type}`;
+
+        segment.style.left =
+
+          `${100 * interval.start / result.durationS}%`;
+
+        segment.style.width =
+
+          `${100 * interval.duration / result.durationS}%`;
+
+        segment.title =
+
+          `${type}: ${interval.start.toFixed(3)}–${interval.end.toFixed(3)} s`;
+
+        bar.append(segment);
+
+      }
+
+      wrapper.append(label, bar);
+
+      $('timelineContainer').append(wrapper);
+
+      const tr = document.createElement('tr');
+
+      const values = [
+
+        result.trial,
+
+        result.status,
+
+        record.stimulusATarget,
+
+        formatMetric(result.leftPercent, '%'),
+
+        formatMetric(result.mixedPercent, '%'),
+
+        formatMetric(result.rightPercent, '%'),
+
+        formatMetric(result.unreportedPercent, '%'),
+
+        formatMetric(result.alternationsPerMinute, '', 2),
+
+        record.longFrameCount
+
+      ];
+
+      for (const value of values) {
+
+        const td = document.createElement('td');
+
+        td.textContent = String(value);
+
+        tr.append(td);
+
+      }
+
+      $('resultsTableBody').append(tr);
+
+    }
+
+  }
+
+  // =========================================================
+  // Recovery controls
+  // =========================================================
+
+  function recoverPreviousRun() {
+
+    const recoveries = findRecoveries();
+
+    if (!recoveries.length) return;
+
+    const latest = recoveries[0];
+
+    const snapshot = latest.payload;
+
+    const filename = snapshot.config?.filename || 'Unknown';
+
+    const proceed = confirm(
+
+      `Recover the most recent run?\n\n` +
+
+      `File: ${filename}\n` +
+
+      `Saved: ${snapshot.savedAt}\n` +
+
+      `Status: ${snapshot.runStatus}\n\n` +
+
+      'Only recorded responses are recoverable.'
+
+    );
+
+    if (!proceed) return;
+
+    downloadWorkbook(snapshot);
+
+    // Do not remove the recovery automatically. A browser
+    // download request is not proof that the file was saved.
+
+  }
+
+  function clearRecoveries() {
+
+    if (!confirm(
+
+      'Permanently remove all Research Edition recovery records from this browser?'
+
+    )) return;
+
+    try {
+
+      const keys = [];
+
+      for (let i = 0; i < localStorage.length; i++) {
+
+        const key = localStorage.key(i);
+
+        if (key?.startsWith(RECOVERY_PREFIX)) {
+
+          keys.push(key);
+
+        }
+
+      }
+
+      keys.forEach(key => localStorage.removeItem(key));
+
+      findRecoveries();
+
+      setStatus(
+
+        'outputStatus',
+
+        `${keys.length} recovery record(s) removed.`,
+
+        'ok'
+
+      );
+
+    } catch (error) {
+
+      setStatus('outputStatus', error.message, 'error');
+
+    }
+
+  }
+
+  function returnToSetup() {
+
+    if (!confirm(
+
+      'Return to setup? Ensure that the experimental data have been exported.'
+
+    )) return;
+
+    state.phase = 'setup';
+
+    state.config = null;
+
+    state.fileHandle = null;
+
+    state.outputPrepared = false;
+
+    state.preparedFilename = null;
+
+    state.activeResponse = null;
+
+    state.finishing = false;
+
+    state.runID = null;
+
+    state.trialRecords = [];
+
+    state.rowsByTrial = [];
+
+    state.responseEvents = [];
+
+    $('startButton').disabled = true;
+
+    setStatus('outputStatus', 'No output prepared.');
+
+    setScreen('setupScreen');
+
+    findRecoveries();
+
+    updateRuntimeInfo();
+
+    updateSpatialInfo();
+
+  }
+
+  function checkLibrary() {
+
+    if (window.XLSX) {
+
+      setStatus(
+
+        'libraryStatus',
+
+        `${APP.name} · ${APP.edition} ${APP.version} · Excel export ready.`,
+
+        'ok'
+
+      );
+
+    } else {
+
+      setStatus(
+
+        'libraryStatus',
+
+        'Excel library unavailable. Check the internet connection or host SheetJS locally.',
+
+        'error'
+
+      );
+
+    }
+
+    findRecoveries();
+
+  }
+
+  // =========================================================
+  // Interface event wiring
+  // =========================================================
+
+  for (const id of ['leftKey', 'mixedKey', 'rightKey']) {
+
+    $(id).addEventListener(
+
+      'change',
+
+      updateResponseInstructions
+
+    );
+
+  }
+
+  $('stimulusMode').addEventListener(
+
+    'change',
+
+    updateConditionalControls
+
+  );
+
+  $('spatialMode').addEventListener(
+
+    'change',
+
+    updateConditionalControls
+
+  );
+
+  $('calibrateButton').addEventListener(
+
+    'click',
+
+    openCalibration
+
+  );
+
+  $('previewButton').addEventListener(
+
+    'click',
+
+    previewStimuli
+
+  );
+
+  $('prepareOutputButton').addEventListener(
+
+    'click',
+
+    prepareOutput
+
+  );
+
+  $('startButton').addEventListener(
+
+    'click',
+
+    startExperiment
+
+  );
+
+  $('downloadRecoveryButton').addEventListener(
+
+    'click',
+
+    recoverPreviousRun
+
+  );
+
+  $('clearRecoveryButton').addEventListener(
+
+    'click',
+
+    clearRecoveries
+
+  );
+
+  $('confirmCalibration').addEventListener(
+
+    'click',
+
+    () => closeCalibration(true)
+
+  );
+
+  $('cancelCalibration').addEventListener(
+
+    'click',
+
+    () => closeCalibration(false)
+
+  );
+
+  for (const id of [
+
+    'calLX', 'calLY', 'calRX', 'calRY'
+
+  ]) {
+
+    $(id).addEventListener(
+
+      'input',
+
+      updateCalibrationPositions
+
+    );
+
+  }
+
+  $('downloadButton').addEventListener(
+
+    'click',
+
+    () => downloadWorkbook()
+
+  );
+
+  $('downloadJSON').addEventListener(
+
+    'click',
+
+    () => downloadJSON()
+
+  );
+
+  $('returnButton').addEventListener(
+
+    'click',
+
+    returnToSetup
+
+  );
+
+  $('resetButton').addEventListener('click', () => {
+
+    if (confirm('Restore all original experimental defaults?')) {
+
+      location.reload();
+
+    }
+
+  });
+
+  $('filename').addEventListener('input', () => {
+
+    if (
+
+      state.outputPrepared &&
+
+      $('filename').value !== state.preparedFilename
+
+    ) {
+
+      state.outputPrepared = false;
+
+      state.fileHandle = null;
+
+      $('startButton').disabled = true;
+
+      setStatus(
+
+        'outputStatus',
+
+        'Filename changed. Prepare output again.'
+
+      );
+
+    }
+
+  });
+
+  $('setupScreen').addEventListener('change', event => {
+
+    if (state.phase !== 'setup') return;
+
+    updateSpatialInfo();
+
+    if (state.calibration) {
+
+      try {
+
+        if (
+
+          calibrationSignature(readConfig()) !==
+
+          state.calibration.signature
+
+        ) {
+
+          state.calibration = null;
+
+          setStatus(
+
+            'calibrationStatus',
+
+            'Alignment settings changed. Confirm calibration again.'
+
+          );
+
+        }
+
+      } catch (_) {}
+
+    }
+
+  });
+
+  window.addEventListener(
+
+    'keydown',
+
+    onKeyDown,
+
+    { capture: true }
+
+  );
+
+  window.addEventListener(
+
+    'keyup',
+
+    onKeyUp,
+
+    { capture: true }
+
+  );
+
+  window.addEventListener('resize', onResize);
+
+  window.addEventListener('blur', onBlur);
+
+  document.addEventListener(
+
+    'fullscreenchange',
+
+    onFullscreenChange
+
+  );
+
+  document.addEventListener(
+
+    'visibilitychange',
+
+    onVisibilityChange
+
+  );
+
+  window.addEventListener('beforeunload', event => {
+
+    if (isRunActive()) {
+
+      saveRecovery();
+
+      event.preventDefault();
+
+      event.returnValue = '';
+
+    }
+
+  });
+
+  // =========================================================
+  // Initialise
+  // =========================================================
+
+  populateResponseKeys();
+
+  updateResponseInstructions();
+
+  updateConditionalControls();
+
+  updateRuntimeInfo();
+
+  updateSpatialInfo();
+
+  checkLibrary();
+
+  window.addEventListener('load', checkLibrary);
+
+})();
+
+</script>
+
+</body>
+</html>
