@@ -1,168 +1,3848 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Interactive MRI Viewer | Remy Cohan</title>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Search engine optimisation -->
+
+  <title>Free Online DICOM to NIfTI Converter | Neuropsis</title>
+
+  <link rel="canonical" href="https://neuropsis.org/dicom_converter.html">
+
+  <meta name="description" content="Convert DICOM MRI files and folders to NIfTI (.nii and .nii.gz) online using dcm2niix. Free browser-based neuroimaging converter supporting T1, T2, T2*, DWI, DTI, fMRI, FLAIR and SWI. No imaging data uploads required.">
+
+  <meta name="keywords" content="DICOM to NIfTI, DICOM to NIfTI converter, online DICOM converter, free DICOM converter, DICOM to NII, DICOM to NII.GZ, dcm2niix online, MRI converter, DICOM folder converter, NIfTI MRI, T1 MRI, T2 MRI, T2 star MRI, DWI, DTI, diffusion MRI, fMRI, neuroimaging, neuroscience, neuroradiology, Remy Cohan, Neuropsis">
+
+  <meta name="author" content="Remy Cohan">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#142433">
+
+  <!-- Open Graph -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neuropsis">
+  <meta property="og:title" content="Free Online DICOM to NIfTI Converter | Neuropsis">
+  <meta property="og:description" content="Convert MRI and DICOM acquisitions to NIfTI directly in your browser. Powered by dcm2niix WebAssembly. Free and local processing.">
+  <meta property="og:url" content="https://neuropsis.org/dicom_converter.html">
+  <meta property="og:locale" content="en_CA">
+
+  <!-- Twitter metadata -->
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Neuropsis | DICOM to NIfTI Converter">
+  <meta name="twitter:description" content="Free browser-based MRI data conversion using dcm2niix. Convert DICOM folders to NIfTI without uploading imaging data.">
+
+  <!-- Schema.org structured data -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Neuropsis DICOM to NIfTI Converter",
+    "alternateName": "Free Online MRI DICOM Converter",
+    "url": "https://neuropsis.org/dicom_converter.html",
+    "description": "Browser-based DICOM to NIfTI conversion software for neuroscience, neuroradiology and neuroimaging research using dcm2niix WebAssembly.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "browserRequirements": "JavaScript and WebAssembly enabled",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Remy Cohan",
+      "url": "https://neuropsis.org/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Neuropsis",
+      "url": "https://neuropsis.org/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CAD"
+    },
+    "featureList": [
+      "DICOM folder to NIfTI conversion",
+      "Automatic MRI sequence classification",
+      "T1-weighted MRI",
+      "T2-weighted MRI",
+      "T2-star weighted MRI",
+      "Diffusion MRI and DTI conversion",
+      "Functional MRI conversion",
+      "Compressed and uncompressed NIfTI export",
+      "Diffusion gradient export",
+      "Custom output filenames",
+      "Local browser-based processing"
+    ]
+  }
+  </script>
 
   <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      font-family: sans-serif;
-      background-color: #222;
-      color: #fff;
-      overflow: hidden; /* No scrollbars */
+
+    /* ==========================================
+       NEUROPSIS
+       Scientific research interface
+       ========================================== */
+
+    :root {
+      --navy: #142433;
+      --navy-deep: #101c29;
+      --navy-light: #263e50;
+      --champagne: #b5a07d;
+      --champagne-light: #d8c9b1;
+      --ivory: #f5f3ef;
+      --white: #ffffff;
+      --text: #263746;
+      --muted: #64727d;
+      --border: #dce0df;
+      --success: #426c61;
+      --error: #a34242;
+      --sidebar-width: 265px;
     }
 
-    /* Layout */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--ivory);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--champagne-light);
+      color: var(--navy);
+    }
+
+    a {
+      color: #36576e;
+      text-underline-offset: 3px;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ==========================================
+       Layout
+       ========================================== */
+
     .app-container {
       display: flex;
-      height: 100vh;
-      width: 100vw;
+      min-height: 100vh;
     }
 
-    /* Sidebar */
     .sidebar {
-      width: 320px;
-      background: #ffffff;
-      color: #333;
-      padding: 20px;
+      position: sticky;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      border-right: 1px solid #444;
-      z-index: 100; /* Ensure sidebar is above */
+      background: var(--navy-deep);
+      padding: 38px 25px;
+      overflow-y: auto;
+      color: #d6dfe5;
     }
 
-    /* Viewer Area */
-    .content {
-      flex-grow: 1;
-      position: relative;
-      background-color: #000;
-    }
-
-    /* The Canvas where the brain goes */
-    canvas#gl {
-      width: 100%;
-      height: 100%;
+    .brand {
+      color: #f5f3ef;
+      text-decoration: none;
       display: block;
+      margin-bottom: 35px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #354655;
     }
 
-    /* Status Indicator */
-    #status {
-      padding: 10px;
-      margin-bottom: 10px;
-      border-radius: 4px;
-      font-weight: bold;
+    .brand-name {
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: 4.8px;
+      line-height: 1.5;
+    }
+
+    .brand-caption {
+      display: block;
+      margin-top: 8px;
+      color: #91a2b0;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .sidebar-heading {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--champagne);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 30px 0 13px;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 43px;
+      color: #b9c6d0;
+      text-decoration: none;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      font-size: 12px;
+      line-height: 1.5;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: #203444;
+    }
+
+    .nav-link.active {
+      background: #243849;
+      border-left: 2px solid var(--champagne);
+      color: #fff;
+    }
+
+    .nav-link svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      opacity: .8;
+    }
+
+    .sidebar-description {
+      font-size: 12px;
+      color: #97a8b5;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 35px;
+    }
+
+    .signature {
+      padding-top: 23px;
+      border-top: 1px solid #354655;
+      color: #c2cdd6;
+      font-size: 12px;
+    }
+
+    .signature small {
+      color: #8799a8;
+      font-size: 10px;
+    }
+
+    .signature a {
+      color: #8799a8;
+      text-decoration: none;
+    }
+
+    /* ==========================================
+       Main content
+       ========================================== */
+
+    main {
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+      max-width: 1440px;
+      padding: 34px 48px 25px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+      color: #637888;
+    }
+
+    .breadcrumb .separator {
+      color: #aaa;
+    }
+
+    /* ==========================================
+       Editorial hero
+       ========================================== */
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      align-items: center;
+      gap: 15px;
+      min-height: 295px;
+      overflow: hidden;
+      background: var(--navy);
+      border-top: 3px solid var(--champagne);
+      padding: 40px 45px;
+      border-radius: 3px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2.6px;
+      font-weight: 500;
+      color: #c7b18b;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 19px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 4vw, 59px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -1.7px;
+      color: #f6f3ed;
+    }
+
+    .hero-description {
+      color: #b8c6d1;
+      font-size: 14px;
+      line-height: 1.85;
+      max-width: 600px;
+      margin: 0;
+    }
+
+    .hero-privacy {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #d0bb98;
+      font-size: 11px;
+      margin-top: 23px;
+      letter-spacing: .25px;
+    }
+
+    .hero-privacy svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .hero-art {
+      position: relative;
       text-align: center;
+      padding: 5px;
     }
-    .status-bad { background: #ffcccc; color: #cc0000; }
-    .status-good { background: #ccffcc; color: #006600; }
 
-    h3 { margin-top: 0; }
+    .hero-art svg {
+      width: 100%;
+      max-width: 245px;
+      height: auto;
+    }
+
+    .hero-art-caption {
+      color: #8398a9;
+      font-size: 8px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    /* ==========================================
+       Workflow navigation
+       ========================================== */
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 29px 0;
+    }
+
+    .workflow-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #d9dedf;
+      padding: 0 0 15px;
+      color: #89949b;
+    }
+
+    .workflow-step.active {
+      color: var(--navy);
+      border-bottom-color: var(--champagne);
+    }
+
+    .workflow-step.complete {
+      color: var(--success);
+      border-bottom-color: var(--success);
+    }
+
+    .step-number {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .step-description {
+      font-size: 10px;
+      font-weight: 400;
+      color: #85919a;
+    }
+
+    /* ==========================================
+       Conversion workspace
+       ========================================== */
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 12px rgba(20, 36, 51, .025);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      padding-bottom: 19px;
+      margin-bottom: 23px;
+      border-bottom: 1px solid #e9ecea;
+    }
+
+    h2 {
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -.45px;
+      line-height: 1.4;
+    }
+
+    h3 {
+      font-size: 15px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .panel-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .section-index {
+      color: #ad9977;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      line-height: 1;
+      padding-top: 5px;
+    }
+
+    .drop-zone {
+      background: #fafbf9;
+      border: 1px dashed #a7b3bd;
+      padding: 36px 20px;
+      border-radius: 4px;
+      text-align: center;
+      transition: background .2s, border-color .2s;
+    }
+
+    .drop-zone:hover {
+      background: #f5f7f7;
+      border-color: #647e91;
+    }
+
+    .folder-icon {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: #4d6578;
+    }
+
+    .folder-icon svg {
+      width: 47px;
+      height: 47px;
+    }
+
+    .drop-title {
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .drop-description {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .file-summary {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    /* ==========================================
+       Buttons
+       ========================================== */
+
+    button,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 43px;
+      padding: 10px 19px;
+      border: 1px solid var(--navy-light);
+      border-radius: 3px;
+      background: var(--navy-light);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .2px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+
+    button svg,
+    .button svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    button:hover,
+    .button:hover {
+      background: #36546a;
+      border-color: #36546a;
+    }
+
+    button:disabled {
+      background: #e8ebed;
+      color: #87939c;
+      border-color: #e1e5e7;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background: transparent;
+      color: var(--navy);
+      border-color: #bac4cb;
+    }
+
+    .secondary-button:hover {
+      background: #edf1f2;
+      color: var(--navy);
+      border-color: #8294a0;
+    }
+
+    .text-button {
+      border: none;
+      background: transparent;
+      color: #617b8c;
+      padding: 7px 12px;
+      font-size: 12px;
+      min-height: 36px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-button:hover {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .centre-controls {
+      justify-content: center;
+    }
+
+    /* ==========================================
+       Status indicators
+       ========================================== */
+
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 15px;
+    }
+
+    .status.error {
+      color: var(--error);
+    }
+
+    .status.success {
+      color: var(--success);
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 5px;
+      margin-top: 20px;
+      accent-color: var(--champagne);
+      border: 0;
+    }
+
+    /* ==========================================
+       Acquisition review
+       ========================================== */
+
+    .series-row {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      padding: 25px 0;
+      border-bottom: 1px solid #e4e8e8;
+    }
+
+    .series-row:last-child {
+      border-bottom: none;
+    }
+
+    .series-title {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .series-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 10px 0 17px;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .series-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 14px;
+    }
+
+    .file-tag {
+      border: 1px solid #d9e0e3;
+      background: #f6f8f8;
+      padding: 3px 9px;
+      border-radius: 2px;
+      font-size: 10px;
+      color: #617584;
+      letter-spacing: .4px;
+    }
+
+    .muted {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      color: var(--navy);
+      font-weight: 500;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    input[type="text"],
+    select {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      background: #fbfcfc;
+      border: 1px solid #c8d0d5;
+      border-radius: 3px;
+      color: var(--navy);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0 8px 0 0;
+      accent-color: var(--navy-light);
+      vertical-align: middle;
+    }
+
+    fieldset {
+      padding: 0;
+      margin: 0;
+      border: none;
+      min-width: 0;
+    }
+
+    fieldset:disabled {
+      opacity: .6;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--champagne);
+      outline-offset: 3px;
+    }
+
+    .format-option {
+      max-width: 450px;
+      margin-bottom: 22px;
+    }
+
+    .export-settings {
+      padding: 20px;
+      background: #f8f9f8;
+      border: 1px solid #e1e5e3;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+
+    .download-link {
+      display: block;
+      background: #f4f7f7;
+      color: var(--navy);
+      padding: 13px 16px;
+      border: 1px solid #dde4e6;
+      border-left: 2px solid var(--champagne);
+      border-radius: 3px;
+      text-decoration: none;
+      margin-top: 8px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .download-link:hover {
+      background: #e9eff1;
+    }
+
+    /* ==========================================
+       Capability strip
+       ========================================== */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 30px 0 38px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #d4dad9;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .feature svg {
+      width: 23px;
+      height: 23px;
+      color: #99825d;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .feature span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 4px;
+    }
+
+    /* ==========================================
+       Scientific documentation
+       ========================================== */
+
+    .documentation {
+      margin-top: 30px;
+    }
+
+    .article-section {
+      padding: 28px 0;
+      border-bottom: 1px solid #d7dcda;
+    }
+
+    .article-section h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -.6px;
+      margin-bottom: 20px;
+    }
+
+    .article-section p {
+      color: #56646e;
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 960px;
+    }
+
+    .article-section .muted {
+      font-size: 12px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 22px 0;
+    }
+
+    .sequence-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .sequence-table th,
+    .sequence-table td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #dce1df;
+    }
+
+    .sequence-table th {
+      background: var(--navy);
+      color: #e0e7ec;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .sequence-table td:first-child {
+      color: var(--navy);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .sequence-table td:last-child {
+      color: #62717b;
+    }
+
+    .sequence-table tbody tr:hover {
+      background: #edeeea;
+    }
+
+    details {
+      padding: 17px 0;
+      border-bottom: 1px solid #dce0de;
+    }
+
+    details:last-child {
+      border-bottom: none;
+    }
+
+    summary {
+      position: relative;
+      list-style: none;
+      cursor: pointer;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+      padding-right: 30px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: -5px;
+      font-size: 23px;
+      font-weight: 300;
+      color: #9b8663;
+    }
+
+    details[open] summary::after {
+      content: "\2212";
+    }
+
+    details p {
+      margin-bottom: 0;
+      padding-right: 25px;
+    }
+
+    .research-notice {
+      border-left: 2px solid var(--champagne);
+      padding: 4px 18px;
+      margin: 25px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .citation {
+      font-size: 13px;
+      padding: 20px;
+      background: #eeefeb;
+      border-left: 2px solid var(--champagne);
+      margin: 20px 0;
+      color: #4e606d;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 30px;
+      padding-bottom: 10px;
+      color: #7e898f;
+      font-size: 10px;
+    }
+
+    .footer-brand {
+      color: var(--navy);
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* ==========================================
+       Responsive layouts
+       ========================================== */
+
+    @media (max-width: 1200px) {
+
+      :root {
+        --sidebar-width: 235px;
+      }
+
+      .sidebar {
+        padding: 30px 19px;
+      }
+
+      main {
+        padding: 28px 30px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr 180px;
+        padding: 35px 30px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+        letter-spacing: 4px;
+      }
+
+    }
+
+    @media (max-width: 900px) {
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        display: none;
+      }
+
+      .features {
+        gap: 12px;
+      }
+
+      .feature {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+
+      .app-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 21px 20px;
+      }
+
+      .brand {
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+      }
+
+      .brand-caption {
+        font-size: 8px;
+      }
+
+      .sidebar nav.primary-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .sidebar .secondary-navigation,
+      .sidebar .sidebar-heading,
+      .sidebar .sidebar-description,
+      .sidebar .sidebar-footer {
+        display: none;
+      }
+
+      .nav-link {
+        font-size: 11px;
+        min-height: 35px;
+        padding: 7px 10px;
+      }
+
+      main {
+        padding: 20px 16px;
+      }
+
+      .hero {
+        padding: 31px 23px;
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.6px;
+      }
+
+      .panel {
+        padding: 21px;
+      }
+
+      .workflow {
+        gap: 10px;
+        margin: 24px 0;
+      }
+
+      .workflow-step {
+        gap: 7px;
+      }
+
+      .step-number {
+        font-size: 23px;
+      }
+
+      .step-title {
+        font-size: 11px;
+      }
+
+      .step-description {
+        display: none;
+      }
+
+      .series-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .feature {
+        flex-direction: row;
+      }
+
+      .article-section h2 {
+        font-size: 25px;
+      }
+
+      .drop-zone {
+        padding: 28px 14px;
+      }
+
+      .panel-actions {
+        align-items: flex-start;
+      }
+
+      .hero-privacy {
+        font-size: 10px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
   </style>
+
 </head>
+
 <body>
 
 <div class="app-container">
-  <div class="sidebar">
-    <div id="status" class="status-bad">LOADING NIIVUE...</div>
 
-    <h3>MRI Viewer</h3>
-    <p><strong>Instructions:</strong></p>
-    <ol>
-      <li>Wait for the status above to turn GREEN.</li>
-      <li>Drag and drop your <code>.nii.gz</code> file onto the <strong>BLACK AREA</strong> on the right.</li>
-    </ol>
-    <p><em>If the screen goes white/blank when you drop, refresh and ensure you drop exactly on the black area.</em></p>
+  <!-- ========================================
+       NEUROPSIS SIDEBAR
+       ======================================== -->
 
-    <div style="margin-top:20px; border-top:1px solid #eee; padding-top:20px;">
-      <label><input type="checkbox" id="check3D" checked onchange="updateView()"> Enable 3D Render</label>
+  <aside class="sidebar">
+
+    <a class="brand" href="index.html">
+
+      <div class="brand-name">NEUROPSIS</div>
+
+      <span class="brand-caption">
+        Neuroscience &amp; Neuroimaging
+      </span>
+
+    </a>
+
+    <nav class="primary-navigation" aria-label="Main navigation">
+
+      <a class="nav-link" href="index.html">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+          <path d="M3 11L12 3L21 11V21H15V14H9V21H3Z"/>
+        </svg>
+
+        Home
+
+      </a>
+
+      <a class="nav-link" href="nifti_viewer.html">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 3V21M3 12H21"/>
+        </svg>
+
+        Interactive MRI Viewer
+
+      </a>
+
+      <a class="nav-link active"
+         href="dicom_converter.html"
+         aria-current="page">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+          <path d="M3 7H20M16 3L20 7L16 11"/>
+          <path d="M21 17H4M8 13L4 17L8 21"/>
+        </svg>
+
+        DICOM to NIfTI
+
+      </a>
+
+    </nav>
+
+    <div class="sidebar-heading">
+      Research tools
     </div>
 
-    <p style="margin-top:auto; font-size:0.8rem; color:#888;">Powered by NiiVue</p>
-  </div>
+    <nav class="secondary-navigation"
+         aria-label="Other research tools">
 
-  <div class="content">
-    <canvas id="gl"></canvas>
-  </div>
+      <a class="nav-link" href="SkullCortex_3D.html">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+          <path d="M12 2L21 7V17L12 22L3 17V7Z"/>
+          <path d="M3 7L12 12L21 7M12 12V22"/>
+        </svg>
+
+        3D Head / Cortex Visualiser
+
+      </a>
+
+      <a class="nav-link"
+         href="neuroanatomy_brain_dissection.html">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+          <path d="M3 4H10C11 4 12 5 12 6V21C12 19 10 19 8 19H3Z"/>
+          <path d="M21 4H14C13 4 12 5 12 6V21C12 19 14 19 16 19H21Z"/>
+        </svg>
+
+        Neuroanatomy &amp; Dissection
+
+      </a>
+
+      <a class="nav-link" href="phosphenogram_web_v2.html">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 5V19M5 12H19"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+
+        Phosphenogram
+
+      </a>
+
+    </nav>
+
+    <div class="sidebar-heading">
+      Conversion engine
+    </div>
+
+    <p class="sidebar-description">
+      Powered by dcm2niix and WebAssembly.
+      Imaging data are processed locally within
+      your browser.
+    </p>
+
+    <div class="sidebar-heading">
+      Documentation
+    </div>
+
+    <nav class="secondary-navigation">
+
+      <a class="nav-link" href="#supported-sequences">
+        Supported acquisitions
+      </a>
+
+      <a class="nav-link" href="#faq">
+        Frequently asked questions
+      </a>
+
+      <a class="nav-link" href="#references">
+        Scientific references
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <div class="signature">
+
+        Remy Cohan<br>
+
+        <small>
+          <a href="mailto:remycohan@neuropsis.org">
+            remycohan@neuropsis.org
+          </a>
+        </small>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ========================================
+       MAIN CONTENT
+       ======================================== -->
+
+  <main>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+
+      <a href="index.html">Neuropsis</a>
+
+      <span class="separator">/</span>
+
+      <a href="nifti_viewer.html">Neuroimaging tools</a>
+
+      <span class="separator">/</span>
+
+      <span>DICOM conversion</span>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <header class="hero">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          Neuroimaging Research Tools
+        </div>
+
+        <h1>
+          DICOM to NIfTI<br>
+          Converter.
+        </h1>
+
+        <p class="hero-description">
+          Free online MRI data conversion for neuroscience
+          and neuroimaging research. Convert DICOM acquisitions
+          to NIfTI directly in your browser using dcm2niix.
+        </p>
+
+        <div class="hero-privacy">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.5">
+            <path d="M12 2L21 6V12C21 17 17 21 12 22C7 21 3 17 3 12V6Z"/>
+            <path d="M8 12L11 15L16 9"/>
+          </svg>
+
+          Local processing. No imaging data uploads.
+
+        </div>
+
+      </div>
+
+      <!-- Decorative vector illustration.
+           This is a schematic, not a clinical MRI image. -->
+
+      <div class="hero-art" aria-hidden="true">
+
+        <svg viewBox="0 0 260 255"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <defs>
+
+            <g id="brainSlice">
+
+              <path
+                d="M0 -38
+                   C-18 -53 -43 -50 -58 -30
+                   C-76 -9 -71 21 -49 35
+                   C-30 49 -9 44 0 33
+                   C9 44 30 49 49 35
+                   C71 21 76 -9 58 -30
+                   C43 -50 18 -53 0 -38Z"
+                fill="#1b3041"
+                stroke="#9aaebd"
+                stroke-width="1.3"/>
+
+              <path
+                d="M0 -36V33
+                   M-10 -34
+                   Q-40 -43 -45 -20
+                   T-27 4
+                   T-40 28
+                   M10 -34
+                   Q40 -43 45 -20
+                   T27 4
+                   T40 28
+                   M-60 -7
+                   Q-33 -20 -18 -2
+                   T-8 22
+                   M60 -7
+                   Q33 -20 18 -2
+                   T8 22"
+                fill="none"
+                stroke="#617c8e"
+                stroke-width="1.3"/>
+
+              <path
+                d="M-13 -5
+                   Q-26 3 -12 14
+                   L-3 5
+                   M13 -5
+                   Q26 3 12 14
+                   L3 5"
+                fill="none"
+                stroke="#b5a07d"
+                stroke-width="1.5"/>
+
+            </g>
+
+          </defs>
+
+          <g opacity=".3"
+             stroke="#7b90a2"
+             stroke-width=".7"
+             stroke-dasharray="3 5">
+
+            <path d="M130 8V240"/>
+            <path d="M12 128H248"/>
+
+          </g>
+
+          <g transform="translate(130 42) scale(.75 .45)"
+             opacity=".55">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 66) scale(.87 .49)"
+             opacity=".65">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 90) scale(.98 .52)"
+             opacity=".75">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 114) scale(1.08 .56)"
+             opacity=".85">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 140) scale(1.08 .56)">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 166) scale(.99 .52)">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 190) scale(.87 .48)">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g transform="translate(130 213) scale(.72 .43)">
+            <use href="#brainSlice"/>
+          </g>
+
+          <g fill="#b5a07d" font-size="7"
+             font-family="Arial, sans-serif">
+
+            <text x="202" y="44">S</text>
+            <text x="202" y="218">I</text>
+            <text x="14" y="145">L</text>
+            <text x="241" y="145">R</text>
+
+          </g>
+
+          <g fill="none"
+             stroke="#b5a07d"
+             stroke-width=".8">
+
+            <path d="M195 40H217V223H195"/>
+            <path d="M212 65H217M212 90H217"/>
+            <path d="M212 115H217M212 140H217"/>
+            <path d="M212 165H217M212 190H217"/>
+
+          </g>
+
+        </svg>
+
+        <div class="hero-art-caption">
+          Volumetric MRI · Schematic
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Workflow navigation -->
+
+    <div class="workflow" aria-label="Conversion workflow">
+
+      <div class="workflow-step active" id="step1">
+
+        <span class="step-number">01</span>
+
+        <div>
+          <div class="step-title">Import</div>
+          <div class="step-description">DICOM acquisitions</div>
+        </div>
+
+      </div>
+
+      <div class="workflow-step" id="step2">
+
+        <span class="step-number">02</span>
+
+        <div>
+          <div class="step-title">Review</div>
+          <div class="step-description">Sequence classification</div>
+        </div>
+
+      </div>
+
+      <div class="workflow-step" id="step3">
+
+        <span class="step-number">03</span>
+
+        <div>
+          <div class="step-title">Export</div>
+          <div class="step-description">NIfTI and metadata</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <noscript>
+
+      <p>
+        JavaScript and WebAssembly must be enabled
+        to use this DICOM to NIfTI converter.
+      </p>
+
+    </noscript>
+
+    <!-- ========================================
+         STEP 01: IMPORT
+         ======================================== -->
+
+    <section class="panel" id="importPanel">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h2>Import DICOM acquisitions</h2>
+
+          <p>
+            Select a directory containing one or multiple
+            imaging acquisition series.
+          </p>
+
+        </div>
+
+        <span class="section-index">01</span>
+
+      </div>
+
+      <div class="drop-zone">
+
+        <div class="folder-icon">
+
+          <svg viewBox="0 0 48 48"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.4"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <path d="M5 13V8H19L25 14H43V39H5Z"/>
+            <path d="M5 19H43"/>
+            <path d="M24 25V33M20 29H28"/>
+
+          </svg>
+
+        </div>
+
+        <div class="drop-title">
+          Select DICOM directory
+        </div>
+
+        <div class="drop-description">
+          Nested directories, conventional DICOM and
+          enhanced multi-frame DICOM are supported
+          where compatible with dcm2niix.
+        </div>
+
+        <div class="controls centre-controls">
+
+          <button type="button" id="browseFolder">
+
+            Browse directory
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+              <path d="M4 12H20M14 6L20 12L14 18"/>
+            </svg>
+
+          </button>
+
+          <input type="file"
+                 id="folderInput"
+                 webkitdirectory
+                 multiple
+                 hidden>
+
+          <input type="file"
+                 id="fileInput"
+                 multiple
+                 hidden>
+
+        </div>
+
+        <button type="button"
+                class="text-button"
+                id="browseFiles">
+
+          Alternatively, select individual files
+
+        </button>
+
+      </div>
+
+      <div class="file-summary" id="fileInfo">
+        No DICOM files selected.
+      </div>
+
+      <div class="panel-actions">
+
+        <span class="muted">
+          Conversion engine: dcm2niix / WebAssembly
+        </span>
+
+        <div class="controls">
+
+          <button type="button"
+                  class="secondary-button"
+                  id="cancelButton"
+                  disabled>
+            Cancel
+          </button>
+
+          <button type="button"
+                  id="convertButton"
+                  disabled>
+
+            Convert acquisitions
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+              <path d="M4 12H20M14 6L20 12L14 18"/>
+            </svg>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <progress id="conversionProgress" hidden></progress>
+
+      <div class="status"
+           id="conversionStatus"
+           role="status"
+           aria-live="polite">
+      </div>
+
+    </section>
+
+    <!-- ========================================
+         STEP 02: REVIEW
+         ======================================== -->
+
+    <section class="panel" id="resultsPanel" hidden>
+
+      <div class="panel-header">
+
+        <div>
+
+          <h2>Review MRI acquisitions</h2>
+
+          <p>
+            Verify sequence classifications and customise
+            the output filenames before exporting.
+          </p>
+
+        </div>
+
+        <span class="section-index">02</span>
+
+      </div>
+
+      <div class="controls">
+
+        <button type="button"
+                id="selectAll"
+                class="secondary-button">
+
+          Select all
+
+        </button>
+
+        <button type="button"
+                id="deselectAll"
+                class="secondary-button">
+
+          Deselect all
+
+        </button>
+
+      </div>
+
+      <p class="muted">
+
+        MRI sequence classifications are suggestions based
+        on available metadata. Please verify each acquisition.
+
+      </p>
+
+      <div id="seriesContainer"></div>
+
+    </section>
+
+    <!-- ========================================
+         STEP 03: EXPORT
+         ======================================== -->
+
+    <section class="panel" id="exportPanel" hidden>
+
+      <div class="panel-header">
+
+        <div>
+
+          <h2>Export NIfTI files</h2>
+
+          <p>
+            Configure the output format and destination.
+          </p>
+
+        </div>
+
+        <span class="section-index">03</span>
+
+      </div>
+
+      <fieldset id="exportOptions">
+
+        <div class="export-settings">
+
+          <div class="format-option">
+
+            <label for="outputFormat">
+
+              Output image format
+
+            </label>
+
+            <select id="outputFormat">
+
+              <option value="gz">
+                Compressed NIfTI (.nii.gz)
+              </option>
+
+              <option value="nii">
+                Uncompressed NIfTI (.nii)
+              </option>
+
+            </select>
+
+          </div>
+
+          <label>
+
+            <input type="checkbox"
+                   id="includeJSON"
+                   checked>
+
+            Include JSON acquisition metadata
+
+          </label>
+
+          <p class="muted">
+
+            Available diffusion gradient files (.bval and
+            .bvec) are automatically exported alongside
+            their corresponding NIfTI image.
+
+          </p>
+
+          <p class="muted">
+
+            JSON sidecars may contain identifying information.
+            This converter does not guarantee anonymisation
+            of DICOM metadata or facial anatomy.
+
+          </p>
+
+        </div>
+
+        <div class="controls">
+
+          <button type="button" id="saveButton">
+
+            Choose folder and save
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+
+              <path d="M3 6H10L13 9H21V21H3Z"/>
+              <path d="M12 11V17M9 14L12 17L15 14"/>
+
+            </svg>
+
+          </button>
+
+          <button type="button"
+                  class="secondary-button"
+                  id="downloadButton">
+
+            Download selected files
+
+          </button>
+
+          <a class="button secondary-button"
+             href="nifti_viewer.html"
+             target="_blank"
+             rel="noopener">
+
+            Open MRI viewer
+
+          </a>
+
+        </div>
+
+      </fieldset>
+
+      <div id="exportStatus"
+           class="status"
+           role="status"
+           aria-live="polite">
+      </div>
+
+      <div id="downloadLinks"></div>
+
+    </section>
+
+    <!-- Capability strip -->
+
+    <div class="features">
+
+      <div class="feature">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.3"
+             aria-hidden="true">
+
+          <path d="M12 3L22 8L12 13L2 8Z"/>
+          <path d="M2 12L12 17L22 12"/>
+          <path d="M2 16L12 21L22 16"/>
+
+        </svg>
+
+        <div>
+          <strong>Multi-sequence MRI</strong>
+          <span>
+            T1, T2, T2*, DWI, fMRI and more.
+          </span>
+        </div>
+
+      </div>
+
+      <div class="feature">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.3"
+             aria-hidden="true">
+
+          <path d="M12 2L21 6V12C21 17 17 21 12 22C7 21 3 17 3 12V6Z"/>
+          <path d="M8 12L11 15L16 9"/>
+
+        </svg>
+
+        <div>
+          <strong>Local processing</strong>
+          <span>
+            Browser-based WebAssembly conversion.
+          </span>
+        </div>
+
+      </div>
+
+      <div class="feature">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.3"
+             aria-hidden="true">
+
+          <path d="M5 2H14L20 8V22H5Z"/>
+          <path d="M14 2V8H20"/>
+          <path d="M8 13H17M8 17H17"/>
+
+        </svg>
+
+        <div>
+          <strong>Research formats</strong>
+          <span>
+            NIfTI, JSON, b-values and b-vectors.
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================
+         INDEXABLE SCIENTIFIC DOCUMENTATION
+         ======================================== -->
+
+    <div class="documentation">
+
+      <article class="article-section">
+
+        <h2>Online DICOM to NIfTI Conversion</h2>
+
+        <p>
+
+          The Neuropsis DICOM to NIfTI converter is a free,
+          browser-based neuroimaging research tool for
+          converting Digital Imaging and Communications
+          in Medicine (DICOM) images into Neuroimaging
+          Informatics Technology Initiative (NIfTI) files.
+
+        </p>
+
+        <p>
+
+          The conversion engine uses dcm2niix compiled
+          to WebAssembly, enabling researchers to process
+          imaging acquisitions locally without transferring
+          their MRI files to a remote conversion server.
+
+        </p>
+
+        <p>
+
+          Both compressed NIfTI (.nii.gz) and uncompressed
+          NIfTI (.nii) output formats are available.
+          Converted images can be incorporated into
+          neuroimaging workflows using FSL, SPM, AFNI,
+          FreeSurfer, ANTs, SimNIBS, MRIcroGL, ITK-SNAP
+          and other NIfTI-compatible software.
+
+        </p>
+
+        <p>
+
+          For interactive visualisation of converted brain
+          images, visit the
+
+          <a href="nifti_viewer.html">
+            Neuropsis online NIfTI and MRI viewer
+          </a>,
+
+          which also provides access to a preloaded MNI152
+          reference brain.
+
+        </p>
+
+      </article>
+
+      <article class="article-section"
+               id="supported-sequences">
+
+        <h2>Supported MRI Acquisitions</h2>
+
+        <p>
+
+          The converter identifies common acquisition
+          types using available sequence descriptions,
+          protocol names and diffusion gradient metadata.
+          Suggested classifications can be manually edited.
+
+        </p>
+
+        <div class="table-wrapper">
+
+          <table class="sequence-table">
+
+            <thead>
+
+              <tr>
+
+                <th scope="col">
+                  MRI sequence
+                </th>
+
+                <th scope="col">
+                  Common acquisitions
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>T1-weighted</td>
+                <td>MPRAGE, MP2RAGE, BRAVO, T1w</td>
+              </tr>
+
+              <tr>
+                <td>T2-weighted</td>
+                <td>T2 TSE, FSE, SPACE, CUBE</td>
+              </tr>
+
+              <tr>
+                <td>T2*-weighted</td>
+                <td>T2* GRE, MEDIC, multi-echo gradient echo</td>
+              </tr>
+
+              <tr>
+                <td>FLAIR</td>
+                <td>Fluid-attenuated inversion recovery</td>
+              </tr>
+
+              <tr>
+                <td>DWI</td>
+                <td>Diffusion-weighted MRI</td>
+              </tr>
+
+              <tr>
+                <td>DTI</td>
+                <td>Diffusion tensor imaging acquisitions</td>
+              </tr>
+
+              <tr>
+                <td>Functional MRI</td>
+                <td>BOLD, resting-state and task-based fMRI</td>
+              </tr>
+
+              <tr>
+                <td>SWI</td>
+                <td>Susceptibility-weighted imaging</td>
+              </tr>
+
+              <tr>
+                <td>QSM</td>
+                <td>Existing quantitative susceptibility maps</td>
+              </tr>
+
+              <tr>
+                <td>ASL</td>
+                <td>Arterial spin labelling</td>
+              </tr>
+
+              <tr>
+                <td>Field maps</td>
+                <td>B0 field maps, magnitude and phase images</td>
+              </tr>
+
+              <tr>
+                <td>Proton density</td>
+                <td>PD-weighted imaging</td>
+              </tr>
+
+              <tr>
+                <td>Localiser</td>
+                <td>Scout and survey acquisitions</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="muted">
+
+          Conversion compatibility depends on the underlying
+          DICOM encoding and scanner metadata. Automatic
+          classification is heuristic. The converter does
+          not calculate quantitative susceptibility maps,
+          T2* relaxation maps or diffusion tensor metrics.
+
+        </p>
+
+      </article>
+
+      <!-- Frequently asked questions -->
+
+      <article class="article-section" id="faq">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+
+          <summary>
+            How do I convert DICOM to NIfTI online?
+          </summary>
+
+          <p>
+
+            Select a folder containing your DICOM acquisitions,
+            click Convert acquisitions, review the resulting
+            NIfTI images and choose the desired output format
+            and destination. Custom filenames can be assigned
+            to individual acquisitions.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Is the DICOM to NIfTI converter free?
+          </summary>
+
+          <p>
+
+            Yes. The Neuropsis converter is freely available
+            and requires no account or subscription.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Are my MRI images uploaded to a server?
+          </summary>
+
+          <p>
+
+            The application is designed to process DICOM
+            files locally using WebAssembly. The conversion
+            software itself is retrieved over the internet,
+            but the application does not intentionally
+            transmit imaging files to a server.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            What is the difference between DICOM and NIfTI?
+          </summary>
+
+          <p>
+
+            DICOM is a medical imaging standard that stores
+            image data together with patient, scanner and
+            acquisition information. NIfTI is a volumetric
+            image format commonly used for neuroimaging
+            research and computational analysis.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Can I convert an entire DICOM folder?
+          </summary>
+
+          <p>
+
+            Yes. The converter accepts directories containing
+            multiple acquisitions and nested subdirectories.
+            dcm2niix generates separate outputs where required
+            by the underlying acquisition properties.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Does the converter support T2* and multi-echo MRI?
+          </summary>
+
+          <p>
+
+            Yes, when supported by the dcm2niix conversion
+            engine. Different echoes may be exported as
+            separate NIfTI images. Echo times and echo numbers
+            can be reviewed when present in the JSON metadata.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Can I convert diffusion MRI, DWI and DTI?
+          </summary>
+
+          <p>
+
+            Supported diffusion MRI acquisitions can be
+            converted to NIfTI. Available b-value (.bval)
+            and b-vector (.bvec) files are exported using
+            the same filename as the corresponding NIfTI
+            image. Verify diffusion gradient orientation and
+            volume counts before subsequent analysis.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            What is the difference between NII and NII.GZ?
+          </summary>
+
+          <p>
+
+            Both contain NIfTI imaging data. NII.GZ applies
+            lossless gzip compression to reduce file size.
+            Uncompressed NII stores the NIfTI data without
+            gzip compression.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Can I choose the output filename and destination?
+          </summary>
+
+          <p>
+
+            Yes. Each converted acquisition can be assigned
+            a custom filename. Compatible desktop browsers
+            support direct destination directory selection.
+            Other browsers can download the individual files.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Are converted NIfTI files automatically anonymised?
+          </summary>
+
+          <p>
+
+            Conversion is not equivalent to complete
+            anonymisation. JSON metadata and structural MRI
+            facial anatomy may contain identifying information.
+            Appropriate de-identification procedures should
+            be applied before sharing research or clinical data.
+
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Can I view the converted NIfTI images online?
+          </summary>
+
+          <p>
+
+            Yes. Use the
+
+            <a href="nifti_viewer.html">
+              Neuropsis interactive MRI and NIfTI viewer
+            </a>
+
+            to visualise converted brain images directly
+            in your browser.
+
+          </p>
+
+        </details>
+
+      </article>
+
+      <!-- Scientific references -->
+
+      <article class="article-section" id="references">
+
+        <h2>Conversion Engine &amp; Scientific References</h2>
+
+        <p>
+
+          This application uses the open-source
+
+          <a href="https://github.com/rordenlab/dcm2niix"
+             target="_blank"
+             rel="noopener noreferrer">
+            dcm2niix
+          </a>
+
+          conversion engine and its
+
+          <a href="https://niivue.com/docs/plugins/dcm2niix/"
+             target="_blank"
+             rel="noopener noreferrer">
+            NiiVue WebAssembly implementation
+          </a>.
+
+        </p>
+
+        <div class="citation">
+
+          Li X, Morgan PS, Ashburner J, Smith J, Rorden C.
+          The first step for neuroimaging data analysis:
+          DICOM to NIfTI conversion.
+
+          <em>Journal of Neuroscience Methods.</em>
+
+          2016;264:47–56.
+
+          <br>
+
+          <a href="https://doi.org/10.1016/j.jneumeth.2016.03.001"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            doi:10.1016/j.jneumeth.2016.03.001
+
+          </a>
+
+        </div>
+
+        <div class="research-notice">
+
+          <strong>Research and educational use.</strong>
+
+          This application is not a validated medical device
+          and is not intended for clinical diagnosis.
+          Verify image orientation, affine transformations,
+          voxel dimensions, volume counts, diffusion gradients
+          and acquisition metadata before scientific analysis.
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <footer>
+
+      <div>
+
+        <div class="footer-brand">NEUROPSIS</div>
+
+        Developed by Remy Cohan
+
+      </div>
+
+      <div>
+        Neuroscience · Neuroimaging · Research Tools
+      </div>
+
+    </footer>
+
+  </main>
+
 </div>
 
-<script src="https://unpkg.com/@niivue/niivue@0.41.0/dist/niivue.umd.js"></script>
+<!-- ==========================================
+     CONVERSION ENGINE AND APPLICATION LOGIC
+     ========================================== -->
 
-<script>
-  const statusDiv = document.getElementById('status');
-  var nv; // Global variable for the viewer
+<script type="module">
 
-  // --- SAFEGUARD 1: Check if Library Loaded ---
-  if (typeof niivue === 'undefined') {
-    statusDiv.innerHTML = "❌ ERROR: NiiVue failed to load.<br>Check internet connection.";
-  } else {
-    initViewer();
+  // Browser-compatible dcm2niix module.
+  // For production use, pin and self-host a tested version.
+
+  const ENGINE_URL =
+    'https://cdn.jsdelivr.net/npm/@niivue/dcm2niix/+esm';
+
+  const $ = id => document.getElementById(id);
+
+  let inputFiles = [];
+  let acquisitions = [];
+  let downloadURLs = [];
+  let activeWorker = null;
+  let workerURL = null;
+  let busy = false;
+  let conversionToken = 0;
+
+  // ==========================================
+  // MRI sequence classification
+  // ==========================================
+
+  const sequenceTypes = [
+    'T1w',
+    'T2w',
+    'T2*w',
+    'FLAIR',
+    'DWI',
+    'DTI',
+    'fMRI',
+    'SWI',
+    'QSM',
+    'ASL',
+    'Field map',
+    'Proton density',
+    'Localiser',
+    'Other / unknown'
+  ];
+
+  const sequenceSuffixes = {
+    'T1w': 'T1w',
+    'T2w': 'T2w',
+    'T2*w': 'T2starw',
+    'FLAIR': 'FLAIR',
+    'DWI': 'dwi',
+    'DTI': 'dti',
+    'fMRI': 'bold',
+    'SWI': 'SWI',
+    'QSM': 'QSM',
+    'ASL': 'asl',
+    'Field map': 'fieldmap',
+    'Proton density': 'PDw',
+    'Localiser': 'localiser',
+    'Other / unknown': 'unknown'
+  };
+
+  function classifySequence(metadata, series) {
+
+    const description = [
+      metadata.SeriesDescription,
+      metadata.ProtocolName,
+      metadata.SequenceName,
+      metadata.PulseSequenceDetails
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .replace(/_/g, ' ');
+
+    if (/locali[sz]er|scout|survey/.test(description)) {
+      return 'Localiser';
+    }
+
+    if (/\bdti\b|diffusion tensor/.test(description)) {
+      return 'DTI';
+    }
+
+    if (
+      series.bval ||
+      series.bvec ||
+      /\bdwi\b|diffusion|\bdiff\b/.test(description)
+    ) {
+      return 'DWI';
+    }
+
+    if (/flair|dark.fluid/.test(description)) {
+      return 'FLAIR';
+    }
+
+    if (
+      /\bqsm\b|quantitative susceptibility/.test(description)
+    ) {
+      return 'QSM';
+    }
+
+    if (
+      /\bswi\b|susceptibility.weighted/.test(description)
+    ) {
+      return 'SWI';
+    }
+
+    if (
+      /\basl\b|\bpcasl\b|\bpasl\b|\bcasl\b|arterial.spin/.test(
+        description
+      )
+    ) {
+      return 'ASL';
+    }
+
+    if (
+      /field.?map|phasediff|phase.difference/.test(description)
+    ) {
+      return 'Field map';
+    }
+
+    if (
+      /\bbold\b|\bfmri\b|resting.state/.test(description)
+    ) {
+      return 'fMRI';
+    }
+
+    // Specific T2-star classification must occur before T2.
+
+    if (
+      /t2\s*(?:\*|star|[- ]?star)|\bmedic\b/.test(description)
+    ) {
+      return 'T2*w';
+    }
+
+    if (
+      /\bpdw?\b|proton.density/.test(description)
+    ) {
+      return 'Proton density';
+    }
+
+    if (
+      /mprage|mp2rage|bravo|\bt1w?\b|t1tfe/.test(description)
+    ) {
+      return 'T1w';
+    }
+
+    if (/\bt2w?\b/.test(description)) {
+      return 'T2w';
+    }
+
+    // GRE, FLASH, SPACE and CUBE alone are insufficient
+    // to establish the underlying image weighting.
+
+    return 'Other / unknown';
+
   }
 
-  function initViewer() {
-    try {
-      // Initialize NiiVue
-      nv = new niivue.Niivue({
-        dragAndDropEnabled: false, // We will handle drag/drop manually to prevent bugs
-        backColor: [0, 0, 0, 1],
-        show3Dcrosshair: true,
+  // ==========================================
+  // Workflow state
+  // ==========================================
+
+  function setWorkflow(stage) {
+
+    for (let i = 1; i <= 3; i++) {
+
+      const element = $('step' + i);
+
+      element.classList.remove('active', 'complete');
+
+      if (i < stage) {
+
+        element.classList.add('complete');
+
+      } else if (i === stage) {
+
+        element.classList.add('active');
+
+      }
+
+    }
+
+  }
+
+  function setStatus(id, message, type = '') {
+
+    const element = $(id);
+
+    element.textContent = message;
+    element.className = 'status';
+
+    if (type) {
+      element.classList.add(type);
+    }
+
+  }
+
+  function clearDownloadLinks() {
+
+    for (const url of downloadURLs) {
+      URL.revokeObjectURL(url);
+    }
+
+    downloadURLs = [];
+
+    $('downloadLinks').replaceChildren();
+
+  }
+
+  function updateControls() {
+
+    $('folderInput').disabled = busy;
+    $('fileInput').disabled = busy;
+    $('browseFolder').disabled = busy;
+    $('browseFiles').disabled = busy;
+
+    $('convertButton').disabled =
+      busy || !inputFiles.length;
+
+    $('cancelButton').disabled =
+      !activeWorker;
+
+    $('exportOptions').disabled = busy;
+
+    $('selectAll').disabled = busy;
+    $('deselectAll').disabled = busy;
+
+    acquisitions.forEach(acquisition => {
+
+      if (acquisition.checkbox) {
+        acquisition.checkbox.disabled = busy;
+      }
+
+      if (acquisition.filename) {
+        acquisition.filename.disabled = busy;
+      }
+
+      if (acquisition.typeSelect) {
+        acquisition.typeSelect.disabled = busy;
+      }
+
+    });
+
+    $('saveButton').disabled =
+      busy || !window.showDirectoryPicker;
+
+  }
+
+  // ==========================================
+  // Input file selection
+  // ==========================================
+
+  $('browseFolder').addEventListener('click', () => {
+
+    $('folderInput').click();
+
+  });
+
+  $('browseFiles').addEventListener('click', () => {
+
+    $('fileInput').click();
+
+  });
+
+  function selectFiles(event) {
+
+    if (busy) return;
+
+    inputFiles = Array.from(event.target.files || [])
+      .filter(file => {
+
+        const filename = file.name.toLowerCase();
+
+        return (
+          file.size > 0 &&
+          !filename.startsWith('.') &&
+          filename !== 'dicomdir' &&
+          filename !== 'thumbs.db'
+        );
+
       });
 
-      nv.attachTo('gl');
-      
-      // Set default view to 4-pane
-      nv.setSliceType(nv.sliceTypeMultiplanar);
+    acquisitions = [];
 
-      // Try to load default image (optional, might fail locally)
-      // nv.loadVolumes([{ url: "images/mni152.nii.gz" }]);
+    clearDownloadLinks();
 
-      statusDiv.className = "status-good";
-      statusDiv.innerHTML = "✅ SYSTEM READY<br>Drop file on Black Area";
+    $('seriesContainer').replaceChildren();
 
-    } catch (e) {
-      statusDiv.className = "status-bad";
-      statusDiv.innerHTML = "❌ Error initializing: " + e.message;
-    }
+    $('resultsPanel').hidden = true;
+    $('exportPanel').hidden = true;
+
+    setWorkflow(1);
+
+    const totalBytes = inputFiles.reduce(
+      (total, file) => total + file.size,
+      0
+    );
+
+    const sizeMB = (totalBytes / 1048576).toFixed(1);
+
+    $('fileInfo').textContent = inputFiles.length
+      ? `${inputFiles.length.toLocaleString()} files selected · ${sizeMB} MB`
+      : 'No DICOM files selected.';
+
+    setStatus('conversionStatus', '');
+    setStatus('exportStatus', '');
+
+    updateControls();
+
+    event.target.value = '';
+
   }
 
-  // --- SAFEGUARD 2: Global Drag/Drop Handler ---
-  // This stops the "Blank Chrome Window" issue by killing the browser's default reaction
-  
-  window.addEventListener("dragover", function(e) {
-    e.preventDefault(); // Stop browser from previewing the file
-    e.stopPropagation();
-  }, false);
+  $('folderInput').addEventListener('change', selectFiles);
+  $('fileInput').addEventListener('change', selectFiles);
 
-  window.addEventListener("drop", function(e) {
-    e.preventDefault(); // Stop browser from downloading the file
-    e.stopPropagation();
+  // ==========================================
+  // Web Worker
+  // ==========================================
 
-    // Get the file
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const file = e.dataTransfer.files[0];
-      
-      // Pass it to NiiVue manually
-      // We wrap it in an array because that's what loadFromFile expects
-      if (nv) {
-        nv.loadVolumes([{ file: file }]);
-        statusDiv.innerHTML = "✅ Loading file: " + file.name;
+  function createConversionWorker() {
+
+    const source = `
+
+      self.onmessage = async function(event) {
+
+        try {
+
+          const library = await import(
+            ${JSON.stringify(ENGINE_URL)}
+          );
+
+          if (typeof library.convert !== 'function') {
+
+            throw new Error(
+              'The dcm2niix conversion API is unavailable.'
+            );
+
+          }
+
+          const files = event.data.files.map(item => {
+
+            const file = item.file;
+
+            const relativePath =
+              item.path || 'dicom/' + file.name;
+
+            Object.defineProperty(
+              file,
+              '_webkitRelativePath',
+              {
+                value: relativePath,
+                configurable: true
+              }
+            );
+
+            return file;
+
+          });
+
+          const result = await library.convert(files);
+
+          const series = (result.series || []).map(item => ({
+
+            image: item.image,
+            json: item.json,
+            bval: item.bval,
+            bvec: item.bvec
+
+          }));
+
+          self.postMessage({
+
+            success: true,
+            result: {
+              series: series,
+              exitCode: result.exitCode
+            }
+
+          });
+
+        } catch (error) {
+
+          self.postMessage({
+
+            success: false,
+            error: error.message || String(error)
+
+          });
+
+        }
+
+      };
+
+    `;
+
+    const blob = new Blob(
+      [source],
+      { type: 'text/javascript' }
+    );
+
+    workerURL = URL.createObjectURL(blob);
+
+    return new Worker(
+      workerURL,
+      { type: 'module' }
+    );
+
+  }
+
+  function destroyWorker() {
+
+    if (activeWorker) {
+
+      activeWorker.terminate();
+      activeWorker = null;
+
+    }
+
+    if (workerURL) {
+
+      URL.revokeObjectURL(workerURL);
+      workerURL = null;
+
+    }
+
+  }
+
+  // ==========================================
+  // Read metadata
+  // ==========================================
+
+  async function readMetadata(value) {
+
+    if (!value) return {};
+
+    try {
+
+      let parsed;
+
+      if (value instanceof Blob) {
+
+        parsed = JSON.parse(await value.text());
+
+      } else if (typeof value === 'string') {
+
+        parsed = JSON.parse(value);
+
+      } else if (
+        value instanceof ArrayBuffer ||
+        ArrayBuffer.isView(value)
+      ) {
+
+        parsed = JSON.parse(
+          new TextDecoder().decode(value)
+        );
+
+      } else if (typeof value === 'object') {
+
+        parsed = value;
+
       }
-    }
-  }, false);
 
-  // View Toggle
-  function updateView() {
-    if(!nv) return;
-    if (document.getElementById('check3D').checked) {
-      nv.setSliceType(nv.sliceTypeMultiplanar);
-    } else {
-      nv.setSliceType(nv.sliceTypeAxial);
+      return parsed && typeof parsed === 'object'
+        ? parsed
+        : {};
+
+    } catch {
+
+      return {};
+
     }
+
   }
+
+  // ==========================================
+  // Validate basic NIfTI file signature
+  // ==========================================
+
+  async function normaliseImage(value) {
+
+    if (value instanceof Blob) {
+      return value;
+    }
+
+    if (
+      value instanceof ArrayBuffer ||
+      ArrayBuffer.isView(value)
+    ) {
+
+      return new Blob(
+        [value],
+        { type: 'application/octet-stream' }
+      );
+
+    }
+
+    throw new Error(
+      'Unexpected NIfTI output from the conversion engine.'
+    );
+
+  }
+
+  // ==========================================
+  // Start conversion
+  // ==========================================
+
+  $('convertButton').addEventListener('click', () => {
+
+    if (busy || !inputFiles.length) return;
+
+    const token = ++conversionToken;
+
+    acquisitions = [];
+
+    clearDownloadLinks();
+
+    $('seriesContainer').replaceChildren();
+    $('resultsPanel').hidden = true;
+    $('exportPanel').hidden = true;
+
+    setWorkflow(1);
+
+    busy = true;
+
+    $('conversionProgress').hidden = false;
+
+    setStatus(
+      'conversionStatus',
+      'Loading dcm2niix and converting DICOM acquisitions locally. Large diffusion and functional MRI datasets may require substantial browser memory.'
+    );
+
+    try {
+
+      activeWorker = createConversionWorker();
+
+      updateControls();
+
+      activeWorker.onmessage = async event => {
+
+        if (token !== conversionToken) return;
+
+        if (!event.data.success) {
+
+          finishError(event.data.error);
+          return;
+
+        }
+
+        try {
+
+          const result = event.data.result;
+
+          destroyWorker();
+
+          updateControls();
+
+          for (const series of result.series || []) {
+
+            if (token !== conversionToken) return;
+
+            series.image = await normaliseImage(series.image);
+
+            const metadata = await readMetadata(series.json);
+
+            const type = classifySequence(metadata, series);
+
+            acquisitions.push({
+
+              series: series,
+              metadata: metadata,
+              type: type
+
+            });
+
+          }
+
+          if (token !== conversionToken) return;
+
+          renderAcquisitions();
+
+          if (acquisitions.length) {
+
+            let message =
+              `${acquisitions.length} NIfTI output(s) generated. ` +
+              'Review the acquisition classifications before exporting.';
+
+            let statusType = 'success';
+
+            if (
+              result.exitCode !== undefined &&
+              result.exitCode !== 0
+            ) {
+
+              message +=
+                '\nWarning: dcm2niix returned exit code ' +
+                result.exitCode +
+                '. Some outputs may be incomplete.';
+
+              statusType = 'error';
+
+            }
+
+            setStatus(
+              'conversionStatus',
+              message,
+              statusType
+            );
+
+            setWorkflow(2);
+
+          } else {
+
+            setStatus(
+              'conversionStatus',
+              'No NIfTI images were generated. Verify the selected DICOM files and their compatibility with dcm2niix.',
+              'error'
+            );
+
+          }
+
+          busy = false;
+
+          $('conversionProgress').hidden = true;
+
+          updateControls();
+
+        } catch (error) {
+
+          finishError(error.message);
+
+        }
+
+      };
+
+      activeWorker.onerror = event => {
+
+        finishError(
+          event.message ||
+          'The WebAssembly conversion engine could not start.'
+        );
+
+      };
+
+      activeWorker.postMessage({
+
+        files: inputFiles.map(file => ({
+
+          file: file,
+          path: file.webkitRelativePath || ''
+
+        }))
+
+      });
+
+    } catch (error) {
+
+      finishError(error.message);
+
+    }
+
+  });
+
+  // ==========================================
+  // Error handling and cancellation
+  // ==========================================
+
+  function finishError(message) {
+
+    conversionToken++;
+
+    destroyWorker();
+
+    busy = false;
+
+    $('conversionProgress').hidden = true;
+
+    setStatus(
+      'conversionStatus',
+      'Conversion stopped: ' + message,
+      'error'
+    );
+
+    updateControls();
+
+  }
+
+  $('cancelButton').addEventListener('click', () => {
+
+    finishError('Conversion cancelled by user.');
+
+  });
+
+  // ==========================================
+  // Render MRI acquisition results
+  // ==========================================
+
+  function renderAcquisitions() {
+
+    const container = $('seriesContainer');
+
+    container.replaceChildren();
+
+    acquisitions.forEach((acquisition, index) => {
+
+      const row = document.createElement('div');
+
+      row.className = 'series-row';
+
+      const left = document.createElement('div');
+      const right = document.createElement('div');
+
+      const selectionLabel =
+        document.createElement('label');
+
+      selectionLabel.className = 'series-title';
+
+      const checkbox = document.createElement('input');
+
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+
+      selectionLabel.append(
+
+        checkbox,
+
+        document.createTextNode(
+          `Acquisition ${String(index + 1).padStart(2, '0')}`
+        )
+
+      );
+
+      left.append(selectionLabel);
+
+      const metadataText = document.createElement('div');
+
+      metadataText.className = 'series-meta';
+
+      const m = acquisition.metadata;
+      const s = acquisition.series;
+
+      const parts = [
+
+        m.SeriesDescription ||
+        m.ProtocolName ||
+        'No sequence description available'
+
+      ];
+
+      if (m.SeriesNumber != null) {
+
+        parts.push(
+          `Series: ${m.SeriesNumber}`
+        );
+
+      }
+
+      if (
+        m.RepetitionTime != null &&
+        Number.isFinite(Number(m.RepetitionTime))
+      ) {
+
+        parts.push(
+          `TR: ${Number(m.RepetitionTime).toFixed(3)} s`
+        );
+
+      }
+
+      if (
+        m.EchoTime != null &&
+        Number.isFinite(Number(m.EchoTime))
+      ) {
+
+        parts.push(
+          `TE: ${(Number(m.EchoTime) * 1000).toFixed(2)} ms`
+        );
+
+      }
+
+      if (m.InversionTime != null) {
+
+        parts.push(
+          `TI: ${m.InversionTime} s`
+        );
+
+      }
+
+      if (m.FlipAngle != null) {
+
+        parts.push(
+          `Flip angle: ${m.FlipAngle}°`
+        );
+
+      }
+
+      if (m.MagneticFieldStrength != null) {
+
+        parts.push(
+          `${m.MagneticFieldStrength} T`
+        );
+
+      }
+
+      if (m.EchoNumber != null) {
+
+        parts.push(
+          `Echo: ${m.EchoNumber}`
+        );
+
+      }
+
+      if (m.Manufacturer) {
+
+        parts.push(m.Manufacturer);
+
+      }
+
+      parts.push(
+        `${(s.image.size / 1048576).toFixed(1)} MB`
+      );
+
+      metadataText.textContent = parts.join(' · ');
+
+      left.append(metadataText);
+
+      // Editable sequence classification
+
+      const typeLabel = document.createElement('label');
+
+      typeLabel.textContent = 'MRI sequence classification';
+
+      const typeSelect = document.createElement('select');
+
+      for (const type of sequenceTypes) {
+
+        typeSelect.add(new Option(type, type));
+
+      }
+
+      typeSelect.value = acquisition.type;
+
+      typeLabel.append(typeSelect);
+      left.append(typeLabel);
+
+      // Editable output filename
+
+      const filenameLabel = document.createElement('label');
+
+      filenameLabel.textContent =
+        'Output filename (without extension)';
+
+      const filename = document.createElement('input');
+
+      filename.type = 'text';
+      filename.autocomplete = 'off';
+      filename.spellcheck = false;
+
+      const seriesNumber =
+        String(index + 1).padStart(3, '0');
+
+      function suggestedName() {
+
+        const suffix =
+          sequenceSuffixes[acquisition.type] || 'unknown';
+
+        let name = `series-${seriesNumber}_${suffix}`;
+
+        if (
+          m.EchoNumber != null &&
+          /^\d+$/.test(String(m.EchoNumber))
+        ) {
+
+          name += `_echo-${m.EchoNumber}`;
+
+        }
+
+        return name;
+
+      }
+
+      filename.value = suggestedName();
+
+      filenameLabel.append(filename);
+      right.append(filenameLabel);
+
+      typeSelect.addEventListener('change', () => {
+
+        const previousSuggestion = suggestedName();
+
+        acquisition.type = typeSelect.value;
+
+        if (filename.value === previousSuggestion) {
+
+          filename.value = suggestedName();
+
+        }
+
+      });
+
+      // Display available output files
+
+      const availableFiles = document.createElement('div');
+
+      availableFiles.className = 'series-files';
+
+      const fileTypes = ['NIfTI'];
+
+      if (s.json) fileTypes.push('JSON');
+      if (s.bval) fileTypes.push('BVAL');
+      if (s.bvec) fileTypes.push('BVEC');
+
+      fileTypes.forEach(type => {
+
+        const tag = document.createElement('span');
+
+        tag.className = 'file-tag';
+        tag.textContent = type;
+
+        availableFiles.append(tag);
+
+      });
+
+      right.append(availableFiles);
+
+      row.append(left, right);
+
+      container.append(row);
+
+      acquisition.checkbox = checkbox;
+      acquisition.filename = filename;
+      acquisition.typeSelect = typeSelect;
+
+    });
+
+    $('resultsPanel').hidden = !acquisitions.length;
+    $('exportPanel').hidden = !acquisitions.length;
+
+  }
+
+  // ==========================================
+  // Acquisition selection
+  // ==========================================
+
+  $('selectAll').addEventListener('click', () => {
+
+    acquisitions.forEach(acquisition => {
+
+      acquisition.checkbox.checked = true;
+
+    });
+
+  });
+
+  $('deselectAll').addEventListener('click', () => {
+
+    acquisitions.forEach(acquisition => {
+
+      acquisition.checkbox.checked = false;
+
+    });
+
+  });
+
+  // ==========================================
+  // Prepare sidecar files
+  // ==========================================
+
+  function sidecarToBlob(value) {
+
+    if (value == null) return null;
+
+    if (value instanceof Blob) {
+
+      return value;
+
+    }
+
+    if (typeof value === 'string') {
+
+      return new Blob(
+        [value],
+        { type: 'text/plain' }
+      );
+
+    }
+
+    if (
+      value instanceof ArrayBuffer ||
+      ArrayBuffer.isView(value)
+    ) {
+
+      return new Blob([value]);
+
+    }
+
+    if (typeof value === 'object') {
+
+      return new Blob(
+        [JSON.stringify(value, null, 2)],
+        { type: 'application/json' }
+      );
+
+    }
+
+    return null;
+
+  }
+
+  // ==========================================
+  // NIfTI compression
+  // ==========================================
+
+  async function changeImageFormat(blob, compressed) {
+
+    const header = new Uint8Array(
+      await blob.slice(0, 2).arrayBuffer()
+    );
+
+    const isGzip =
+      header[0] === 31 &&
+      header[1] === 139;
+
+    if (isGzip === compressed) {
+
+      return blob;
+
+    }
+
+    const Stream = compressed
+
+      ? globalThis.CompressionStream
+
+      : globalThis.DecompressionStream;
+
+    if (!Stream) {
+
+      throw new Error(
+        'This browser does not support changing gzip compression. Try a current version of Chrome or Edge.'
+      );
+
+    }
+
+    return new Response(
+
+      blob.stream().pipeThrough(
+        new Stream('gzip')
+      )
+
+    ).blob();
+
+  }
+
+  // ==========================================
+  // Prepare export plan
+  // ==========================================
+
+  function prepareExportPlan() {
+
+    const jobs = [];
+
+    const names = new Set();
+
+    const compressed =
+      $('outputFormat').value === 'gz';
+
+    for (const acquisition of acquisitions) {
+
+      if (!acquisition.checkbox.checked) {
+
+        continue;
+
+      }
+
+      const filename = acquisition.filename.value
+        .trim()
+        .replace(/\.nii(?:\.gz)?$/i, '');
+
+      if (
+
+        !/^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(filename) ||
+
+        filename.endsWith('.') ||
+
+        /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(
+          filename
+        )
+
+      ) {
+
+        throw new Error(
+
+          'Invalid filename: ' + filename +
+          '. Use letters, numbers, underscores, dots or hyphens.'
+
+        );
+
+      }
+
+      const series = acquisition.series;
+
+      function addFile(extension, blob, isImage = false) {
+
+        if (!blob) return;
+
+        const name = filename + extension;
+
+        const key = name.toLowerCase();
+
+        if (names.has(key)) {
+
+          throw new Error(
+            'Duplicate output filename: ' + name
+          );
+
+        }
+
+        names.add(key);
+
+        jobs.push({
+
+          name: name,
+          blob: blob,
+          isImage: isImage,
+          compressed: compressed
+
+        });
+
+      }
+
+      addFile(
+
+        compressed ? '.nii.gz' : '.nii',
+
+        series.image,
+
+        true
+
+      );
+
+      if ($('includeJSON').checked) {
+
+        addFile(
+          '.json',
+          sidecarToBlob(series.json)
+        );
+
+      }
+
+      addFile(
+        '.bval',
+        sidecarToBlob(series.bval)
+      );
+
+      addFile(
+        '.bvec',
+        sidecarToBlob(series.bvec)
+      );
+
+    }
+
+    if (!jobs.length) {
+
+      throw new Error(
+        'Please select at least one acquisition.'
+      );
+
+    }
+
+    return jobs;
+
+  }
+
+  // ==========================================
+  // Export files
+  // ==========================================
+
+  async function exportFiles(saveToFolder) {
+
+    if (busy) return;
+
+    clearDownloadLinks();
+
+    let written = 0;
+
+    busy = true;
+
+    updateControls();
+
+    try {
+
+      const jobs = prepareExportPlan();
+
+      let directory = null;
+
+      if (saveToFolder) {
+
+        if (!window.showDirectoryPicker) {
+
+          throw new Error(
+            'Direct folder selection is unavailable in this browser. Use Download selected files instead.'
+          );
+
+        }
+
+        directory = await window.showDirectoryPicker({
+
+          mode: 'readwrite'
+
+        });
+
+        const existingNames = new Set();
+
+        for await (const name of directory.keys()) {
+
+          existingNames.add(name.toLowerCase());
+
+        }
+
+        // Prevent accidental replacement of existing files.
+
+        for (const job of jobs) {
+
+          if (existingNames.has(job.name.toLowerCase())) {
+
+            throw new Error(
+
+              'The destination already contains ' +
+              job.name +
+              '. Choose another folder or rename the output.'
+
+            );
+
+          }
+
+        }
+
+      }
+
+      setWorkflow(3);
+
+      setStatus(
+        'exportStatus',
+        'Preparing selected NIfTI files...'
+      );
+
+      for (const job of jobs) {
+
+        const blob = job.isImage
+
+          ? await changeImageFormat(
+              job.blob,
+              job.compressed
+            )
+
+          : job.blob;
+
+        if (directory) {
+
+          const handle = await directory.getFileHandle(
+
+            job.name,
+
+            { create: true }
+
+          );
+
+          const writable = await handle.createWritable();
+
+          try {
+
+            await writable.write(blob);
+
+            await writable.close();
+
+          } catch (error) {
+
+            await writable.abort().catch(() => {});
+
+            throw error;
+
+          }
+
+          written++;
+
+        } else {
+
+          const url = URL.createObjectURL(blob);
+
+          downloadURLs.push(url);
+
+          const link = document.createElement('a');
+
+          link.href = url;
+
+          link.download = job.name;
+
+          link.className = 'download-link';
+
+          link.textContent =
+
+            'Download ' + job.name +
+
+            ` (${(blob.size / 1048576).toFixed(2)} MB)`;
+
+          $('downloadLinks').append(link);
+
+        }
+
+        setStatus(
+
+          'exportStatus',
+
+          directory
+
+            ? `Saved ${written} of ${jobs.length} files.`
+
+            : `Prepared ${downloadURLs.length} of ${jobs.length} files.`
+
+        );
+
+      }
+
+      setStatus(
+
+        'exportStatus',
+
+        directory
+
+          ? `Successfully saved ${written} files to the selected directory.`
+
+          : 'Your files are ready. Select the download links below.',
+
+        'success'
+
+      );
+
+    } catch (error) {
+
+      setWorkflow(2);
+
+      setStatus(
+
+        'exportStatus',
+
+        error.name === 'AbortError'
+
+          ? 'Folder selection cancelled.'
+
+          : error.message +
+
+            (written
+              ? ` ${written} files were already saved.`
+              : ''),
+
+        error.name === 'AbortError' ? '' : 'error'
+
+      );
+
+    } finally {
+
+      busy = false;
+
+      updateControls();
+
+    }
+
+  }
+
+  $('saveButton').addEventListener('click', () => {
+
+    exportFiles(true);
+
+  });
+
+  $('downloadButton').addEventListener('click', () => {
+
+    exportFiles(false);
+
+  });
+
+  // ==========================================
+  // Browser compatibility
+  // ==========================================
+
+  if (!window.showDirectoryPicker) {
+
+    $('saveButton').disabled = true;
+
+    $('saveButton').title =
+      'Direct directory saving requires a compatible browser such as desktop Chrome or Edge.';
+
+  }
+
+  // ==========================================
+  // Release temporary browser resources
+  // ==========================================
+
+  window.addEventListener('pagehide', event => {
+
+    if (!event.persisted) {
+
+      destroyWorker();
+
+      clearDownloadLinks();
+
+    }
+
+  });
+
+  updateControls();
+
 </script>
 
 </body>
