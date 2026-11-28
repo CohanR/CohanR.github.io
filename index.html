@@ -3,439 +3,1215 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Rémy Cohan - Researcher; Neuroplasticity, Neuroimaging and Neuromodulation in health and disease; EEG, fMRI, TMS. MD, M.D., PhD, Ph.D..">
 
-    <!-- Canonical; Ima add some zaz -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- ================= SEO ================= -->
+
+    <title>Remy Cohan | Neuroimaging &amp; Neuromodulation</title>
+
+    <meta name="description"
+          content="Rémy Cohan is a neuroscientist studying neuroplasticity, neuroimaging and neuromodulation in health and disease using TMS, EEG, fMRI and MR spectroscopy. MD, M.D., PhD, Ph.D.">
+
+    <meta name="author" content="Remy Cohan">
+
+    <meta name="keywords"
+          content="Remy Cohan, Rémy Cohan, Neuroscience, Neuroplasticity, Neuroimaging, Neuromodulation, Clinical Neuroscience, Computational Neuroscience, Systems Neuroscience, Neuroradiology, Neuro-ophthalmology, Neurorehabilitation, MRI, fMRI, MRS, EEG, TMS, rTMS, Theta Burst Stimulation, Brain Stimulation, MD, PhD, Neuropsis">
+
+    <meta name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <meta name="theme-color" content="#15232f">
+
+    <!-- Canonical -->
+
     <link rel="canonical" href="https://neuropsis.org/">
 
-    <!-- Open graph; adding it here for now I might change my mind with the tags but I'd have to check my search console first -->
-    <title>Remy Cohan | Neuroimaging & Neuromodulation </title>
-    <meta name="description"
-          content="Remy Cohan is a neuroscientist studying neuroplasticity and neuromodulation using neuroimaging and techniques such as TMS, EEG, fMRI, and MR spectroscopy in health and disease.MD, PhD.">
-    <meta property="og:image" content="https://neuropsis.org/images/RC_profile.png">
-    <meta property="og:url" content="https://neuropsis.org/">
+    <!-- ================= OPEN GRAPH ================= -->
+
+    <meta property="og:title"
+          content="Remy Cohan | Neuroimaging &amp; Neuromodulation">
+
+    <meta property="og:description"
+          content="Neuroscience research investigating neuroplasticity, neuroimaging and neuromodulation in health and disease.">
+
+    <meta property="og:image"
+          content="https://neuropsis.org/images/RC_profile.png">
+
+    <meta property="og:url"
+          content="https://neuropsis.org/">
+
     <meta property="og:type" content="website">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Remy Cohan | Neuroscience Research">
-    <meta name="twitter:description" content="Neuroplasticity, neuromodulation, and neuroimaging research by Rémy Cohan.">
-    <meta name="twitter:image" content="https://neuropsis.org/images/RC_profile.png">
+    <meta property="og:site_name" content="Neuropsis">
 
+    <!-- ================= TWITTER ================= -->
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&display=swap" rel="stylesheet">
+    <meta name="twitter:card"
+          content="summary_large_image">
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <meta name="twitter:title"
+          content="Remy Cohan | Neuroscience Research">
+
+    <meta name="twitter:description"
+          content="Neuroplasticity, neuromodulation, and neuroimaging research by Rémy Cohan.">
+
+    <meta name="twitter:image"
+          content="https://neuropsis.org/images/RC_profile.png">
+
+    <!-- ================= FONTS ================= -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <!-- ================= ICONS ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
     <style>
-        body {
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            color: #2f2f2f;
-            background: #eef2f7;
-            line-height: 1.65;
+
+        /* ==================================================
+           COLOUR PALETTE
+           Deep navy, champagne and ivory.
+           ================================================== */
+
+        :root {
+
+            --page-background: #15232f;
+
+            --nav-background: #101b25;
+
+            --nav-active: #263746;
+
+            --nav-hover: #223240;
+
+            --champagne: #b49b77;
+
+            --champagne-light: #d8c4a7;
+
+            --paper: #f5f4f0;
+
+            --text: #2f2f2f;
+
+            --heading: #15232f;
+
+            --link: #354958;
+
+            --link-hover: #806849;
+
         }
 
-        /* ================= HEADER; as one does! ================= */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family: 'Inter', Arial, sans-serif;
+
+            margin: 0;
+
+            color: var(--text);
+
+            background: var(--page-background);
+
+            font-size: 0.95rem;
+
+            line-height: 1.75;
+
+            -webkit-font-smoothing: antialiased;
+
+            -moz-osx-font-smoothing: grayscale;
+
+        }
+
+        /* ==================================================
+           HEADER; as one does!
+           Original animated neuronal GIF retained.
+           ================================================== */
 
         header {
-            background: url('images/neuron.gif') no-repeat center center;
+
+            background: url('images/neuron.gif')
+                        no-repeat center center;
+
             background-size: cover;
+
+            background-color: var(--page-background);
+
             text-align: center;
+
             padding: 5rem 1rem;
+
             position: relative;
-            font-family: 'Raleway', sans-serif;
+
+            font-family: 'Libre Baskerville', Georgia, serif;
+
+            isolation: isolate;
+
         }
 
         header::before {
+
             content: "";
+
             position: absolute;
+
             inset: 0;
+
             background: rgba(0, 0, 0, 0.45);
+
             z-index: 0;
+
         }
 
         header h1 {
+
             position: relative;
+
             z-index: 1;
-            color: white;
+
+            color: #ffffff;
+
             font-size: 3rem;
+
+            font-weight: 400;
+
             margin: 0;
-            letter-spacing: 0.05em;
+
+            letter-spacing: 0.035em;
+
+            line-height: 1.5;
+
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+
         }
 
-        /* ================= NAV [previous colour code: 3a4750 ================= */
+        /* ==================================================
+           NAVIGATION
+           Midnight navy with restrained champagne accents.
+           ================================================== */
 
         nav {
+
             display: flex;
+
             justify-content: center;
+
             flex-wrap: wrap;
+
             gap: 16px;
-            padding: 18px 0;
-            background-color: #202a31;
+
+            padding: 18px 16px;
+
+            background-color: var(--nav-background);
+
+            border-top: 1px solid rgba(180, 155, 119, 0.20);
+
+            border-bottom: 1px solid rgba(180, 155, 119, 0.30);
+
         }
 
         nav a {
-            color: white;
+
+            color: #f1f2f3;
+
             text-decoration: none;
+
             padding: 12px 22px;
-            border-radius: 6px;
-            font-size: 0.95rem;
+
+            border-radius: 5px;
+
+            font-size: 0.90rem;
+
             font-weight: 500;
-            letter-spacing: 0.02em;
-            transition: background-color 0.25s ease;
+
+            letter-spacing: 0.015em;
+
+            transition:
+
+                background-color 0.25s ease,
+
+                color 0.25s ease;
+
             position: relative;
+
             text-align: center;
+
             min-width: 120px;
+
         }
 
         nav a:hover {
-            background-color: #35434d;
+
+            background-color: var(--nav-hover);
+
+            color: var(--champagne-light);
+
         }
 
         nav a.active {
-            background-color: #111820;
+
+            background-color: var(--nav-active);
+
+            color: var(--champagne-light);
+
+        }
+
+        nav a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 15%;
+
+            right: 15%;
+
+            bottom: 6px;
+
+            height: 1.5px;
+
+            background: transparent;
+
+            transition: background 0.25s ease;
+
+        }
+
+        nav a.active::after {
+
+            background: var(--champagne);
+
         }
 
         @media (hover: hover) {
-            nav a::after {
-                content: "";
-                position: absolute;
-                left: 15%;
-                right: 15%;
-                bottom: 6px;
-                height: 2px;
-                background: transparent;
-                transition: background 0.25s ease;
+
+            nav a:hover::after {
+
+                background: var(--champagne);
+
             }
 
-            nav a:hover::after,
-            nav a.active::after {
-                background: #ffffff;
-            }
         }
 
-        /* ================= MAIN ================= */
+        nav a:focus-visible {
+
+            outline: 2px solid var(--champagne);
+
+            outline-offset: 3px;
+
+        }
+
+        /* ==================================================
+           MAIN CONTENT
+           Original academic CV layout preserved.
+           ================================================== */
 
         main {
-            max-width: 900px;
+
+            max-width: 990px;
+
             margin: 50px auto;
-            background: #ffffff;
+
+            background: var(--paper);
+
             padding: 50px 45px;
-            border-radius: 12px;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+
+            border-radius: 10px;
+
+            border: 1px solid rgba(180, 155, 119, 0.40);
+
+            box-shadow:
+
+                0 10px 30px rgba(0, 0, 0, 0.16),
+
+                0 2px 6px rgba(0, 0, 0, 0.06);
+
         }
 
         h2 {
-            font-family: 'Raleway', sans-serif;
-            font-weight: 700;
-            border-bottom: 2px solid #3a4750;
-            padding-bottom: 10px;
-            margin-top: 50px;
+
+            font-family: 'Libre Baskerville', Georgia, serif;
+
+            font-weight: 400;
+
+            font-size: 1.35rem;
+
+            color: var(--heading);
+
+            border-bottom: 1px solid var(--champagne);
+
+            padding-bottom: 12px;
+
+            margin-top: 42px;
+
+            margin-bottom: 18px;
+
+            letter-spacing: 0.005em;
+
         }
 
-        /* ================= INTRO ================= */
+        main p {
+
+            line-height: 1.75;
+
+        }
+
+        strong {
+
+            font-weight: 600;
+
+            color: #263746;
+
+        }
+
+        /* ==================================================
+           INTRODUCTION
+           Keep the photograph and CV-style paragraphs.
+           ================================================== */
 
         .intro {
+
             display: flex;
+
             align-items: center;
+
             gap: 40px;
+
         }
 
         .profile-pic {
+
             width: 280px;
+
+            height: auto;
+
             max-width: 100%;
+
+            flex: 0 0 280px;
+
             border-radius: 50%;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.14);
+
+        }
+
+        .intro-text {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+
+            flex: 1;
+
+            min-width: 0;
+
         }
 
         .intro p {
+
             margin: 0;
+
+            line-height: 1.75;
+
         }
-        .intro-text {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        
+
         .areas-interest {
-            margin-top: 8px;
+
+            margin: 0;
+
         }
-        
+
         .areas-interest strong {
-            font-weight: 700;
+
+            font-weight: 600;
+
+            color: var(--heading);
+
         }
 
-        /* ================= CONTACT ================= */
-        
-        #contact {
-            background-color: transparent;   /* keep page white, just like..... */
-            padding: 0;                      /* match the rest of the page */
-            border-radius: 0;
-            margin-top: 50px;
+        /* ==================================================
+           GOOGLE SCHOLAR
+           ================================================== */
+
+        .scholar-row {
+
+            margin-top: 7px !important;
+
         }
-        
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px 40px;
-            margin-top: 20px;
-            align-items: start;
-        }
-        
-        @media (max-width: 900px) {
-            .contact-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-        
-        @media (max-width: 520px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* Force modern link styling: no blue, no underline, no weirdness just good ol stuff */
-        #contact .contact-grid a.email-link,
-        #contact .contact-grid a.email-link:visited,
-        #contact .contact-grid a.email-link:hover,
-        #contact .contact-grid a.email-link:active,
-        #contact .contact-grid a.email-link:focus {
-            color: #3a4750;
-            text-decoration: none;           /* tuez l'affaire with the underline/hyperlink */
-            font-weight: 500;
-            outline: none;
-        }
-        
-        #contact .contact-grid a.email-link:hover {
-            color: #5f6874;
-        }
-        
-        /* Each item behaves like a neat row, mamma mia! */
-        #contact .contact-grid a.email-link {
-            display: flex;
+
+        .scholar-link,
+
+        .scholar-link:visited {
+
+            display: inline-flex;
+
             align-items: center;
-            gap: 6px;
-            min-width: 0;                    /* prevents grid overflow weirdness, say that to her! */
-            line-height: 1.25;
+
+            gap: 9px;
+
+            color: var(--link);
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: color 0.2s ease;
+
         }
-        
-        /* Icons: sleek and consistent, wow, it sounds like someone I know!  */
-        #contact .contact-grid i.fas,
-        #contact .contact-grid i.fab {
-            color: #3a4750;
-            opacity: 0.75;
-            flex: 0 0 auto;
+
+        .scholar-link i {
+
+            color: var(--link);
+
+            opacity: 0.85;
+
         }
-        
-        #contact .contact-grid a.email-link:hover i.fas,
-        #contact .contact-grid a.email-link:hover i.fab {
-            color: #5f6874;
-            opacity: 1;
+
+        .scholar-link:hover,
+
+        .scholar-link:hover i {
+
+            color: var(--link-hover);
+
         }
-        
-        /* ORCID icon: match alignment */
-        #contact .contact-grid a.email-link img {
-            flex: 0 0 auto;
+
+        /* ==================================================
+           PROJECTS
+           Original research description retained.
+           ================================================== */
+
+        #projects {
+
+            margin-top: 40px;
+
         }
-        
-        /* Default label behaviour: I'm keeping it tidy (one line with ellipsis if needed) */
-        #contact .contact-grid a.email-link span.label {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+
+        #projects p {
+
+            margin-bottom: 0;
+
+        }
+
+        /* ==================================================
+           CONTACT
+           Retain the original three-column arrangement.
+           ================================================== */
+
+        #contact {
+
+            background-color: transparent;
+
+            padding: 0;
+
+            border-radius: 0;
+
+            margin-top: 42px;
+
+        }
+
+        .contact-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 22px 30px;
+
+            margin-top: 22px;
+
+            align-items: start;
+
+        }
+
+        #contact .contact-grid a.email-link,
+
+        #contact .contact-grid a.email-link:visited {
+
+            color: var(--link);
+
+            text-decoration: none;
+
+            font-size: 0.90rem;
+
+            font-weight: 500;
+
+            transition: color 0.2s ease;
+
+        }
+
+        #contact .contact-grid a.email-link:hover {
+
+            color: var(--link-hover);
+
+        }
+
+        /* Each item behaves like a neat row, mamma mia! */
+
+        #contact .contact-grid a.email-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
             min-width: 0;
+
+            line-height: 1.4;
+
         }
-        
-        /* Lab link: MUST stay on one line (no wrap), aligned normally (not centred) */
-        #contact .contact-grid a.email-link.lab-link {
-            justify-content: flex-start;
-            text-align: left;
+
+        /* Consistent icon styling */
+
+        #contact .contact-grid i.fas,
+
+        #contact .contact-grid i.fab {
+
+            color: var(--link);
+
+            opacity: 0.8;
+
+            flex: 0 0 auto;
+
+            transition:
+
+                color 0.2s ease,
+
+                opacity 0.2s ease;
+
         }
-        
-        #contact .contact-grid a.email-link.lab-link span.label {
-            white-space: nowrap;             /* force one line, I ain't force nobody */
+
+        #contact .contact-grid a.email-link:hover i.fas,
+
+        #contact .contact-grid a.email-link:hover i.fab {
+
+            color: var(--link-hover);
+
+            opacity: 1;
+
+        }
+
+        /* ORCID icon */
+
+        #contact .contact-grid a.email-link img {
+
+            flex: 0 0 auto;
+
+            width: 1em;
+
+            height: 1em;
+
+        }
+
+        /* Keep contact labels tidy */
+
+        #contact .contact-grid a.email-link span.label {
+
+            white-space: nowrap;
+
             overflow: hidden;
-            text-overflow: ellipsis;         /* prevents (w)rapping while staying clean :) */
+
+            text-overflow: ellipsis;
+
+            min-width: 0;
+
         }
 
+        /* Lab link alignment */
 
-        
+        #contact .contact-grid a.email-link.lab-link {
+
+            justify-content: flex-start;
+
+            text-align: left;
+
+        }
+
+        #contact .contact-grid a.email-link.lab-link span.label {
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+        .scholar-link:focus-visible,
+
+        #contact .contact-grid a.email-link:focus-visible {
+
+            outline: 2px solid var(--champagne);
+
+            outline-offset: 4px;
+
+            border-radius: 2px;
+
+        }
 
         .hidden-text {
+
             position: absolute;
+
             width: 1px;
+
             height: 1px;
+
             overflow: hidden;
+
             clip: rect(0, 0, 0, 0);
+
         }
 
-        /* ================= MOBILE ================= */
+        /* ==================================================
+           TABLET
+           ================================================== */
 
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.2rem;
-            }
+        @media (max-width: 1050px) {
 
             main {
-                padding: 30px 22px;
-                margin: 25px auto;
+
+                margin: 40px 25px;
+
+            }
+
+            nav {
+
+                gap: 8px;
+
+            }
+
+            nav a {
+
+                padding: 11px 16px;
+
+                min-width: 100px;
+
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .contact-grid {
+
+                grid-template-columns:
+
+                    repeat(2, minmax(0, 1fr));
+
+            }
+
+            .profile-pic {
+
+                width: 240px;
+
+                flex-basis: 240px;
+
             }
 
             .intro {
-                flex-direction: column;
-                text-align: center;
+
+                gap: 30px;
+
             }
+
         }
+
+        /* ==================================================
+           MOBILE
+           ================================================== */
+
+        @media (max-width: 768px) {
+
+            header {
+
+                padding: 3.75rem 1rem;
+
+            }
+
+            header h1 {
+
+                font-size: 2.2rem;
+
+            }
+
+            nav {
+
+                padding: 13px 10px;
+
+                gap: 6px;
+
+            }
+
+            nav a {
+
+                padding: 10px 12px;
+
+                min-width: 90px;
+
+                font-size: 0.82rem;
+
+            }
+
+            main {
+
+                padding: 30px 24px;
+
+                margin: 25px 16px;
+
+                border-radius: 8px;
+
+            }
+
+            .intro {
+
+                flex-direction: column;
+
+                align-items: center;
+
+                text-align: center;
+
+                gap: 28px;
+
+            }
+
+            .profile-pic {
+
+                width: 230px;
+
+                flex: none;
+
+            }
+
+            .intro-text {
+
+                gap: 14px;
+
+                width: 100%;
+
+            }
+
+            h2 {
+
+                font-size: 1.25rem;
+
+                margin-top: 35px;
+
+            }
+
+            #projects,
+
+            #contact {
+
+                margin-top: 35px;
+
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            body {
+
+                font-size: 0.90rem;
+
+            }
+
+            header h1 {
+
+                font-size: 2rem;
+
+            }
+
+            main {
+
+                margin: 20px 12px;
+
+                padding: 28px 20px;
+
+            }
+
+            .profile-pic {
+
+                width: 210px;
+
+            }
+
+            .contact-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 18px;
+
+            }
+
+            .intro-text {
+
+                text-align: left;
+
+            }
+
+            .scholar-row {
+
+                text-align: center;
+
+            }
+
+            nav a {
+
+                min-width: 85px;
+
+                font-size: 0.80rem;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            nav a,
+
+            nav a::after,
+
+            .scholar-link,
+
+            #contact .contact-grid a.email-link,
+
+            #contact .contact-grid i {
+
+                transition: none;
+
+            }
+
+        }
+
     </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Remy Cohan",
-  "alternateName": ["Rémy Cohan", "Remy Cohan"],
-  "jobTitle": "Neuroscientist",
-  "url": "https://neuropsis.org/",
-  "sameAs": [
-    "https://orcid.org/0000-0002-1579-3846",
-    "https://scholar.google.com/citations?user=PT1uHAMAAAAJ",
-    "https://github.com/CohanR",
-    "https://twitter.com/remycohan",
-    "https://strokesciences.com/"
-  ],
-  "affiliation": {
-    "@type": "Organization",
-    "name": "Toronto Western Hospital"
-  },
-  "knowsAbout": [
-    "Neuroscience",
-    "Neuroplasticity",
-    "Neuromodulation",
-    "Transcranial Magnetic Stimulation",
-    "Neuroimaging",
-    "Electroencephalography",
-    "Functional Magnetic Resonance Imaging",
-    "Magnetic Resonance Spectroscopy", 
-    "Stroke Neurorehabilitation",
-    "Neuroradiology",
-    "Neurology",
-    "Neuropathology"
-  ]
-}
-</script>
+    <!-- ================= STRUCTURED DATA ================= -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Remy Cohan",
+      "alternateName": [
+        "Rémy Cohan",
+        "Remy Cohan"
+      ],
+      "jobTitle": "Neuroscientist",
+      "url": "https://neuropsis.org/",
+      "image": "https://neuropsis.org/images/RC_profile.png",
+      "sameAs": [
+        "https://orcid.org/0000-0002-1579-3846",
+        "https://scholar.google.com/citations?user=PT1uHAMAAAAJ",
+        "https://github.com/CohanR",
+        "https://twitter.com/remycohan",
+        "https://strokesciences.com/"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Toronto Western Hospital"
+      },
+      "knowsAbout": [
+        "Neuroscience",
+        "Neuroplasticity",
+        "Neuromodulation",
+        "Transcranial Magnetic Stimulation",
+        "Neuroimaging",
+        "Electroencephalography",
+        "Functional Magnetic Resonance Imaging",
+        "Magnetic Resonance Spectroscopy",
+        "Stroke Neurorehabilitation",
+        "Neuroradiology",
+        "Neurology",
+        "Neuropathology"
+      ]
+    }
+    </script>
 
 </head>
 
 <body>
-<header>
-    <h1 class="seo-header">Remy Cohan</h1>
-</header>
 
+    <!-- ==================================================
+         HEADER
+         Just the name and original animated neuronal GIF.
+         ================================================== -->
 
-<nav>
-    <a href="index.html" class="active" aria-current="page">Home</a>
-    <a href="Projects.html">Current Projects</a>
-    <a href="nifti_viewer.html">Interactive MRI Viewer</a>
-    <a href="neuroanatomy_brain_dissection.html">Neuroanatomy</a>
-    <a href="simulations_ml.html">Simulation and ML</a>
-    <a href="posters.html">Conference Presentations</a>
-</nav>
+    <header>
 
-<main>
+        <h1 class="seo-header">Remy Cohan</h1>
 
-    <section class="intro">
-        <img src="images/RC_profile.png"
-             alt="Remy Cohan portrait"
-             class="profile-pic"
-             width="280"
-             height="280"
-             loading="lazy">
-    
-        <div class="intro-text">
+    </header>
+
+    <!-- ==================================================
+         NAVIGATION
+         ================================================== -->
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html"
+           class="active"
+           aria-current="page">
+
+            Home
+
+        </a>
+
+        <a href="Projects.html">
+
+            Current Projects
+
+        </a>
+
+        <a href="nifti_viewer.html">
+
+            Interactive MRI Viewer
+
+        </a>
+
+        <a href="neuroanatomy_brain_dissection.html">
+
+            Neuroanatomy
+
+        </a>
+
+        <a href="simulations_ml.html">
+
+            Simulation and ML
+
+        </a>
+
+        <a href="posters.html">
+
+            Conference Presentations
+
+        </a>
+
+    </nav>
+
+    <main>
+
+        <!-- ==============================================
+             RESEARCH PROFILE
+             ============================================== -->
+
+        <section class="intro">
+
+            <img src="images/RC_profile.png"
+                 alt="Remy Cohan portrait"
+                 class="profile-pic"
+                 width="280"
+                 height="280"
+                 fetchpriority="high"
+                 decoding="async">
+
+            <div class="intro-text">
+
+                <p>
+
+                    My research focus centres on how the brain
+                    changes and reorganises both in health and
+                    disease using different neuroimaging techniques
+                    such as magnetic resonance imaging and various
+                    brain stimulation modalities such as transcranial
+                    magnetic stimulation.
+
+                </p>
+
+                <p class="areas-interest">
+
+                    <strong>Areas of interest:</strong>
+
+                    Systems Neuroscience;
+                    Computational Neuroscience;
+                    Clinical Neuroscience;
+                    Neuroplasticity;
+                    Neurorehabilitation;
+                    Neuroimaging;
+                    BOLD-LFP-Spiking coupling;
+                    Neuromodulation
+
+                </p>
+
+                <p class="areas-interest">
+
+                    <strong>Methods and technical experience:</strong>
+
+                    Study design, sequence, data acquisition and
+                    analysis (anatomical MRI, functional MRI,
+                    MR spectroscopy); data acquisition, analysis
+                    and source localisation (EEG);
+                    MRI-guided stereotactic neuromodulation
+                    (rTMS, FUS); tDCS; EMG;
+                    Psychophysics; Computational modelling
+
+                </p>
+
+                <p class="scholar-row">
+
+                    <a href="https://scholar.google.com/citations?user=PT1uHAMAAAAJ&amp;hl=en"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="scholar-link">
+
+                        <i class="fas fa-graduation-cap"
+                           aria-hidden="true"></i>
+
+                        Google Scholar
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================================
+             PROJECTS
+             ============================================== -->
+
+        <section id="projects">
+
+            <h2>Projects</h2>
+
             <p>
-                My research focus centres on how the brain changes and reorganises both in health and disease using different neuroimaging techniques such as
-                 magnetic resonance imaging and various brain stimulation modalities such as transcranial magnetic stimulation.
-            </p>
-            <p class="areas-interest">
-                <strong>Areas of interest:</strong> Systems Neuroscience; Computational Neuroscience; Clinical Neuroscience; Neuroplasticity; Neurorehabilitation; 
-                Neuroimaging; BOLD-LFP-Spiking coupling; Neuromodulation
-            </p>
-            <p class="areas-interest">
-                <strong>Methods and technical experience:</strong> Study design, sequence, data acquisition and analysis (anatomical MRI, functional MRI, MR spectroscopy); 
-                data acquisition, analysis and source localisation (EEG); MRI-guided stereotactic neuromodulation (rTMS, FUS); tDCS; EMG; 
-                Psychophysics; Computational modelling
-            </p>
-            <p style="margin-top: 8px;">
-            <a href="https://scholar.google.com/citations?user=PT1uHAMAAAAJ&hl=en"
-               target="_blank"
-               rel="noopener noreferrer"
-               style="color: #3a4750; text-decoration: none; font-weight: 500;">
-                <i class="fas fa-graduation-cap" style="margin-right: 6px; opacity: 0.75;"></i>
-                Google Scholar
-            </a>
-        </p>
-        </div>
-    </section>
 
-    <section id="projects">
-        <h2>Projects</h2>
-        <p>
-            Currently, I am investigating the effects of theta burst stimulation on various cortical regions and neural populations (in vivo).
-            In addition, I use computational modelling and simulation-based approaches to identify biomarkers of neuromodulation response and examine 
-            biophysical factors that could help optimise stimulation protocols for distinct cortical targets and neurological disorders.
-        </p>
-    </section>
+                Currently, I am investigating the effects of
+                theta burst stimulation on various cortical
+                regions and neural populations (in vivo).
 
-    <section id="contact">
-        <h2>Contact</h2>
+                In addition, I use computational modelling
+                and simulation-based approaches to identify
+                biomarkers of neuromodulation response and examine
+                biophysical factors that could help optimise
+                stimulation protocols for distinct cortical
+                targets and neurological disorders.
 
-        <div class="contact-grid">
-            <!-- Row 1; loosing patience here! -->
-            <a href="mailto:rcohan@yorku.ca" class="email-link">
-                <i class="fas fa-envelope"></i>
-                <span class="label">rcohan@yorku.ca</span>
-            </a>
-        
-            <a href="https://orcid.org/0000-0002-1579-3846" class="email-link">
-                <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"
-                     alt="ORCID iD icon"
-                     style="width:1em;vertical-align:middle;margin-right:6px;">
-                <span class="label">ORCID</span>
-            </a>
-        
-            <a href="https://github.com/CohanR?tab=repositories" class="email-link">
-                <i class="fab fa-github"></i>
-                <span class="label">CohanR</span>
-            </a>
-        
-            <!-- Row 2 -->
-            <a href="https://twitter.com/remycohan" class="email-link">
-                <i class="fab fa-twitter"></i>
-                <span class="label">@remycohan</span>
-            </a>
-            
+            </p>
+
+        </section>
+
+        <!-- ==============================================
+             CONTACT AND ACADEMIC PROFILES
+             ============================================== -->
+
+        <section id="contact">
+
+            <h2>Contact</h2>
+
+            <div class="contact-grid">
+
+                <!-- Row 1; loosing patience here! -->
+
+                <a href="mailto:rcohan@yorku.ca"
+                   class="email-link">
+
+                    <i class="fas fa-envelope"
+                       aria-hidden="true"></i>
+
+                    <span class="label">
+
+                        rcohan@yorku.ca
+
+                    </span>
+
+                </a>
+
+                <a href="https://orcid.org/0000-0002-1579-3846"
+                   class="email-link">
+
+                    <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"
+                         alt="ORCID iD icon"
+                         width="16"
+                         height="16">
+
+                    <span class="label">
+
+                        ORCID
+
+                    </span>
+
+                </a>
+
+                <a href="https://github.com/CohanR?tab=repositories"
+                   class="email-link">
+
+                    <i class="fab fa-github"
+                       aria-hidden="true"></i>
+
+                    <span class="label">
+
+                        CohanR
+
+                    </span>
+
+                </a>
+
+                <!-- Row 2 -->
+
+                <a href="https://twitter.com/remycohan"
+                   class="email-link">
+
+                    <i class="fab fa-twitter"
+                       aria-hidden="true"></i>
+
+                    <span class="label">
+
+                        @remycohan
+
+                    </span>
+
+                </a>
+
                 <a href="https://www.yorku.ca/health/lab/steeves/lab-members/"
-               class="email-link lab-link">
-                <i class="fas fa-university"></i>
-                <span class="label">Perceptual Neuroscience Lab</span>
-        
-            </a>
-            
-            <a href="https://strokesciences.com/" class="email-link">
-                <i class="fas fa-brain"></i>
-                <span class="label">strokesciences.com</span>
-            </a>
-        
-        </div>
+                   class="email-link lab-link"
+                   title="Perceptual Neuroscience Lab">
 
-    </section>
+                    <i class="fas fa-university"
+                       aria-hidden="true"></i>
 
-</main>
+                    <span class="label">
+
+                        Perceptual Neuroscience Lab
+
+                    </span>
+
+                </a>
+
+                <a href="https://strokesciences.com/"
+                   class="email-link">
+
+                    <i class="fas fa-brain"
+                       aria-hidden="true"></i>
+
+                    <span class="label">
+
+                        strokesciences.com
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
+
 </html>
