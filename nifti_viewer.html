@@ -1,35 +1,22 @@
 <!DOCTYPE html>
-<html lang="en-CA">
-
+<html lang="en">
 <head>
-
   <meta charset="UTF-8" />
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
   <!-- Search engine optimisation -->
 
-  <title>Interactive MRI Viewer | Online NIfTI & DICOM Viewer | Remy Cohan</title>
+  <title>Interactive MRI Viewer | Remy Cohan</title>
 
-  <link rel="canonical"
-        href="https://neuropsis.org/nifti_viewer.html" />
+  <link rel="canonical" href="https://neuropsis.org/nifti_viewer.html" />
 
-  <meta name="description"
-        content="Interactive online MRI, NIfTI and DICOM viewer by Remy Cohan. View brain images, load NIfTI files or DICOM folders, automatically adjust MRI contrast and explore a preloaded MNI152 standard brain with anatomical labels and coordinates." />
+  <meta name="description" content="Interactive online MRI, NIfTI, and DICOM viewer by Remy Cohan. View brain images, load .nii.gz or DICOM files or folders, and explore a preloaded MNI152 atlas with anatomical labels by hovering over brain regions." />
 
-  <meta name="keywords"
-        content="MRI viewer, NIfTI viewer, online MRI viewer, online NIfTI viewer, DICOM viewer, online DICOM viewer, brain MRI viewer, NII viewer, NII.GZ viewer, MNI152, brain atlas, neuroanatomy, neuroimaging, neuroscience, neuroradiology, neuro-ophthalmology, clinical neuroscience, Remy Cohan, Neuropsis,  Neuroradiologist,  MD, PhD, Clinical." />
+  <meta name="keywords" content="MRI viewer, NIfTI viewer, neuroimaging, brain viewer, Remy Cohan, neuroscience, neuroradiology, neuro-ophthalmology, clinical neuroscience, DICOM, DICOM viewer, online NIfTI viewer, online DICOM viewer, nii.gz, MNI, MNI152, atlas, neuroanatomy, MD, PhD" />
 
   <meta name="author" content="Remy Cohan" />
 
-  <meta name="robots"
-        content="index, follow, max-snippet:-1, max-image-preview:large" />
-
-  <meta name="theme-color" content="#ffffff" />
-
-  <meta name="application-name"
-        content="Neuropsis Interactive MRI Viewer" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
   <!-- Open Graph -->
 
@@ -37,26 +24,21 @@
 
   <meta property="og:site_name" content="Neuropsis" />
 
-  <meta property="og:title"
-        content="Interactive Online MRI, NIfTI and DICOM Viewer | Neuropsis" />
+  <meta property="og:title" content="Interactive MRI Viewer | Remy Cohan" />
 
-  <meta property="og:description"
-        content="Explore the MNI152 brain atlas or view your own MRI, NIfTI files and DICOM folders directly in your browser." />
+  <meta property="og:description" content="Explore the MNI152 reference brain with anatomical labels or view your own MRI, NIfTI and DICOM images directly in your browser." />
 
-  <meta property="og:url"
-        content="https://neuropsis.org/nifti_viewer.html" />
+  <meta property="og:url" content="https://neuropsis.org/nifti_viewer.html" />
 
   <meta property="og:locale" content="en_CA" />
 
-  <!-- Twitter / X -->
+  <!-- Twitter metadata -->
 
   <meta name="twitter:card" content="summary" />
 
-  <meta name="twitter:title"
-        content="Interactive MRI Viewer | Neuropsis" />
+  <meta name="twitter:title" content="Interactive MRI Viewer | Neuropsis" />
 
-  <meta name="twitter:description"
-        content="Online MRI and NIfTI visualisation with a preloaded MNI152 anatomical brain atlas." />
+  <meta name="twitter:description" content="Online MRI, NIfTI and DICOM viewer with a preloaded MNI152 brain and anatomical labels." />
 
   <!-- Structured data -->
 
@@ -64,21 +46,15 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "@id": "https://neuropsis.org/nifti_viewer.html#application",
     "name": "Neuropsis Interactive MRI Viewer",
-    "alternateName": [
-      "Online NIfTI Viewer",
-      "Online DICOM Viewer",
-      "MNI152 Brain Atlas Viewer"
-    ],
+    "alternateName": "Online NIfTI and DICOM Viewer",
     "url": "https://neuropsis.org/nifti_viewer.html",
-    "description": "Interactive browser-based MRI, NIfTI and DICOM viewer with anatomical labels, MNI152 reference brain, multiplanar visualisation and adjustable MRI contrast.",
+    "description": "Interactive browser-based MRI, NIfTI and DICOM viewer with a preloaded MNI152 reference brain, anatomical labels and coordinates.",
     "applicationCategory": "UtilitiesApplication",
-    "applicationSubCategory": "Neuroimaging Software",
+    "applicationSubCategory": "Neuroimaging Research Software",
     "operatingSystem": "Windows, macOS, Linux, iOS, Android",
-    "browserRequirements": "JavaScript enabled",
+    "browserRequirements": "Modern web browser with JavaScript enabled",
     "isAccessibleForFree": true,
-    "inLanguage": "en-CA",
     "author": {
       "@type": "Person",
       "name": "Remy Cohan",
@@ -97,801 +73,401 @@
     "featureList": [
       "Online MRI visualisation",
       "NIfTI image viewing",
-      "DICOM folder viewing",
-      "Preloaded MNI152 standard brain",
-      "Anatomical brain labels",
-      "Axial, coronal and sagittal MRI views",
-      "Image coordinates",
-      "Adjustable MRI contrast",
-      "Drag and drop image loading",
+      "DICOM file and folder viewing",
+      "Preloaded MNI152 reference brain",
+      "Anatomical labels and coordinates",
+      "Axial, coronal and sagittal views",
+      "Image contrast and colour adjustment",
       "Local browser-based image processing",
-      "Desktop and mobile compatibility"
+      "Desktop and mobile browser support"
     ]
   }
   </script>
 
-  <!--
-    Original Papaya dependencies.
-    Do not change these or replace the existing library.
-  -->
+  <!-- Original Papaya files: leave these unchanged -->
 
   <link rel="stylesheet"
         type="text/css"
         href="papaya.css?build=1456" />
 
   <script type="text/javascript"
-          src="papaya.js?build=1456"></script>
+          src="papaya.js?build=1456">
+  </script>
 
   <style>
 
-    /* ======================================================
-       BASE LAYOUT
-       ====================================================== */
+    /* =====================================================
+       Base layout
+       ===================================================== */
 
     :root {
-
       --primary-color: #007bff;
       --bg-color: #e5e5e5;
       --sidebar-bg: #ffffff;
-      --text-color: #333333;
+      --text-color: #333;
       --viewer-width-ratio: 1.30;
-
-      --navy: #263e50;
-      --muted: #64727d;
-      --border: #dce0df;
-
     }
 
-    body,
-    html {
-
+    body, html {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
-
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana,
-                   sans-serif;
-
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--bg-color);
       color: var(--text-color);
-
       overflow: hidden;
-
     }
+
+    /* =====================================================
+       Application container
+       ===================================================== */
 
     .app-container {
-
       display: flex;
       flex-direction: row;
-
       height: 100vh;
       width: 100vw;
-
       overflow: hidden;
-
     }
 
-    /* ======================================================
-       SIDEBAR
-       ====================================================== */
+    /* =====================================================
+       Sidebar
+       ===================================================== */
 
     .sidebar {
-
       width: 320px;
       flex-shrink: 0;
-
       background: var(--sidebar-bg);
-
       padding: 2rem;
-
       border-right: 1px solid #ccc;
-
       overflow-y: auto;
-
       z-index: 10;
-
       display: flex;
       flex-direction: column;
-
-    }
-
-    .sidebar h1 {
-
-      margin: 0 0 8px;
-
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.3;
-
-      color: #263746;
-
     }
 
     .sidebar h3 {
-
       margin-top: 1.5rem;
       margin-bottom: 0.5rem;
-
       color: #333;
-
       font-size: 1.1rem;
       font-weight: 700;
-
     }
 
     .sidebar h3:first-of-type {
-
       margin-top: 0;
-
     }
 
     .sidebar p {
-
       margin-bottom: 1rem;
-
       font-size: 0.95rem;
       line-height: 1.6;
-
       color: #555;
-
     }
 
     .sidebar ol {
-
       padding-left: 20px;
       margin-bottom: 20px;
-
       color: #555;
-
     }
 
     .sidebar li {
-
       margin-bottom: 10px;
-
       font-size: 0.95rem;
       line-height: 1.4;
-
     }
 
+    /* =====================================================
+       Navigation and research tool buttons
+       ===================================================== */
+
     .home-button {
-
       display: inline-block;
-
-      margin-bottom: 25px;
+      margin-bottom: 30px;
       padding: 10px 18px;
-
       background-color: var(--primary-color);
       color: white;
-
       text-decoration: none;
-
       border-radius: 4px;
-
       font-weight: 600;
       font-size: 0.9rem;
-
       transition: background 0.2s;
-
       align-self: flex-start;
-
     }
 
     .home-button:hover {
-
       background-color: #0056b3;
-
     }
 
-    .viewer-subtitle {
-
-      margin-top: 0 !important;
-      margin-bottom: 24px !important;
-
-      font-size: 12px !important;
-
-      color: #89939b !important;
-
+    .research-tool {
+      margin-top: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.35;
+      box-sizing: border-box;
+      white-space: normal;
+      overflow-wrap: normal;
+      transition: filter 0.2s;
     }
 
-    .atlas-note {
-
-      font-size: 13px !important;
-
-      line-height: 1.6 !important;
-
-      color: #555 !important;
-
-      margin: 0 0 15px !important;
-
+    .research-tool:hover {
+      filter: brightness(1.10);
     }
 
-    /* ======================================================
-       MRI DISPLAY SETTINGS
-       Scoped to the sidebar.
-       Does not modify Papaya's own controls.
-       ====================================================== */
+    /* =====================================================
+       Restore MNI152 reference brain
+       ===================================================== */
 
     .display-settings {
-
-      padding: 17px;
-
-      margin: 10px 0 18px;
-
-      background: #f5f7f8;
-
-      border: 1px solid #dce2e6;
+      margin: 8px 0 20px;
+      padding: 18px;
+      border: 1px solid #d6dfe4;
       border-radius: 5px;
-
+      background-color: #f4f6f7;
     }
 
     .display-settings h4 {
-
-      margin: 0 0 15px;
-
-      font-size: 14px;
-
+      margin: 0 0 10px;
+      font-size: 0.95rem;
       color: #263746;
-
     }
 
-    .display-settings .setting-label {
-
-      display: block;
-
-      margin-bottom: 5px;
-
-      font-size: 12px;
-
-      color: #64727d;
-
-    }
-
-    .display-settings select {
-
-      width: 100%;
-
-      box-sizing: border-box;
-
-      background: #fff;
-      color: #263746;
-
-      padding: 9px 10px;
-
-      border: 1px solid #c7d1d8;
-      border-radius: 4px;
-
-      font-family: inherit;
-      font-size: 13px;
-
-      margin-bottom: 10px;
-
-    }
-
-    .display-settings button {
-
-      display: block;
-
-      width: 100%;
-
-      box-sizing: border-box;
-
-      min-height: 39px;
-
-      padding: 10px 8px;
-      margin: 0 0 8px;
-
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-
-      color: #263746;
-      background: #ffffff;
-
-      border: 1px solid #c7d1d8;
-      border-radius: 4px;
-
-      cursor: pointer;
-
-      transition: background .2s;
-
-    }
-
-    .display-settings button:hover {
-
-      background: #e9eef1;
-
-    }
-
-    .display-settings button.primary {
-
-      background: #263e50;
-      color: #fff;
-
-      border-color: #263e50;
-
-    }
-
-    .display-settings button.primary:hover {
-
-      background: #36546a;
-
-    }
-
-    .display-settings button:disabled {
-
-      opacity: .45;
-      cursor: not-allowed;
-
-    }
-
-    .display-settings .checkbox-row {
-
-      display: flex;
-      align-items: flex-start;
-
-      gap: 7px;
-
-      font-size: 12px;
-      line-height: 1.5;
-
-      margin: 12px 0;
-
-      color: #263746;
-
-    }
-
-    .display-settings input[type="checkbox"] {
-
-      flex-shrink: 0;
-
-      margin: 2px 0 0;
-
-      accent-color: #263e50;
-
-    }
-
-    .image-information {
-
-      margin-top: 14px;
-      padding-top: 13px;
-
-      border-top: 1px solid #dce2e6;
-
-    }
-
-    .image-information strong {
-
-      display: block;
-
-      font-size: 12px;
-
-      margin-bottom: 7px;
-
-      color: #263746;
-
-    }
-
-    #currentImageName {
-
-      font-size: 12px;
-      font-weight: 500;
-
-      color: #263746;
-
-      overflow-wrap: anywhere;
-
-    }
-
-    #contrastStatus {
-
-      margin-top: 8px;
-
-      font-size: 11px;
+    .display-settings p {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
       line-height: 1.6;
-
       color: #64727d;
-
-      overflow-wrap: anywhere;
-
     }
 
-    #contrastStatus.success {
-
-      color: #426c61;
-
-    }
-
-    #contrastStatus.error {
-
-      color: #a34242;
-
-    }
-
-    .settings-note {
-
-      margin-top: 0 !important;
-
-      font-size: 12px !important;
-
-      color: #64727d !important;
-
-      line-height: 1.6 !important;
-
-    }
-
-    /* ======================================================
-       ORIGINAL COLOURFUL RESEARCH TOOL BUTTONS
-       ====================================================== */
-
-    .tool-button {
-
-      display: flex;
-
-      flex-direction: column;
-
-      align-items: center;
-      justify-content: center;
-
-      text-align: center;
-      text-decoration: none;
-
-      box-sizing: border-box;
-
+    .restore-mni-button {
+      display: block;
       width: 100%;
-      max-width: 100%;
-
-      min-height: 78px;
-
-      margin: 0 0 20px;
-
-      padding: 15px 12px;
-
-      border-radius: 5px;
-
-      color: #fff;
-
-      line-height: 1.35;
-
-      white-space: normal;
-      overflow-wrap: normal;
-
-      transition: filter .2s, transform .15s;
-
+      padding: 12px 10px;
+      background-color: #ffffff;
+      color: #263746;
+      border: 1px solid #bac7d0;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      box-sizing: border-box;
+      transition: background 0.2s, border-color 0.2s;
     }
 
-    .tool-button:hover {
-
-      filter: brightness(1.10);
-
-      transform: translateY(-1px);
-
+    .restore-mni-button:hover {
+      background-color: #e9eef2;
+      border-color: #8297a6;
     }
 
-    .tool-button strong {
-
-      color: #fff;
-
-      font-size: 14px;
-      font-weight: 650;
-
+    .restore-mni-button:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 3px;
     }
 
-    .tool-button span {
-
-      color: rgba(255,255,255,.87);
-
-      font-size: 12px;
-      font-weight: 400;
-
-      margin-top: 5px;
-
-    }
-
-    .tool-dicom {
-
-      background-color: #1565c0;
-
-    }
-
-    .tool-cortex {
-
-      background-color: #6f42c1;
-
-    }
-
-    .tool-anatomy {
-
-      background-color: #00897b;
-
-    }
-
-    .tool-phosphene {
-
-      background-color: #222222;
-
-    }
-
-    .tool-rivalry-original {
-
-      background-color: #8e354a;
-
-    }
-
-    .tool-rivalry-research {
-
-      background-color: #34495e;
-
-    }
+    /* =====================================================
+       Signature
+       ===================================================== */
 
     .signature {
-
       margin-top: auto;
       padding-top: 20px;
-
       font-size: 0.8rem;
-
       color: #999;
-
       border-top: 1px solid #eee;
-
     }
 
     .signature a {
-
-      color: #89939b;
-
+      color: #999;
       text-decoration: none;
-
     }
 
-    /* ======================================================
-       ORIGINAL VIEWER CONTENT AREA
+    .signature a:hover {
+      color: #555;
+    }
 
-       Preserve Papaya's original sizing behaviour.
-       Do not impose a new desktop height on its canvas.
-       ====================================================== */
+    /* =====================================================
+       Viewer content area
+
+       Preserve the original layout.
+       Papaya calculates its own internal dimensions.
+       ===================================================== */
 
     .content {
-
       flex-grow: 1;
-
       min-width: 0;
-
       position: relative;
-
       background-color: var(--bg-color);
 
       display: flex;
-
       justify-content: center;
       align-items: center;
 
       padding: 20px;
-
       box-sizing: border-box;
-
       overflow: hidden;
-
     }
 
-    .viewer-shell {
+    /*
+      The shell is constrained by viewport height.
+      Papaya receives an appropriate width and calculates
+      its own internal layout.
+    */
 
+    .viewer-shell {
       width: min(
         100%,
         calc((100vh - 40px) * var(--viewer-width-ratio))
       );
 
       max-width: 1280px;
-
       margin: 0 auto;
-
       overflow: visible;
-
     }
+
+    /*
+      Do not force the desktop viewer height.
+      This interferes with Papaya's internal layout
+      and expanded viewing mode.
+    */
 
     #papayaContainer {
-
       width: 100%;
       max-width: 100%;
-
       margin: 0 auto;
-
       overflow: visible;
-
       position: relative;
-
     }
 
-    /* ======================================================
-       EXISTING PAPAYA UI CUSTOMISATION
-       ====================================================== */
+    /* =====================================================
+       Papaya UI customisation
+       ===================================================== */
 
     .papaya-menu-bar {
-
       background-color: #444 !important;
-
       border-bottom: 1px solid #555 !important;
-
     }
 
     .papaya-menu-bar ul li {
-
       color: #fff !important;
-
     }
 
     .papaya-menu-bar ul li:hover {
-
       background-color: #666 !important;
-
     }
 
+    /* Preserve bottom information and anatomical label bar */
+
     .papaya-display {
-
       background-color: #000 !important;
-
       border-top: 1px solid #555 !important;
-
       color: #fff !important;
-
       font-size: 14px !important;
-
       padding: 5px !important;
-
       z-index: 100;
-
     }
 
     .papaya-control-tucked {
-
       z-index: 999999 !important;
-
     }
 
-    /* ======================================================
-       ORIGINAL MOBILE LAYOUT
-       ====================================================== */
+    /* =====================================================
+       Mobile layout
+       ===================================================== */
 
     .mobile-header {
-
       display: none;
-
     }
 
     @supports (height: 100dvh) {
 
       .app-container {
-
         height: 100dvh;
-
       }
 
       .viewer-shell {
-
         width: min(
           100%,
           calc((100dvh - 40px) * var(--viewer-width-ratio))
         );
-
       }
 
     }
 
     @media (max-width: 768px) {
 
-      body,
-      html {
-
+      body, html {
         overflow: auto;
-
       }
 
       .app-container {
-
         flex-direction: column;
-
         height: auto;
         min-height: 100vh;
-
         overflow: visible;
-
       }
 
       .sidebar {
-
         width: 100%;
         height: auto;
-
         order: 2;
-
         padding: 1.5rem;
-
         border-right: none;
         border-top: 1px solid #ccc;
-
         box-sizing: border-box;
-
       }
 
       .home-button {
-
         display: none;
+      }
 
+      /* Keep research tool buttons visible on mobile */
+
+      .research-tool {
+        display: flex;
       }
 
       .content {
-
         height: 60vh;
-
         order: 1;
-
         padding: 0;
-
         background-color: #000;
-
       }
 
       .viewer-shell {
-
         width: 100%;
         height: 100%;
-
         max-width: none;
-
       }
 
       #papayaContainer {
-
         width: 100% !important;
         height: 100% !important;
-
         max-width: 100% !important;
         max-height: 100% !important;
-
       }
 
       .mobile-header {
-
         display: flex;
-
         justify-content: space-between;
         align-items: center;
-
         padding: 10px 15px;
-
         background: #fff;
-
         border-bottom: 1px solid #ddd;
-
       }
 
       .mobile-home-btn {
-
         color: var(--primary-color);
-
         text-decoration: none;
-
         font-weight: bold;
-
-      }
-
-      .tool-button {
-
-        min-height: 75px;
-
-      }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      .tool-button,
-      .home-button {
-
-        transition: none;
-
       }
 
     }
@@ -902,54 +478,36 @@
 
 <body>
 
-  <!-- Mobile header -->
+  <!-- Mobile navigation -->
 
   <div class="mobile-header">
 
     <strong>MRI Viewer</strong>
 
-    <a href="index.html"
-       class="mobile-home-btn">
-
+    <a href="index.html" class="mobile-home-btn">
       Exit
-
     </a>
 
   </div>
 
   <div class="app-container">
 
-    <!-- ====================================================
+    <!-- ===================================================
          SIDEBAR
-         ==================================================== -->
+         =================================================== -->
 
     <div class="sidebar">
 
-      <a href="index.html"
-         class="home-button">
-
+      <a href="index.html" class="home-button">
         ← Back to Home
-
       </a>
-
-      <h1>Interactive MRI Viewer</h1>
-
-      <p class="viewer-subtitle">
-
-        Neuropsis · MRI, NIfTI &amp; DICOM
-
-      </p>
 
       <h3>Instructions</h3>
 
       <p>
-
         This viewer is preloaded with the MNI152 standard brain.
-
         <strong>Scroll, click or hover over the brain</strong>
-
-        to explore anatomical labels and coordinates.
-
+        to see anatomical labels and coordinates.
       </p>
 
       <h3>To load your own image:</h3>
@@ -957,299 +515,157 @@
       <ol>
 
         <li>
-
-          Click on <strong>File</strong> in the top-left corner.
-
+          Click on <strong>File</strong> (top left).
         </li>
 
         <li>
-
-          Click on <strong>Close ALL</strong> to clear
-          the current view.
-
+          Click on <strong>Close ALL</strong>
+          to clear the current view.
         </li>
 
         <li>
-
-          Drag and drop your <code>.nii</code>,
-          <code>.nii.gz</code> file or DICOM folder
-          onto the viewer.
-
+          Drag and drop your <code>.nii</code> or
+          <code>.nii.gz</code> file (or DICOM folder)
+          onto the viewer area.
         </li>
 
         <li>
-
           Alternatively, click
-
           <strong>File &rarr; Add Image</strong>
-
           to browse.
-
         </li>
 
         <li>
-
-          Use the controls in the upper-right corner
-          to adjust the contrast and colour of your image.
-
-          You can also expand the viewer window.
-
-        </li>
-
-        <li>
-
-          Try the automatic contrast settings below
-          for better visibility of your own MRI images.
-
+          Use the buttons in the top right corner to
+          change the contrast or colour of the image
+          for better visibility. You can also expand
+          the viewer window.
         </li>
 
       </ol>
 
-      <p class="atlas-note">
-
+      <p>
         <strong>Note:</strong>
-
         If you load your own MRI, the anatomical labels
         will not be accurate. These labels correspond
         to the preloaded MNI152 image.
-
       </p>
 
-      <!-- ==================================================
-           MRI DISPLAY SETTINGS
-           ================================================== -->
+      <!-- Restore MNI152: no automatic contrast module -->
 
       <section class="display-settings">
 
-        <h4>MRI Display Settings</h4>
+        <h4>MNI152 Reference Brain</h4>
 
-        <label for="contrastPreset"
-               class="setting-label">
+        <p>
+          Return to the original MNI152 standard brain
+          with its anatomical labels and coordinates.
+        </p>
 
-          Intensity display range
-
-        </label>
-
-        <select id="contrastPreset">
-
-          <option value="balanced" selected>
-
-            Balanced anatomical contrast
-
-          </option>
-
-          <option value="enhanced">
-
-            Enhanced tissue contrast
-
-          </option>
-
-          <option value="wide">
-
-            Wide intensity range
-
-          </option>
-
-        </select>
-
-        <button type="button"
-                id="applyContrast"
-                class="primary"
-                disabled>
-
-          Apply Automatic Contrast
-
-        </button>
-
-        <button type="button"
-                id="restoreContrast"
-                disabled>
-
-          Restore Original Contrast
-
-        </button>
-
-        <label class="checkbox-row">
-
-          <input type="checkbox"
-                 id="autoContrast"
-                 checked />
-
-          <span>
-
-            Automatically adjust newly loaded MRI images
-
-          </span>
-
-        </label>
-
-        <label class="checkbox-row">
-
-          <input type="checkbox"
-                 id="smoothInterpolation"
-                 checked />
-
-          <span>
-
-            Smooth image interpolation
-
-          </span>
-
-        </label>
-
-        <button type="button"
-                id="restoreMNI">
+        <button
+          type="button"
+          class="restore-mni-button"
+          onclick="window.location.reload();">
 
           Restore MNI152 Reference Brain
 
         </button>
 
-        <div class="image-information">
-
-          <strong>Current image</strong>
-
-          <div id="currentImageName">
-
-            MNI152 reference brain
-
-          </div>
-
-          <div id="contrastStatus"
-               role="status"
-               aria-live="polite">
-
-            Loading viewer...
-
-          </div>
-
-        </div>
-
       </section>
 
-      <p class="settings-note">
-
-        Contrast and interpolation change how your MRI
-        is displayed, without changing the original image data.
-
-      </p>
-
-      <!-- ==================================================
-           MORE TOOLS
-           ================================================== -->
+      <!-- =================================================
+           MORE RESEARCH TOOLS
+           ================================================= -->
 
       <h3>More Research Tools</h3>
 
       <p>
-
-        Need to convert a DICOM folder to NIfTI,
-        see your MRI reconstructed as a 3D head or face,
-        brush up on neuroanatomy, or explore visual perception?
-
-        Try these tools:
-
+        Do you need to convert your DICOM folder to NIfTI,
+        fancy seeing your MRI reconstructed as a 3D head
+        or face, or want to brush up on neuroanatomy and
+        brain dissection? Try these tools:
       </p>
 
-      <a href="dicom_converter.html"
-         class="tool-button tool-dicom"
-         title="Online DICOM to NIfTI converter using dcm2niix">
+      <p>
+        For automatic MRI intensity scaling and clearer
+        contrast when viewing your own MRI, you can also
+        try the 3D Head/Cortex Visualiser below.
+      </p>
 
-        <strong>
+      <!-- DICOM converter -->
 
-          DICOM to NIfTI Converter
+      <a
+        href="dicom_converter.html"
+        class="home-button research-tool"
+        title="Free online DICOM to NIfTI MRI converter"
+        style="background-color: #1565c0;">
 
-        </strong>
-
-        <span>
-
-          MRI Data Conversion Tool
-
-        </span>
-
-      </a>
-
-      <a href="SkullCortex_3D.html"
-         class="tool-button tool-cortex"
-         title="3D MRI head and cortex visualisation">
-
-        <strong>
-
-          💀 3D Head/Cortex Visualiser
-
-        </strong>
-
-        <span>
-
-          3D Anatomy, Facial Rendering &amp; Automatic MRI Contrast
-
-        </span>
+        DICOM to NIfTI Converter<br>
+        MRI Data Conversion Tool
 
       </a>
 
-      <a href="neuroanatomy_brain_dissection.html"
-         class="tool-button tool-anatomy">
+      <!-- 3D head and cortex visualiser -->
 
-        <strong>
+      <a
+        href="SkullCortex_3D.html"
+        class="home-button research-tool"
+        title="Interactive 3D MRI head and cortical surface visualiser"
+        style="background-color: #6f42c1;">
 
-          Neuroanatomy &amp; Brain Dissection
-
-        </strong>
-
-        <span>
-
-          Brain Anatomy and Ex Vivo MRI
-
-        </span>
+        💀 3D Head/Cortex Visualiser
 
       </a>
 
-      <a href="phosphenogram_web_v2.html"
-         class="tool-button tool-phosphene">
+      <!-- Neuroanatomy -->
 
-        <strong>
+      <a
+        href="neuroanatomy_brain_dissection.html"
+        class="home-button research-tool"
+        title="Interactive neuroanatomy, brain dissection and ex vivo MRI"
+        style="background-color: #00897b;">
 
-          ✨ Phosphenogram
-
-        </strong>
-
-        <span>
-
-          Phosphene Drawing Tool
-
-        </span>
+        Neuroanatomy, Brain Dissection<br>
+        and Ex Vivo MRI
 
       </a>
 
-      <a href="BinocularRivalry.html"
-         class="tool-button tool-rivalry-original">
+      <!-- Phosphenogram -->
 
-        <strong>
+      <a
+        href="phosphenogram_web_v2.html"
+        class="home-button research-tool"
+        title="Online phosphene drawing and visual perception research tool"
+        style="background-color: #222222;">
 
-          Binocular Rivalry Experiment
-
-        </strong>
-
-        <span>
-
-          Original Edition
-
-        </span>
+        ✨ Phosphenogram<br>
+        Phosphene Drawing Tool
 
       </a>
 
-      <a href="BinocularRivalry_Research.html"
-         class="tool-button tool-rivalry-research">
+      <!-- Binocular rivalry: Original Edition -->
 
-        <strong>
+      <a
+        href="BinocularRivalry.html"
+        class="home-button research-tool"
+        title="Online binocular rivalry experiment for visual perception research"
+        style="background-color: #455a64;">
 
-          Binocular Rivalry Experiment
+        Binocular Rivalry Experiment<br>
+        Original Edition
 
-        </strong>
+      </a>
 
-        <span>
+      <!-- Binocular rivalry: Research Edition -->
 
-          Research Edition
+      <a
+        href="BinocularRivalry_Research.html"
+        class="home-button research-tool"
+        title="Binocular rivalry research application for neuroscience and neuro-ophthalmology"
+        style="background-color: #37474f;">
 
-        </span>
+        Binocular Rivalry Experiment<br>
+        Research Edition
 
       </a>
 
@@ -1258,25 +674,20 @@
         Remy Cohan<br>
 
         <small>
-
           <a href="mailto:remycohan@neuropsis.org">
-
             remycohan@neuropsis.org
-
           </a>
-
         </small>
 
       </p>
 
     </div>
 
-    <!-- ====================================================
-         ORIGINAL PAPAYA VIEWER CONTAINER
+    <!-- ===================================================
+         PAPAYA MRI VIEWER
 
-         Keep this empty.
-         Papaya creates its own internal elements.
-         ==================================================== -->
+         Original container structure preserved.
+         =================================================== -->
 
     <div class="content">
 
@@ -1290,14 +701,15 @@
 
   </div>
 
+  <!-- =====================================================
+       ORIGINAL PAPAYA INITIALISATION AND RESIZING
+
+       No automatic contrast module.
+       No changes to image intensities.
+       No changes to the original MNI152 configuration.
+       ===================================================== -->
+
   <script type="text/javascript">
-
-    /* ======================================================
-       ORIGINAL PAPAYA INITIALISATION
-
-       The MNI image, atlas configuration and original
-       viewer parameters remain unchanged.
-       ====================================================== */
 
     var params = {
 
@@ -1319,9 +731,9 @@
 
     };
 
-    /* ======================================================
-       ORIGINAL PAPAYA RESIZING
-       ====================================================== */
+    /* =====================================================
+       Resize Papaya using its existing internal methods
+       ===================================================== */
 
     function resizePapaya() {
 
@@ -1347,50 +759,16 @@
 
     }
 
-    /* ======================================================
-       ORIGINAL CONTROL POSITIONING
-
-       Restore normal positioning when switching to mobile.
-       ====================================================== */
+    /* =====================================================
+       Original Papaya control positioning
+       ===================================================== */
 
     function tuckPapayaControls() {
 
-      const container = document.getElementById(
-        'papayaContainer'
-      );
+      const container =
+        document.getElementById('papayaContainer');
 
-      if (!container) {
-
-        return;
-
-      }
-
-      if (window.innerWidth <= 768) {
-
-        container.querySelectorAll(
-          '.papaya-control-tucked'
-        ).forEach(btn => {
-
-          btn.classList.remove('papaya-control-tucked');
-
-          [
-
-            'position',
-            'left',
-            'top',
-            'right',
-            'bottom',
-            'margin',
-            'z-index',
-            'pointer-events'
-
-          ].forEach(property => {
-
-            btn.style.removeProperty(property);
-
-          });
-
-        });
+      if (!container || window.innerWidth <= 768) {
 
         return;
 
@@ -1398,13 +776,11 @@
 
       const rect = container.getBoundingClientRect();
 
-      const menuBar = container.querySelector(
-        '.papaya-menu-bar'
-      );
+      const menuBar =
+        container.querySelector('.papaya-menu-bar');
 
-      const displayBar = container.querySelector(
-        '.papaya-display'
-      );
+      const displayBar =
+        container.querySelector('.papaya-display');
 
       const imageTop = menuBar
 
@@ -1419,19 +795,15 @@
         : rect.bottom - 42;
 
       const rightPaneLeft =
-
         rect.left + (rect.width * 0.666);
 
       const upperPaneBottom =
-
         imageTop + ((imageBottom - imageTop) / 2);
 
       const buttons = Array.from(
 
         container.querySelectorAll(
-
           'button, input[type="button"], input[type="submit"]'
-
         )
 
       );
@@ -1495,9 +867,7 @@
       const goOrigin = buttons.find(btn => {
 
         return buttonText(btn)
-
           .toLowerCase()
-
           .includes('go to origin');
 
       });
@@ -1505,9 +875,7 @@
       const swapView = buttons.find(btn => {
 
         return buttonText(btn)
-
           .toLowerCase()
-
           .includes('swap view');
 
       });
@@ -1526,13 +894,16 @@
 
       );
 
-      /* Axial controls */
+      /*
+        Main axial window:
+        Position Go to Centre and Go to Origin
+        in the lower-left corner.
+      */
 
       if (goCenter) {
 
-        const y = imageBottom -
-
-          goCenter.offsetHeight - 8;
+        const y =
+          imageBottom - goCenter.offsetHeight - 8;
 
         placeFixed(
 
@@ -1560,13 +931,16 @@
 
       }
 
-      /* Swap view control */
+      /*
+        Swap View:
+        Position in the lower-left corner
+        of the right-side viewing window.
+      */
 
       if (swapView) {
 
-        const y = imageBottom -
-
-          swapView.offsetHeight - 8;
+        const y =
+          imageBottom - swapView.offsetHeight - 8;
 
         placeFixed(
 
@@ -1580,17 +954,25 @@
 
       }
 
-      /* Sagittal zoom controls */
+      /*
+        Sagittal zoom controls:
+        Keep the + and - buttons away from the
+        top-right feature icons.
+      */
 
       if (plusButton && minusButton) {
 
         const x = rightPaneLeft + 8;
 
-        const y = upperPaneBottom -
+        const y =
+
+          upperPaneBottom -
 
           plusButton.offsetHeight -
 
-          minusButton.offsetHeight - 14;
+          minusButton.offsetHeight -
+
+          14;
 
         placeFixed(
 
@@ -1622,33 +1004,87 @@
 
     }
 
-    /* ======================================================
-       ORIGINAL SCROLL BEHAVIOUR
-       ====================================================== */
+    /* =====================================================
+       Initialise Papaya and load the MNI152 reference brain
 
-    function fixScrollBehavior() {
+       Preserve the original working initialisation.
+       ===================================================== */
 
-      const container = document.getElementById(
+    window.onload = function() {
 
-        'papayaContainer'
+      papaya.Container.addViewer(
+
+        'papayaContainer',
+
+        params
 
       );
 
-      if (!container || container.dataset.scrollFixed) {
+      /*
+        Allow the initial layout to settle before
+        resizing and positioning the controls.
+      */
+
+      setTimeout(function() {
+
+        resizePapaya();
+
+        fixScrollBehavior();
+
+        tuckPapayaControls();
+
+      }, 500);
+
+      setTimeout(function() {
+
+        resizePapaya();
+
+        tuckPapayaControls();
+
+      }, 1000);
+
+      setTimeout(tuckPapayaControls, 1500);
+
+    };
+
+    /* =====================================================
+       Browser window resizing
+       ===================================================== */
+
+    window.addEventListener('resize', function() {
+
+      setTimeout(function() {
+
+        resizePapaya();
+
+        tuckPapayaControls();
+
+      }, 150);
+
+    });
+
+    /* =====================================================
+       Original mouse and touch scrolling behaviour
+       ===================================================== */
+
+    function fixScrollBehavior() {
+
+      const container =
+        document.getElementById('papayaContainer');
+
+      if (!container) {
 
         return;
 
       }
 
-      container.dataset.scrollFixed = 'true';
-
       container.addEventListener(
 
         'wheel',
 
-        function(event) {
+        function(e) {
 
-          event.preventDefault();
+          e.preventDefault();
 
         },
 
@@ -1660,17 +1096,11 @@
 
         'touchmove',
 
-        function(event) {
+        function(e) {
 
-          if (
+          if (e.target && e.target.tagName === 'CANVAS') {
 
-            event.target &&
-
-            event.target.tagName === 'CANVAS'
-
-          ) {
-
-            event.preventDefault();
+            e.preventDefault();
 
           }
 
@@ -1697,1162 +1127,6 @@
       );
 
     }
-
-    /* ======================================================
-       ORIGINAL WINDOW LOAD AND RESIZE
-
-       Do not change Papaya's working startup sequence.
-       ====================================================== */
-
-    window.onload = function() {
-
-      papaya.Container.addViewer(
-
-        'papayaContainer',
-
-        params
-
-      );
-
-      setTimeout(function() {
-
-        resizePapaya();
-
-        fixScrollBehavior();
-
-        tuckPapayaControls();
-
-      }, 500);
-
-      setTimeout(function() {
-
-        resizePapaya();
-
-        tuckPapayaControls();
-
-      }, 1000);
-
-      setTimeout(
-
-        tuckPapayaControls,
-
-        1500
-
-      );
-
-    };
-
-    window.addEventListener('resize', function() {
-
-      setTimeout(function() {
-
-        resizePapaya();
-
-        tuckPapayaControls();
-
-      }, 150);
-
-    });
-
-  </script>
-
-  <!-- ======================================================
-       OPTIONAL MRI CONTRAST MODULE
-
-       Completely separate from Papaya's initialisation.
-
-       No modification of image loading, atlas configuration,
-       canvas dimensions or the original Papaya library.
-
-       If a display API is unavailable, the MRI viewer
-       continues to work normally.
-       ====================================================== -->
-
-  <script type="text/javascript">
-
-    (function() {
-
-      'use strict';
-
-      const $ = id => document.getElementById(id);
-
-      const originalSettings = new WeakMap();
-
-      const cachedDistributions = new WeakMap();
-
-      let initialReference = null;
-
-      let referenceDetected = false;
-
-      let lastScreenVolume = null;
-
-      let pendingContrast = null;
-
-      let observerTimer = null;
-
-      const presets = {
-
-        balanced: {
-
-          lower: 0.01,
-
-          upper: 0.99
-
-        },
-
-        enhanced: {
-
-          lower: 0.05,
-
-          upper: 0.95
-
-        },
-
-        wide: {
-
-          lower: 0.001,
-
-          upper: 0.999
-
-        }
-
-      };
-
-      /* ====================================================
-         Viewer access
-         ==================================================== */
-
-      function getViewer() {
-
-        try {
-
-          return window.papayaContainers?.[0]?.viewer
-
-            || null;
-
-        } catch (error) {
-
-          return null;
-
-        }
-
-      }
-
-      function getScreenVolume() {
-
-        const viewer = getViewer();
-
-        if (
-
-          !viewer ||
-
-          !Array.isArray(viewer.screenVolumes) ||
-
-          !viewer.screenVolumes.length
-
-        ) {
-
-          return null;
-
-        }
-
-        return viewer.screenVolumes[0] || null;
-
-      }
-
-      function volumeName(screenVolume) {
-
-        if (!screenVolume) {
-
-          return '';
-
-        }
-
-        const volume = screenVolume.volume;
-
-        const name =
-
-          volume?.fileName ||
-
-          screenVolume.fileName ||
-
-          volume?.name ||
-
-          screenVolume.name ||
-
-          '';
-
-        return String(name);
-
-      }
-
-      function isReference(screenVolume) {
-
-        if (!screenVolume) {
-
-          return false;
-
-        }
-
-        if (
-
-          initialReference &&
-
-          screenVolume.volume === initialReference
-
-        ) {
-
-          return true;
-
-        }
-
-        const filename = volumeName(screenVolume)
-
-          .split(/[\\/]/)
-
-          .pop();
-
-        return /^mni152\.nii(?:\.gz)?$/i.test(
-
-          filename
-
-        );
-
-      }
-
-      function isVolumeReady(screenVolume) {
-
-        if (
-
-          !screenVolume ||
-
-          !screenVolume.volume ||
-
-          !screenVolume.volume.header ||
-
-          !screenVolume.volume.imageData
-
-        ) {
-
-          return false;
-
-        }
-
-        return (
-
-          Number.isFinite(screenVolume.screenMin) &&
-
-          Number.isFinite(screenVolume.screenMax) &&
-
-          screenVolume.screenMax >
-
-          screenVolume.screenMin
-
-        );
-
-      }
-
-      function supportsContrast(screenVolume) {
-
-        return Boolean(
-
-          screenVolume &&
-
-          typeof screenVolume.updateScreenRange ===
-
-            'function'
-
-        );
-
-      }
-
-      function setContrastStatus(message, type = '') {
-
-        const status = $('contrastStatus');
-
-        status.textContent = message;
-
-        status.className = type;
-
-      }
-
-      /* ====================================================
-         Save original image presentation settings
-         ==================================================== */
-
-      function rememberOriginal(screenVolume) {
-
-        if (
-
-          !screenVolume ||
-
-          originalSettings.has(screenVolume)
-
-        ) {
-
-          return;
-
-        }
-
-        originalSettings.set(screenVolume, {
-
-          min: screenVolume.screenMin,
-
-          max: screenVolume.screenMax,
-
-          interpolation: screenVolume.interpolation
-
-        });
-
-      }
-
-      /* ====================================================
-         Read a representative sample of MRI voxel intensities
-
-         Sample through Papaya's own voxel accessor rather
-         than assuming the raw image buffer contains scaled
-         intensity values.
-
-         No voxel values are modified.
-         ==================================================== */
-
-      function sampleIntensityDistribution(screenVolume) {
-
-        const volume = screenVolume.volume;
-
-        const frame = Number.isInteger(
-
-          screenVolume.currentTimepoint
-
-        )
-
-          ? screenVolume.currentTimepoint
-
-          : 0;
-
-        const cached = cachedDistributions.get(volume);
-
-        if (cached && cached.frame === frame) {
-
-          return cached.values;
-
-        }
-
-        if (
-
-          typeof volume.getVoxelAtIndex !== 'function'
-
-        ) {
-
-          throw new Error(
-
-            'Automatic contrast is unavailable for this image.'
-
-          );
-
-        }
-
-        const dimensions = volume.header.imageDimensions;
-
-        const nx = Number(dimensions?.xDim);
-
-        const ny = Number(dimensions?.yDim);
-
-        const nz = Number(dimensions?.zDim);
-
-        if (
-
-          !Number.isSafeInteger(nx) ||
-
-          !Number.isSafeInteger(ny) ||
-
-          !Number.isSafeInteger(nz) ||
-
-          nx < 1 ||
-
-          ny < 1 ||
-
-          nz < 1
-
-        ) {
-
-          throw new Error(
-
-            'Image dimensions are not available yet.'
-
-          );
-
-        }
-
-        const total = nx * ny * nz;
-
-        if (!Number.isSafeInteger(total)) {
-
-          throw new Error(
-
-            'The image is too large for automatic sampling.'
-
-          );
-
-        }
-
-        const targetSamples = 60000;
-
-        const sampleCount = Math.min(
-
-          total,
-
-          targetSamples
-
-        );
-
-        const stride = total / sampleCount;
-
-        const values = [];
-
-        const planeSize = nx * ny;
-
-        for (
-
-          let sample = 0;
-
-          sample < sampleCount;
-
-          sample++
-
-        ) {
-
-          const index = Math.min(
-
-            total - 1,
-
-            Math.floor((sample + 0.5) * stride)
-
-          );
-
-          const z = Math.floor(index / planeSize);
-
-          const remainder = index - z * planeSize;
-
-          const y = Math.floor(remainder / nx);
-
-          const x = remainder - y * nx;
-
-          const value = volume.getVoxelAtIndex(
-
-            x,
-
-            y,
-
-            z,
-
-            frame,
-
-            true
-
-          );
-
-          if (
-
-            Number.isFinite(value) &&
-
-            value !== 0
-
-          ) {
-
-            values.push(value);
-
-          }
-
-        }
-
-        if (values.length < 10) {
-
-          throw new Error(
-
-            'Insufficient image intensities for automatic contrast.'
-
-          );
-
-        }
-
-        values.sort((a, b) => a - b);
-
-        cachedDistributions.set(volume, {
-
-          frame,
-
-          values
-
-        });
-
-        return values;
-
-      }
-
-      /* ====================================================
-         Percentile calculation
-         ==================================================== */
-
-      function percentile(sortedValues, fraction) {
-
-        const index =
-
-          (sortedValues.length - 1) * fraction;
-
-        const lower = Math.floor(index);
-
-        const upper = Math.ceil(index);
-
-        const weight = index - lower;
-
-        return sortedValues[lower] +
-
-          (sortedValues[upper] - sortedValues[lower]) *
-
-          weight;
-
-      }
-
-      /* ====================================================
-         Apply an intensity display range
-         ==================================================== */
-
-      function setDisplayRange(screenVolume, min, max) {
-
-        if (
-
-          !Number.isFinite(min) ||
-
-          !Number.isFinite(max) ||
-
-          max <= min
-
-        ) {
-
-          throw new Error(
-
-            'The calculated display range is invalid.'
-
-          );
-
-        }
-
-        const viewer = getViewer();
-
-        if (
-
-          !viewer ||
-
-          typeof viewer.drawViewer !== 'function' ||
-
-          !supportsContrast(screenVolume)
-
-        ) {
-
-          throw new Error(
-
-            'Use the original viewer contrast controls for this image.'
-
-          );
-
-        }
-
-        const previousMin = screenVolume.screenMin;
-
-        const previousMax = screenVolume.screenMax;
-
-        try {
-
-          screenVolume.screenMin = min;
-
-          screenVolume.screenMax = max;
-
-          screenVolume.updateScreenRange();
-
-          viewer.drawViewer(true);
-
-        } catch (error) {
-
-          // Restore the previous range if the library
-          // rejects the display operation.
-
-          screenVolume.screenMin = previousMin;
-
-          screenVolume.screenMax = previousMax;
-
-          try {
-
-            screenVolume.updateScreenRange();
-
-            viewer.drawViewer(true);
-
-          } catch (_) {}
-
-          throw error;
-
-        }
-
-      }
-
-      /* ====================================================
-         Smooth interpolation
-
-         Only affects user-loaded images.
-         Keep the MNI reference presentation unchanged.
-         ==================================================== */
-
-      function applyInterpolation(screenVolume) {
-
-        if (
-
-          !screenVolume ||
-
-          isReference(screenVolume)
-
-        ) {
-
-          return;
-
-        }
-
-        if (
-
-          typeof screenVolume.interpolation !== 'boolean'
-
-        ) {
-
-          return;
-
-        }
-
-        const viewer = getViewer();
-
-        if (
-
-          !viewer ||
-
-          typeof viewer.drawViewer !== 'function'
-
-        ) {
-
-          return;
-
-        }
-
-        const previous = screenVolume.interpolation;
-
-        try {
-
-          screenVolume.interpolation =
-
-            $('smoothInterpolation').checked;
-
-          viewer.drawViewer(true);
-
-        } catch (error) {
-
-          screenVolume.interpolation = previous;
-
-          console.warn(
-
-            'Interpolation adjustment unavailable:',
-
-            error
-
-          );
-
-        }
-
-      }
-
-      /* ====================================================
-         Automatic MRI contrast
-         ==================================================== */
-
-      function applyAutomaticContrast(
-
-        screenVolume = getScreenVolume()
-
-      ) {
-
-        if (
-
-          !isVolumeReady(screenVolume)
-
-        ) {
-
-          return;
-
-        }
-
-        if (isReference(screenVolume)) {
-
-          setContrastStatus(
-
-            'Original MNI152 contrast preserved.'
-
-          );
-
-          return;
-
-        }
-
-        try {
-
-          rememberOriginal(screenVolume);
-
-          const selectedPreset =
-
-            presets[$('contrastPreset').value] ||
-
-            presets.balanced;
-
-          const values = sampleIntensityDistribution(
-
-            screenVolume
-
-          );
-
-          const lower = percentile(
-
-            values,
-
-            selectedPreset.lower
-
-          );
-
-          const upper = percentile(
-
-            values,
-
-            selectedPreset.upper
-
-          );
-
-          setDisplayRange(
-
-            screenVolume,
-
-            lower,
-
-            upper
-
-          );
-
-          applyInterpolation(screenVolume);
-
-          $('restoreContrast').disabled = false;
-
-          setContrastStatus(
-
-            'Automatic MRI contrast applied.',
-
-            'success'
-
-          );
-
-        } catch (error) {
-
-          console.warn(
-
-            'Automatic contrast:',
-
-            error
-
-          );
-
-          setContrastStatus(
-
-            'Use the viewer’s original contrast controls for this image.'
-
-          );
-
-        }
-
-      }
-
-      /* ====================================================
-         Restore original image contrast
-         ==================================================== */
-
-      function restoreOriginalContrast() {
-
-        const screenVolume = getScreenVolume();
-
-        if (
-
-          !screenVolume ||
-
-          isReference(screenVolume)
-
-        ) {
-
-          return;
-
-        }
-
-        const original = originalSettings.get(
-
-          screenVolume
-
-        );
-
-        if (!original) {
-
-          return;
-
-        }
-
-        try {
-
-          setDisplayRange(
-
-            screenVolume,
-
-            original.min,
-
-            original.max
-
-          );
-
-          if (
-
-            typeof original.interpolation === 'boolean'
-
-          ) {
-
-            screenVolume.interpolation =
-
-              original.interpolation;
-
-            $('smoothInterpolation').checked =
-
-              original.interpolation;
-
-          }
-
-          const viewer = getViewer();
-
-          viewer?.drawViewer?.(true);
-
-          $('restoreContrast').disabled = true;
-
-          setContrastStatus(
-
-            'Original image contrast restored.',
-
-            'success'
-
-          );
-
-        } catch (error) {
-
-          setContrastStatus(
-
-            'Use the viewer’s original contrast controls.'
-
-          );
-
-        }
-
-      }
-
-      /* ====================================================
-         Update display controls
-
-         Wait until Papaya has fully loaded the image.
-         ==================================================== */
-
-      function updateDisplayControls(screenVolume) {
-
-        const ready = isVolumeReady(screenVolume);
-
-        const reference = isReference(screenVolume);
-
-        $('applyContrast').disabled =
-
-          !ready ||
-
-          reference ||
-
-          !supportsContrast(screenVolume);
-
-        $('restoreContrast').disabled = true;
-
-        $('contrastPreset').disabled =
-
-          !ready || reference;
-
-        $('smoothInterpolation').disabled =
-
-          !ready ||
-
-          reference ||
-
-          typeof screenVolume?.interpolation !== 'boolean';
-
-      }
-
-      /* ====================================================
-         Detect newly loaded MRI images
-
-         This observes the existing viewer without replacing
-         its file selection or drag-and-drop functionality.
-         ==================================================== */
-
-      function observeCurrentImage() {
-
-        try {
-
-          const screenVolume = getScreenVolume();
-
-          if (!screenVolume) {
-
-            if (referenceDetected) {
-
-              lastScreenVolume = null;
-
-              $('currentImageName').textContent =
-
-                'No image loaded';
-
-              setContrastStatus(
-
-                'Drag and drop your MRI or use File → Add Image.'
-
-              );
-
-            }
-
-            updateDisplayControls(null);
-
-            return;
-
-          }
-
-          if (!isVolumeReady(screenVolume)) {
-
-            return;
-
-          }
-
-          // The first fully loaded base image is the
-          // original MNI152 reference.
-
-          if (!referenceDetected) {
-
-            initialReference = screenVolume.volume;
-
-            referenceDetected = true;
-
-          }
-
-          if (screenVolume === lastScreenVolume) {
-
-            return;
-
-          }
-
-          lastScreenVolume = screenVolume;
-
-          rememberOriginal(screenVolume);
-
-          updateDisplayControls(screenVolume);
-
-          if (pendingContrast !== null) {
-
-            clearTimeout(pendingContrast);
-
-            pendingContrast = null;
-
-          }
-
-          if (isReference(screenVolume)) {
-
-            $('currentImageName').textContent =
-
-              'MNI152 reference brain';
-
-            setContrastStatus(
-
-              'MNI152 anatomical reference loaded.',
-
-              'success'
-
-            );
-
-            return;
-
-          }
-
-          $('currentImageName').textContent =
-
-            volumeName(screenVolume) ||
-
-            'User-loaded MRI image';
-
-          setContrastStatus(
-
-            'MRI image loaded.',
-
-            'success'
-
-          );
-
-          // Allow Papaya to finish any remaining
-          // image-loading and rendering operations.
-
-          pendingContrast = setTimeout(function() {
-
-            pendingContrast = null;
-
-            if (
-
-              getScreenVolume() !== screenVolume ||
-
-              !isVolumeReady(screenVolume)
-
-            ) {
-
-              return;
-
-            }
-
-            if ($('autoContrast').checked) {
-
-              applyAutomaticContrast(screenVolume);
-
-            } else {
-
-              applyInterpolation(screenVolume);
-
-            }
-
-            schedulePapayaControlTuck();
-
-          }, 350);
-
-        } catch (error) {
-
-          // Optional display enhancements must never
-          // interrupt normal Papaya operation.
-
-          console.warn(
-
-            'MRI display observer:',
-
-            error
-
-          );
-
-        }
-
-      }
-
-      /* ====================================================
-         Interface events
-         ==================================================== */
-
-      $('applyContrast').addEventListener(
-
-        'click',
-
-        function() {
-
-          applyAutomaticContrast();
-
-        }
-
-      );
-
-      $('restoreContrast').addEventListener(
-
-        'click',
-
-        restoreOriginalContrast
-
-      );
-
-      $('smoothInterpolation').addEventListener(
-
-        'change',
-
-        function() {
-
-          applyInterpolation(getScreenVolume());
-
-        }
-
-      );
-
-      $('restoreMNI').addEventListener(
-
-        'click',
-
-        function() {
-
-          // Reload the original page rather than trying
-          // to reconstruct Papaya's atlas internally.
-          // This reliably restores the original startup.
-
-          window.location.reload();
-
-        }
-
-      );
-
-      /* ====================================================
-         Initialise optional settings AFTER Papaya startup
-
-         No Papaya methods are called during page creation.
-         ==================================================== */
-
-      window.addEventListener('load', function() {
-
-        setTimeout(function() {
-
-          observeCurrentImage();
-
-          observerTimer = setInterval(
-
-            observeCurrentImage,
-
-            750
-
-          );
-
-        }, 1500);
-
-      });
-
-      /* ====================================================
-         Clean up
-         ==================================================== */
-
-      window.addEventListener('pagehide', function(event) {
-
-        if (event.persisted) {
-
-          return;
-
-        }
-
-        if (observerTimer !== null) {
-
-          clearInterval(observerTimer);
-
-        }
-
-        if (pendingContrast !== null) {
-
-          clearTimeout(pendingContrast);
-
-        }
-
-      });
-
-    })();
 
   </script>
 
