@@ -1,992 +1,3854 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="canonical" href="https://neuropsis.org/simulations_ml.html">
-    <meta name="description" content="Overview of my work in neural data simulation and machine learning.">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- ================= SEO ================= -->
+
     <title>Simulation and Machine Learning | Remy Cohan</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="canonical"
+          href="https://neuropsis.org/simulations_ml.html">
+
+    <meta name="description"
+          content="Interactive computational neuroscience simulations by Remy Cohan, including the Hodgkin-Huxley action potential model, McCulloch-Pitts neuron, neural networks, TMS electric field modelling and machine learning for motor evoked potentials.">
+
+    <meta name="author" content="Remy Cohan">
+
+    <meta name="keywords"
+          content="Remy Cohan, Rémy Cohan, Neuropsis, computational neuroscience, neuroscience simulation, Hodgkin Huxley model, Hodgkin Huxley simulator, interactive action potential simulation, McCulloch Pitts neuron, binary threshold model, neural networks, machine learning, neuronal excitability, membrane potential, sodium channels, potassium channels, TMS, transcranial magnetic stimulation, electric field modelling, motor evoked potentials, propofol, neuroimaging, clinical neuroscience, Python, neuroscience education">
+
+    <meta name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <meta name="theme-color" content="#151719">
+
+    <!-- ================= OPEN GRAPH ================= -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:site_name" content="Neuropsis">
+
+    <meta property="og:title"
+          content="Simulation and Machine Learning | Remy Cohan">
+
+    <meta property="og:description"
+          content="Explore interactive Hodgkin-Huxley and McCulloch-Pitts neuron simulations, action potentials, TMS electric fields and machine learning applications in neuroscience.">
+
+    <meta property="og:url"
+          content="https://neuropsis.org/simulations_ml.html">
+
+    <meta property="og:image"
+          content="https://neuropsis.org/images/e_field_simulation_Remy.png">
+
+    <meta property="og:image:alt"
+          content="Computational modelling of transcranial magnetic stimulation electric fields">
+
+    <!-- ================= TWITTER ================= -->
+
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="Computational Neuroscience and Machine Learning | Remy Cohan">
+
+    <meta name="twitter:description"
+          content="Interactive neuronal simulations, computational modelling and machine learning applications in neuroscience.">
+
+    <meta name="twitter:image"
+          content="https://neuropsis.org/images/e_field_simulation_Remy.png">
+
+    <!-- ================= FONTS ================= -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <!-- ================= ICONS ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
 
     <style>
-        /* --- My style, that's right! --- */
+
+        /* ==================================================
+           COLOUR PALETTE
+           Consistent with the Current Projects page.
+           ================================================== */
+
+        :root {
+            --page-background: #151719;
+            --header-background: #000000;
+            --nav-background: #080909;
+            --nav-active: #27292b;
+            --nav-hover: #202326;
+
+            --champagne: #b49b77;
+            --champagne-light: #d8c4a7;
+
+            --paper: #f5f4f0;
+            --text: #2f2f2f;
+            --heading: #202326;
+
+            --link: #354958;
+            --link-hover: #806849;
+
+            --panel: #ffffff;
+            --panel-background: #eeede9;
+            --panel-border: #d9d5cc;
+
+            --sodium: #23854c;
+            --potassium: #2980b9;
+            --stimulation: #c84b3b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', Arial, sans-serif;
             margin: 0;
             padding: 0;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #f7f9fc, #dfe6e9);
+            line-height: 1.75;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--page-background);
+
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* touche pas s'il te plaît!!!! */
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--champagne);
+            outline-offset: 3px;
+        }
+
+        /* ==================================================
+           HEADER
+           Touche pas s'il te plaît!
+           Original black Neuropsis logo retained.
+           ================================================== */
+
         header.logo-header {
-            height: 190px; /* fixed, elegant, no jumping, just like me */
+            height: 190px;
+
             background-image: url("images/Logo_small.png");
-            background-size: cover;        /* fills width cleanly */
-            background-position: center 55%;   /* logo stays centred */
+
+            background-size: cover;
+
+            background-position: center 55%;
+
             background-repeat: no-repeat;
-            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.18);
+
+            background-color: var(--header-background);
+
+            position: relative;
         }
 
-        /* NAV */
+        /* ==================================================
+           NAVIGATION
+           Same styling as the Current Projects page.
+           ================================================== */
+
         nav {
             position: relative;
+
             display: flex;
+
             justify-content: center;
-            gap: 20px;
-            padding: 10px 0;
-            background-color: #000;
-            box-shadow: none;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            padding: 18px 16px;
+
+            background-color: var(--nav-background);
+
+            border-top:
+                1px solid rgba(180, 155, 119, 0.12);
+
+            border-bottom:
+                1px solid rgba(180, 155, 119, 0.30);
         }
 
         nav a {
-            color: #fff;
+            color: #f1f2f3;
+
             text-decoration: none;
-            padding: 10px 16px;
+
+            padding: 12px 18px;
+
+            border-radius: 5px;
+
+            font-size: 0.90rem;
+
             font-weight: 500;
-            white-space: nowrap;
+
+            letter-spacing: 0.015em;
+
+            position: relative;
+
+            text-align: center;
+
+            transition:
+                background-color 0.25s ease,
+                color 0.25s ease;
         }
 
         nav a:hover {
-            color: #d0d0d0;
+            background-color: var(--nav-hover);
+
+            color: var(--champagne-light);
         }
 
-        /* Burger king, combo 1, with bacon: Hamburger button sits INSIDE nav, left side, never blocks banner */
-        .quicklinks-btn {
+        nav a.active {
+            background-color: var(--nav-active);
+
+            color: var(--champagne-light);
+        }
+
+        nav a::after {
+            content: "";
+
             position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 40px;
-            width: 44px;
-            border: 1px solid rgba(255,255,255,0.18);
-            background: rgba(255,255,255,0.06);
-            color: #fff;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 18px;
-            line-height: 1;
-            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+
+            left: 15%;
+            right: 15%;
+            bottom: 6px;
+
+            height: 1.5px;
+
+            background: transparent;
+
+            transition: background 0.25s ease;
         }
 
-        .quicklinks-btn:hover {
-            background: rgba(255,255,255,0.10);
-            border-color: rgba(255,255,255,0.28);
+        nav a.active::after {
+            background: var(--champagne);
         }
 
-        .quicklinks-btn:active {
-            transform: translateY(-50%) scale(0.98);
+        @media (hover: hover) {
+            nav a:hover::after {
+                background: var(--champagne);
+            }
         }
 
-        /* --- QUICK LINKS SIDEBAR (click 2 open) --- */
-        .sidebar-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.45);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-            z-index: 1000;
-        }
+        /* ==================================================
+           QUICK LINKS SIDEBAR
+           Match the Current Projects page.
+           ================================================== */
 
         .sidebar {
             position: fixed;
+
             top: 0;
             left: 0;
-            height: 100%;
+
             width: 280px;
-            background-color: #0b0f14; /* premium dark */
-            box-shadow: 10px 0px 30px rgba(0, 0, 0, 0.35);
-            transform: translateX(-105%);
-            transition: transform 0.25s ease;
-            z-index: 1001;
-            padding: 18px 18px 14px 18px;
-            box-sizing: border-box;
+
+            height: 100%;
+            height: 100dvh;
+
             overflow-y: auto;
+
+            padding: 35px 25px;
+
+            background: #171a1d;
+
+            border-right:
+                1px solid rgba(180, 155, 119, 0.40);
+
+            box-shadow:
+                5px 0 25px rgba(0, 0, 0, 0.25);
+
+            transform: translateX(-100%);
+
+            visibility: hidden;
+
+            transition:
+                transform 0.3s ease,
+                visibility 0.3s;
+
+            z-index: 1100;
         }
 
         .sidebar.open {
             transform: translateX(0);
+
+            visibility: visible;
+        }
+
+        .sidebar h3 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+
+            font-weight: 400;
+
+            font-size: 1.1rem;
+
+            color: var(--champagne-light);
+
+            margin: 30px 0 22px;
+
+            padding-bottom: 12px;
+
+            border-bottom: 1px solid var(--champagne);
+        }
+
+        .sidebar a {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            color: #e9e9e9;
+
+            font-size: 0.88rem;
+
+            line-height: 1.6;
+
+            text-decoration: none;
+
+            padding: 12px 0;
+
+            transition: color 0.2s ease;
+        }
+
+        .sidebar a i {
+            color: var(--champagne);
+
+            margin-top: 4px;
+
+            width: 18px;
+
+            flex-shrink: 0;
+        }
+
+        .sidebar a:hover {
+            color: var(--champagne-light);
+        }
+
+        .sidebar-tab {
+            position: fixed;
+
+            left: 0;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: #22272b;
+
+            color: var(--champagne-light);
+
+            padding: 13px 10px;
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.45);
+
+            border-left: 0;
+
+            border-top-right-radius: 5px;
+
+            border-bottom-right-radius: 5px;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            z-index: 1000;
+
+            transition:
+                background-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .sidebar-tab:hover {
+            background: #34393d;
+
+            color: #ffffff;
+        }
+
+        .sidebar-close {
+            position: absolute;
+
+            top: 15px;
+            right: 18px;
+
+            background: transparent;
+
+            border: none;
+
+            color: var(--champagne-light);
+
+            font-size: 26px;
+
+            line-height: 1;
+
+            padding: 5px;
+
+            cursor: pointer;
+        }
+
+        .sidebar-close:hover {
+            color: #ffffff;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.45);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 0.3s ease,
+                visibility 0.3s;
+
+            z-index: 1050;
         }
 
         .sidebar-overlay.open {
             opacity: 1;
-            pointer-events: auto;
+
+            visibility: visible;
         }
 
-        .sidebar-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 12px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.10);
-        }
-
-        .sidebar h3 {
-            margin: 0;
-            color: #fff;
-            font-size: 1.05em;
-            letter-spacing: 0.2px;
-        }
-
-        .sidebar-close {
-            border: 1px solid rgba(255,255,255,0.18);
-            background: rgba(255,255,255,0.06);
-            color: #fff;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            padding: 8px 10px;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .sidebar-close:hover {
-            background: rgba(255,255,255,0.10);
-            border-color: rgba(255,255,255,0.28);
-        }
-
-        .sidebar a {
-            color: #e8e8e8;
-            text-decoration: none;
-            display: block;
-            padding: 10px 10px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.06);
-            transition: background 0.2s, border-color 0.2s, transform 0.12s;
-            font-size: 0.95em;
-        }
-
-        .sidebar a:hover {
-            background: rgba(255,255,255,0.07);
-            border-color: rgba(255,255,255,0.14);
-            transform: translateX(2px);
-        }
-
-        /* sidebar tab is no longer needed visually, yeah! */
-        .sidebar-tab { display: none; }
+        /* ==================================================
+           MAIN CONTENT
+           ================================================== */
 
         main {
-            margin-left: 0;
-            padding: 40px;
-            background-color: #ffffff;
-            box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.1);
+            max-width: 1220px;
+
+            margin: 45px auto;
+
+            padding: 40px 45px 45px;
+
+            background: var(--paper);
+
             border-radius: 10px;
-            max-width: 1200px;
-            margin: 20px auto;
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.40);
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.16),
+                0 2px 6px rgba(0, 0, 0, 0.06);
         }
 
-        /* --- SIMULATION STYLES --- */
+        main h1 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+
+            font-size: 1.85rem;
+
+            font-weight: 400;
+
+            color: var(--heading);
+
+            margin: 0 0 28px;
+
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid var(--champagne);
+
+            letter-spacing: 0.005em;
+        }
+
+        main h2 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+
+            font-size: 1.35rem;
+
+            font-weight: 400;
+
+            line-height: 1.5;
+
+            color: var(--heading);
+
+            margin: 0 0 20px;
+        }
+
+        main section + section {
+            margin-top: 42px;
+
+            padding-top: 32px;
+
+            border-top: 1px solid var(--champagne);
+        }
+
+        main p {
+            line-height: 1.75;
+        }
+
+        main strong {
+            font-weight: 600;
+        }
+
+        /* ==================================================
+           EXPLANATORY PANELS
+           Champagne rather than bright blue.
+           ================================================== */
+
         .explanation-grid {
             display: grid;
-            grid-telate-columns: 1fr 1fr;
-            gap: 20px;
-            background: #f0f7fb;
-            border-left: 5px solid #2E86C1;
-            padding: 20px;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 26px;
+
+            background: #eeebe4;
+
+            border: 1px solid #ded6c8;
+
+            border-left: 4px solid var(--champagne);
+
+            padding: 22px;
+
             border-radius: 5px;
-            margin-bottom: 30px;
-            font-size: 0.9em;
+
+            margin-bottom: 26px;
+
+            font-size: 0.88rem;
         }
-        .exp-col h4 { margin-top: 0; color: #2E86C1; margin-bottom: 8px; }
-        .exp-col ul { margin: 0; padding-left: 20px; }
-        .exp-col li { margin-bottom: 5px; }
+
+        .exp-col {
+            min-width: 0;
+        }
+
+        .exp-col h4 {
+            margin: 0 0 10px;
+
+            color: #765f40;
+
+            font-size: 0.92rem;
+
+            font-weight: 600;
+        }
+
+        .exp-col ul {
+            margin: 0;
+
+            padding-left: 18px;
+        }
+
+        .exp-col li {
+            margin-bottom: 6px;
+
+            line-height: 1.65;
+        }
+
+        .exp-col li:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-col small {
+            color: #66625b;
+
+            font-size: 0.82rem;
+        }
+
+        /* ==================================================
+           SIMULATION CONTAINER
+
+           White scientific plotting surfaces.
+           Retain the original scientific colour coding.
+           ================================================== */
 
         .sim-container {
             display: flex;
+
             flex-wrap: wrap;
+
+            align-items: stretch;
+
             gap: 20px;
+
             justify-content: center;
+
             width: 100%;
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #e1e4e8;
-            margin-bottom: 40px;
-            box-sizing: border-box;
+
+            background: var(--panel-background);
+
+            padding: 18px;
+
+            border-radius: 7px;
+
+            border: 1px solid var(--panel-border);
+
+            margin-bottom: 25px;
         }
 
         .canvas-wrapper {
-            background: white;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            background: var(--panel);
+
+            padding: 12px;
+
+            border: 1px solid #e0ded7;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.04);
+
             position: relative;
+
             flex: 1 1 500px;
+
+            min-width: 0;
         }
 
         canvas {
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            background-color: #fff;
+            display: block;
+
+            border: 1px solid #e1e1de;
+
+            border-radius: 3px;
+
+            background-color: #ffffff;
+
             width: 100%;
+
             height: 350px;
         }
 
-        .controls {
-            flex: 1 1 300px;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        #mpCanvas {
+            height: 410px;
         }
 
-        .control-group { margin-bottom: 15px; }
+        /* ==================================================
+           SIMULATION CONTROLS
+           ================================================== */
+
+        .controls {
+            flex: 1 1 300px;
+
+            min-width: 0;
+
+            background: var(--panel);
+
+            padding: 20px;
+
+            border: 1px solid #e0ded7;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .control-group {
+            margin-bottom: 18px;
+        }
+
         .control-group h3 {
-            margin: 0 0 10px 0;
-            font-size: 1em;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 5px;
-            color: #555;
+            margin: 0 0 12px;
+
+            font-size: 0.90rem;
+
+            font-weight: 600;
+
+            border-bottom: 1px solid #dcd7cd;
+
+            padding-bottom: 7px;
+
+            color: var(--heading);
         }
 
         .slider-container {
             display: flex;
+
             align-items: center;
-            margin-bottom: 8px;
+
+            gap: 8px;
+
+            margin-bottom: 12px;
         }
-        .slider-label { flex: 2; font-size: 0.85em; font-weight: 500;}
-        input[type=range] { flex: 3; margin: 0 10px; cursor: pointer; }
-        .slider-value { flex: 1; text-align: right; font-family: monospace; font-size: 0.85em; color: #555; }
+
+        .slider-label {
+            flex: 2;
+
+            min-width: 0;
+
+            font-size: 0.82rem;
+
+            font-weight: 500;
+        }
+
+        input[type="range"] {
+            flex: 3;
+
+            width: 0;
+
+            min-width: 45px;
+
+            margin: 0 3px;
+
+            cursor: pointer;
+
+            accent-color: #917957;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #917957;
+
+            cursor: pointer;
+        }
+
+        .slider-value {
+            flex: 1.5;
+
+            text-align: right;
+
+            font-family:
+                'SFMono-Regular',
+                Consolas,
+                'Liberation Mono',
+                monospace;
+
+            font-size: 0.76rem;
+
+            font-variant-numeric: tabular-nums;
+
+            color: #555;
+
+            white-space: nowrap;
+        }
 
         .preset-btn {
-            padding: 6px 12px;
-            margin-right: 5px;
-            margin-bottom: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            background: #fff;
-            cursor: pointer;
-            font-size: 0.85em;
-            transition: all 0.2s;
-        }
-        .preset-btn:hover { background: #f0f0f0; border-color: #bbb; }
+            padding: 7px 12px;
 
-        /* Specific header colours, because in general I'm a very specific person */
-        .na-header { color: #27ae60 !important; border-bottom-color: #27ae60 !important; }
-        .k-header { color: #2980b9 !important; border-bottom-color: #2980b9 !important; }
-        .input-header { color: #e74c3c !important; border-bottom-color: #e74c3c !important; }
+            margin-right: 4px;
+
+            margin-bottom: 6px;
+
+            border: 1px solid #d1c9bc;
+
+            border-radius: 4px;
+
+            background: #f8f7f3;
+
+            color: #343434;
+
+            cursor: pointer;
+
+            font-size: 0.80rem;
+
+            font-weight: 500;
+
+            transition:
+                background 0.2s,
+                border-color 0.2s,
+                color 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: #eae3d7;
+
+            border-color: var(--champagne);
+
+            color: #59462e;
+        }
+
+        .reset-btn {
+            width: 100%;
+
+            padding: 11px 14px;
+
+            margin-top: 10px;
+
+            background: #202326;
+
+            color: #f5f4f0;
+
+            border: 1px solid #202326;
+
+            border-radius: 4px;
+
+            cursor: pointer;
+
+            font-size: 0.84rem;
+
+            font-weight: 600;
+
+            transition:
+                background 0.2s,
+                color 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #34393d;
+
+            color: var(--champagne-light);
+        }
+
+        /* ==================================================
+           SCIENTIFIC COLOUR CODING
+           ================================================== */
+
+        .na-header {
+            color: var(--sodium) !important;
+
+            border-bottom-color:
+                var(--sodium) !important;
+        }
+
+        .k-header {
+            color: var(--potassium) !important;
+
+            border-bottom-color:
+                var(--potassium) !important;
+        }
+
+        .input-header {
+            color: var(--stimulation) !important;
+
+            border-bottom-color:
+                var(--stimulation) !important;
+        }
+
+        #g_na,
+        #e_na {
+            accent-color: var(--sodium);
+        }
+
+        #g_k,
+        #e_k {
+            accent-color: var(--potassium);
+        }
+
+        #i_ext {
+            accent-color: var(--stimulation);
+        }
+
+        /* ==================================================
+           McCULLOCH-PITTS CONTROLS
+           ================================================== */
+
+        .binary-inputs {
+            display: flex;
+
+            gap: 18px;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+        }
+
+        .binary-inputs label {
+            display: flex;
+
+            gap: 8px;
+
+            align-items: center;
+
+            font-size: 0.90rem;
+        }
+
+        .mp-output {
+            font-weight: 700;
+
+            font-size: 1.15rem;
+
+            color: var(--heading);
+        }
+
+        .mp-math {
+            color: #555;
+
+            margin-top: 8px;
+
+            font-family:
+                'SFMono-Regular',
+                Consolas,
+                monospace;
+
+            font-size: 0.76rem;
+
+            line-height: 1.7;
+
+            overflow-wrap: anywhere;
+        }
+
+        .mp-explanation {
+            color: #666;
+
+            margin-top: 12px;
+
+            font-size: 0.80rem;
+
+            line-height: 1.65;
+        }
+
+        /* ==================================================
+           GITHUB LINKS
+           ================================================== */
+
+        .repository-link,
+        .repository-link:visited {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: var(--link);
+
+            text-decoration: none;
+
+            font-size: 0.88rem;
+
+            font-weight: 600;
+
+            transition: color 0.2s ease;
+        }
+
+        .repository-link i {
+            opacity: 0.85;
+        }
+
+        .repository-link:hover {
+            color: var(--link-hover);
+        }
+
+        .repository-description {
+            margin: 18px 0 8px;
+        }
+
+        /* ==================================================
+           RESEARCH IMAGES
+           Keep original GIF and PNG images uncropped.
+           ================================================== */
+
+        .research-figure {
+            width: 100%;
+
+            max-width: 950px;
+
+            margin: 0 auto 20px;
+        }
+
+        .research-image {
+            display: block;
+
+            max-width: 100%;
+
+            width: auto;
+
+            height: auto;
+
+            margin: 0 auto;
+
+            border-radius: 5px;
+
+            border: 1px solid
+                rgba(180, 155, 119, 0.35);
+        }
+
+        /* ==================================================
+           TABLET
+           ================================================== */
+
+        @media (max-width: 1300px) {
+
+            main {
+                margin: 40px 35px;
+            }
+
+        }
+
+        @media (max-width: 1050px) {
+
+            main {
+                margin: 35px 25px;
+
+                padding: 35px;
+            }
+
+            nav {
+                gap: 8px;
+            }
+
+            nav a {
+                padding: 11px 14px;
+            }
+
+        }
 
         @media (max-width: 900px) {
-            nav {
-                gap: 10px;
-                padding: 10px 8px;
-                flex-wrap: wrap;
+
+            .canvas-wrapper,
+            .controls {
+                flex: 1 1 100%;
             }
-            nav a { padding: 8px 10px; }
+
         }
 
+        /* ==================================================
+           MOBILE
+           ================================================== */
+
         @media (max-width: 768px) {
-            main { padding: 20px; margin: 10px; }
-            .canvas-wrapper, .controls { flex: 1 1 100%; }
-            .explanation-grid { grid-template-columns: 1fr; }
-            .quicklinks-btn { left: 10px; }
+
+            header.logo-header {
+                height: 150px;
+
+                background-size: contain;
+
+                background-position: center;
+            }
+
+            nav {
+                padding: 13px 10px;
+
+                gap: 6px;
+            }
+
+            nav a {
+                padding: 10px 12px;
+
+                font-size: 0.82rem;
+            }
+
+            main {
+                margin: 25px 16px;
+
+                padding: 28px 24px;
+
+                border-radius: 8px;
+            }
+
+            main h1 {
+                font-size: 1.5rem;
+
+                margin-bottom: 24px;
+            }
+
+            main h2 {
+                font-size: 1.20rem;
+            }
+
+            .explanation-grid {
+                grid-template-columns: 1fr;
+
+                gap: 18px;
+
+                padding: 18px;
+            }
+
+            .sim-container {
+                padding: 12px;
+
+                gap: 12px;
+            }
+
+            .canvas-wrapper,
+            .controls {
+                flex: 1 1 100%;
+            }
+
+            .canvas-wrapper {
+                padding: 7px;
+            }
+
+            .controls {
+                padding: 16px;
+            }
+
+            canvas {
+                height: 300px;
+            }
+
+            #mpCanvas {
+                height: 410px;
+            }
+
+            .sidebar {
+                width: min(280px, 85vw);
+            }
+
+            .sidebar-tab {
+                padding: 11px 7px;
+
+                font-size: 13px;
+            }
+
+            main section + section {
+                margin-top: 32px;
+
+                padding-top: 25px;
+            }
+
         }
+
+        @media (max-width: 520px) {
+
+            body {
+                font-size: 0.90rem;
+            }
+
+            header.logo-header {
+                height: 125px;
+            }
+
+            main {
+                margin: 20px 12px;
+
+                padding: 24px 16px;
+            }
+
+            main h1 {
+                font-size: 1.35rem;
+            }
+
+            main h2 {
+                font-size: 1.10rem;
+            }
+
+            nav a {
+                font-size: 0.80rem;
+
+                padding: 9px 10px;
+            }
+
+            .sim-container {
+                padding: 8px;
+            }
+
+            .controls {
+                padding: 13px;
+            }
+
+            .slider-container {
+                gap: 5px;
+            }
+
+            .slider-label {
+                font-size: 0.76rem;
+            }
+
+            .slider-value {
+                font-size: 0.70rem;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            nav a,
+            nav a::after,
+            .sidebar,
+            .sidebar-overlay,
+            .sidebar-tab,
+            .sidebar a,
+            .preset-btn,
+            .reset-btn,
+            .repository-link {
+                transition: none;
+            }
+
+        }
+
     </style>
+
+    <!-- ================= STRUCTURED DATA ================= -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://neuropsis.org/simulations_ml.html#webpage",
+          "name": "Simulation and Machine Learning | Remy Cohan",
+          "url": "https://neuropsis.org/simulations_ml.html",
+          "description": "Interactive computational neuroscience simulations including Hodgkin-Huxley action potentials, McCulloch-Pitts binary threshold neurons, TMS electric field modelling and machine learning applications.",
+          "inLanguage": "en-CA",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://neuropsis.org/#website",
+            "name": "Neuropsis",
+            "url": "https://neuropsis.org/"
+          },
+          "author": {
+            "@id": "https://neuropsis.org/#person"
+          },
+          "mainEntity": {
+            "@id": "https://neuropsis.org/simulations_ml.html#simulations"
+          },
+          "breadcrumb": {
+            "@id": "https://neuropsis.org/simulations_ml.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://neuropsis.org/#person",
+          "name": "Remy Cohan",
+          "alternateName": "Rémy Cohan",
+          "jobTitle": "Neuroscientist",
+          "url": "https://neuropsis.org/",
+          "image": "https://neuropsis.org/images/RC_profile.png",
+          "sameAs": [
+            "https://orcid.org/0000-0002-1579-3846",
+            "https://scholar.google.com/citations?user=PT1uHAMAAAAJ",
+            "https://github.com/CohanR",
+            "https://twitter.com/remycohan",
+            "https://strokesciences.com/"
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://neuropsis.org/simulations_ml.html#simulations",
+          "name": "Computational Neuroscience Simulations",
+          "numberOfItems": 5,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Interactive Hodgkin-Huxley Lab",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Any modern web browser",
+                "isAccessibleForFree": true,
+                "url": "https://neuropsis.org/simulations_ml.html#hodgkin-huxley",
+                "description": "Interactive neuronal membrane potential simulation with adjustable stimulation current, sodium conductance, potassium conductance and reversal potentials.",
+                "author": {
+                  "@id": "https://neuropsis.org/#person"
+                },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "0",
+                  "priceCurrency": "CAD"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Interactive McCulloch-Pitts Neuron",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Any modern web browser",
+                "isAccessibleForFree": true,
+                "url": "https://neuropsis.org/simulations_ml.html#mcculloch-pitts",
+                "description": "Interactive binary threshold neuron with configurable inputs, weights, bias, firing threshold, logic gates and truth table.",
+                "author": {
+                  "@id": "https://neuropsis.org/#person"
+                },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "0",
+                  "priceCurrency": "CAD"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Action Potentials Simulation",
+                "codeRepository": "https://github.com/CohanR/Action_Potential_Simulation",
+                "author": {
+                  "@id": "https://neuropsis.org/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "TMS Electric Field Simulation",
+                "codeRepository": "https://github.com/CohanR/TMS_ElectricField_Group_Simulation",
+                "author": {
+                  "@id": "https://neuropsis.org/#person"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Propofol and Motor Evoked Potentials Machine Learning Model",
+                "codeRepository": "https://github.com/CohanR/MotorEvokedPotentials_Propofol_ML",
+                "author": {
+                  "@id": "https://neuropsis.org/#person"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://neuropsis.org/simulations_ml.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://neuropsis.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Simulation and Machine Learning",
+              "item": "https://neuropsis.org/simulations_ml.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
 </head>
 
 <body>
-    <header class="logo-header"></header>
 
-    <nav>
-        <!-- hamburger for Quick Links, getting mo phat!  -->
-        <button class="quicklinks-btn" type="button" onclick="toggleSidebar()" aria-label="Open quick links" aria-controls="quicklinksSidebar" aria-expanded="false">☰</button>
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <header class="logo-header"
+            aria-label="Neuropsis">
+    </header>
+
+    <!-- ==================================================
+         NAVIGATION
+         ================================================== -->
+
+    <nav aria-label="Main navigation">
 
         <a href="index.html">Home</a>
+
         <a href="Projects.html">Current Projects</a>
+
         <a href="nifti_viewer.html">Interactive MRI Viewer</a>
-        <a href="plots.html">Statistics and Plotting</a>
-        <a href="neuro_analysis.html">Neuroimaging Analysis Scripts</a>
-        <a href="posters.html">Conference Posters</a>
+
+        <a href="neuroanatomy_brain_dissection.html">
+            Neuroanatomy
+        </a>
+
+        <a href="simulations_ml.html"
+           class="active"
+           aria-current="page">
+            Simulation and ML
+        </a>
+
+        <a href="plots.html">
+            Statistics &amp; Plotting
+        </a>
+
+        <a href="neuro_analysis.html">
+            Neuroimaging Analysis Scripts
+        </a>
+
+        <a href="posters.html">
+            Conference Presentations
+        </a>
+
     </nav>
 
-    <!-- overlay -->
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()" aria-hidden="true"></div>
+    <!-- ==================================================
+         QUICK LINKS SIDEBAR
+         ================================================== -->
 
-    <!-- sidebar -->
-    <aside class="sidebar" id="quicklinksSidebar" aria-label="Quick Links">
-        <div class="sidebar-header">
-            <h3>Quick Links</h3>
-            <button class="sidebar-close" type="button" onclick="closeSidebar()" aria-label="Close quick links">Close</button>
-        </div>
+    <button class="sidebar-tab"
+            id="sidebarToggle"
+            type="button"
+            onclick="toggleSidebar()"
+            aria-label="Open quick links"
+            aria-controls="quicklinksSidebar"
+            aria-expanded="false">
 
-        <a href="https://github.com/CohanR/Hodgkin-Huxley_Simulation">Hodgkin Huxley Simulation</a>
-        <a href="https://github.com/CohanR/Action_Potential_Simulation">Action Potential Simulation</a>
-        <a href="https://github.com/CohanR/TMS_ElectricField_Group_Simulation">TMS Electric Field Simulation</a>
-        <a href="https://github.com/CohanR/MotorEvokedPotentials_Propofol_ML">Propofol and MEP ML Algorithm</a>
+        <i class="fas fa-bars"
+           aria-hidden="true"></i>
+
+    </button>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         onclick="closeSidebar()"
+         aria-hidden="true">
+    </div>
+
+    <aside class="sidebar"
+           id="quicklinksSidebar"
+           aria-label="Quick links"
+           aria-hidden="true"
+           inert>
+
+        <button class="sidebar-close"
+                id="sidebarClose"
+                type="button"
+                onclick="closeSidebar()"
+                aria-label="Close quick links">
+
+            &times;
+
+        </button>
+
+        <h3>Quick Links</h3>
+
+        <a href="https://github.com/CohanR/Hodgkin-Huxley_Simulation">
+
+            <i class="fab fa-github"
+               aria-hidden="true"></i>
+
+            Hodgkin-Huxley Simulation
+
+        </a>
+
+        <a href="https://github.com/CohanR/Action_Potential_Simulation">
+
+            <i class="fab fa-github"
+               aria-hidden="true"></i>
+
+            Action Potential Simulation
+
+        </a>
+
+        <a href="https://github.com/CohanR/TMS_ElectricField_Group_Simulation">
+
+            <i class="fab fa-github"
+               aria-hidden="true"></i>
+
+            TMS Electric Field Simulation
+
+        </a>
+
+        <a href="https://github.com/CohanR/MotorEvokedPotentials_Propofol_ML">
+
+            <i class="fab fa-github"
+               aria-hidden="true"></i>
+
+            Propofol and MEP ML Algorithm
+
+        </a>
+
     </aside>
 
-    <main>
-        <h1>Simulation & Machine Learning</h1>
-   
+    <!-- ==================================================
+         MAIN CONTENT
+         ================================================== -->
 
-        <section>
+    <main>
+
+        <h1>Simulation &amp; Machine Learning</h1>
+
+        <!-- ==============================================
+             HODGKIN-HUXLEY LAB
+             ============================================== -->
+
+        <section id="hodgkin-huxley">
+
             <h2>Interactive Hodgkin-Huxley Lab</h2>
 
             <div class="explanation-grid">
+
                 <div class="exp-col">
+
                     <h4>The Basics</h4>
+
                     <ul>
-                        <li><strong>Action Potential:</strong> The electrical "spike" when a neuron fires.</li>
-                        <li><strong>Depolarisation:</strong> Voltage rises sharply. Think of this as the "gas pedal".</li>
-                        <li><strong>Hyperpolarisation:</strong> Voltage drops below rest. Think of this as the "brake".</li>
+
+                        <li>
+                            <strong>Action Potential:</strong>
+                            The electrical "spike" when a neuron fires.
+                        </li>
+
+                        <li>
+                            <strong>Depolarisation:</strong>
+                            Voltage becomes more positive.
+                            Think of this as the "gas pedal".
+                        </li>
+
+                        <li>
+                            <strong>Hyperpolarisation:</strong>
+                            Voltage becomes more negative than rest.
+                            Think of this as the "brake".
+                        </li>
+
                     </ul>
+
                 </div>
+
                 <div class="exp-col">
+
                     <h4>The Chemistry</h4>
+
                     <ul>
-                        <li><strong>Sodium (Na+):</strong> Positive charge flowing in causes the spike (Depolarisation).</li>
-                        <li><strong>Potassium (K+):</strong> Positive charge flowing out resets the cell (Hyperpolarisation).</li>
-                        <li><strong>Resting memberane potential:</strong> -65 mV.</li>
-                        <li><small><em> Hodgkin & Huxley (1952): A quantitative description of membrane current and its application to conduction and excitation in nerve.</em></small></li>
+
+                        <li>
+                            <strong>Sodium (Na<sup>+</sup>):</strong>
+                            Inward sodium current drives
+                            depolarisation during the action potential.
+                        </li>
+
+                        <li>
+                            <strong>Potassium (K<sup>+</sup>):</strong>
+                            Outward potassium current contributes to
+                            repolarisation and hyperpolarisation.
+                        </li>
+
+                        <li>
+                            <strong>Resting membrane potential:</strong>
+                            Approximately −65 mV in this model.
+                        </li>
+
+                        <li>
+                            <small>
+                                <em>
+                                    Hodgkin &amp; Huxley (1952):
+                                    A quantitative description of
+                                    membrane current and its application
+                                    to conduction and excitation in nerve.
+                                </em>
+                            </small>
+                        </li>
+
                     </ul>
+
                 </div>
+
             </div>
 
             <div class="sim-container">
+
                 <div class="canvas-wrapper">
-                    <canvas id="simCanvas" width="600" height="350"></canvas>
+
+                    <canvas id="simCanvas"
+                            width="600"
+                            height="350"
+                            role="img"
+                            aria-label="Live Hodgkin-Huxley membrane voltage simulation">
+                    </canvas>
+
                 </div>
 
                 <div class="controls">
+
                     <div class="control-group">
+
                         <h3>Quick Presets</h3>
-                        <button class="preset-btn" onclick="applyPreset('normal')">Normal Fire</button>
-                        <button class="preset-btn" onclick="applyPreset('low_na')">Low Sodium</button>
-                        <button class="preset-btn" onclick="applyPreset('high_k')">High Potassium</button>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="applyPreset('normal')">
+                            Normal Fire
+                        </button>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="applyPreset('low_na')">
+                            Low Sodium
+                        </button>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="applyPreset('high_k')">
+                            High Potassium
+                        </button>
+
                     </div>
+
+                    <!-- Stimulation -->
 
                     <div class="control-group">
-                        <h3 class="input-header">Stimulation</h3>
+
+                        <h3 class="input-header">
+                            Stimulation
+                        </h3>
+
                         <div class="slider-container">
-                            <span class="slider-label">Current (I)</span>
-                            <input type="range" id="i_ext" min="0" max="50" step="0.5" value="10">
-                            <span class="slider-value" id="val_i_ext">10.0 µA</span>
+
+                            <label class="slider-label"
+                                   for="i_ext">
+
+                                Current (I)
+
+                            </label>
+
+                            <input type="range"
+                                   id="i_ext"
+                                   min="0"
+                                   max="50"
+                                   step="0.5"
+                                   value="10">
+
+                            <span class="slider-value"
+                                  id="val_i_ext">
+
+                                10 µA/cm²
+
+                            </span>
+
                         </div>
+
                     </div>
+
+                    <!-- Sodium -->
 
                     <div class="control-group">
-                        <h3 class="na-header">Sodium (Na+)</h3>
+
+                        <h3 class="na-header">
+                            Sodium (Na<sup>+</sup>)
+                        </h3>
+
                         <div class="slider-container">
-                            <span class="slider-label">Conductance</span>
-                            <input type="range" id="g_na" min="0" max="250" value="120">
-                            <span class="slider-value" id="val_g_na">120 mS</span>
+
+                            <label class="slider-label"
+                                   for="g_na">
+
+                                Conductance
+
+                            </label>
+
+                            <input type="range"
+                                   id="g_na"
+                                   min="0"
+                                   max="250"
+                                   value="120">
+
+                            <span class="slider-value"
+                                  id="val_g_na">
+
+                                120 mS/cm²
+
+                            </span>
+
                         </div>
+
                         <div class="slider-container">
-                            <span class="slider-label">Potential (E)</span>
-                            <input type="range" id="e_na" min="0" max="100" value="50">
-                            <span class="slider-value" id="val_e_na">50 mV</span>
+
+                            <label class="slider-label"
+                                   for="e_na">
+
+                                Potential (E)
+
+                            </label>
+
+                            <input type="range"
+                                   id="e_na"
+                                   min="0"
+                                   max="100"
+                                   value="50">
+
+                            <span class="slider-value"
+                                  id="val_e_na">
+
+                                50 mV
+
+                            </span>
+
                         </div>
+
                     </div>
+
+                    <!-- Potassium -->
 
                     <div class="control-group">
-                        <h3 class="k-header">Potassium (K+)</h3>
+
+                        <h3 class="k-header">
+                            Potassium (K<sup>+</sup>)
+                        </h3>
+
                         <div class="slider-container">
-                            <span class="slider-label">Conductance</span>
-                            <input type="range" id="g_k" min="0" max="100" value="36">
-                            <span class="slider-value" id="val_g_k">36 mS</span>
+
+                            <label class="slider-label"
+                                   for="g_k">
+
+                                Conductance
+
+                            </label>
+
+                            <input type="range"
+                                   id="g_k"
+                                   min="0"
+                                   max="100"
+                                   value="36">
+
+                            <span class="slider-value"
+                                  id="val_g_k">
+
+                                36 mS/cm²
+
+                            </span>
+
                         </div>
+
                         <div class="slider-container">
-                            <span class="slider-label">Potential (E)</span>
-                            <input type="range" id="e_k" min="-100" max="-50" value="-77">
-                            <span class="slider-value" id="val_e_k">-77 mV</span>
+
+                            <label class="slider-label"
+                                   for="e_k">
+
+                                Potential (E)
+
+                            </label>
+
+                            <input type="range"
+                                   id="e_k"
+                                   min="-100"
+                                   max="-40"
+                                   value="-77">
+
+                            <span class="slider-value"
+                                  id="val_e_k">
+
+                                −77 mV
+
+                            </span>
+
                         </div>
+
                     </div>
 
-                    <button onclick="resetDefaults()" style="width:100%; padding:10px; background:#95a5a6; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.9em; margin-top:10px; font-weight:600;">Reset Simulation</button>
+                    <button type="button"
+                            class="reset-btn"
+                            onclick="resetDefaults()">
+
+                        Reset Simulation
+
+                    </button>
+
                 </div>
+
             </div>
 
-            <p>Get the Python source code here:</p>
-            <a href="https://github.com/CohanR/Hodgkin-Huxley_Simulation" target="_blank">View Hodgkin Huxley Simulation Code on GitHub</a>
+            <p class="repository-description">
+
+                Get the Python source code here:
+
+            </p>
+
+            <a href="https://github.com/CohanR/Hodgkin-Huxley_Simulation"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="repository-link">
+
+                <i class="fab fa-github"
+                   aria-hidden="true"></i>
+
+                View Hodgkin-Huxley Simulation Code on GitHub
+
+            </a>
+
         </section>
 
-        <!-- ======== I added this in Dec 2025: McCulloch–Pitts section goes directly under Hodgkin–Huxley ======== -->
-        <section>
-            <h2>McCulloch–Pitts Neuron (Binary threshold model)</h2>
+        <!-- ==============================================
+             McCULLOCH-PITTS NEURON
+             Original section added in December 2025.
+             ============================================== -->
+
+        <section id="mcculloch-pitts">
+
+            <h2>
+                McCulloch–Pitts Neuron (Binary Threshold Model)
+            </h2>
 
             <div class="explanation-grid">
+
                 <div class="exp-col">
+
                     <h4>What it is</h4>
+
                     <ul>
-                        <li><strong>Inputs:</strong> binary (0/1), like spikes present vs absent.</li>
-                        <li><strong>Weights:</strong> scale each input (excitatory if positive, inhibitory if negative).</li>
-                        <li><strong>Bias:</strong> a constant offset that shifts firing up/down.</li>
-                        <li><strong>Threshold (θ):</strong> fires if the weighted sum reaches it.</li>
-                        <li><strong>Output:</strong> binary (0/1), a simplified “fires / does not fire”.</li>
+
+                        <li>
+                            <strong>Inputs:</strong>
+                            Binary (0/1), like spikes present vs absent.
+                        </li>
+
+                        <li>
+                            <strong>Weights:</strong>
+                            Scale each input (excitatory if positive,
+                            inhibitory if negative).
+                        </li>
+
+                        <li>
+                            <strong>Bias:</strong>
+                            A constant offset that shifts the
+                            weighted sum up or down.
+                        </li>
+
+                        <li>
+                            <strong>Threshold (θ):</strong>
+                            The neuron fires if the weighted sum,
+                            including the bias, reaches it.
+                        </li>
+
+                        <li>
+                            <strong>Output:</strong>
+                            Binary (0/1), a simplified
+                            "fires / does not fire".
+                        </li>
+
                     </ul>
+
                 </div>
+
                 <div class="exp-col">
+
                     <h4>Why you should care</h4>
+
                     <ul>
-                        <li>This is the clean ancestor of the perceptron and modern neural nets.</li>
-                        <li>It shows how logic gates (AND / OR / NOT / NAND) can be implemented with a single unit.</li>
-                        <li><strong>Important limitation:</strong> XOR cannot be done with a single unit; you need multiple layers.</li>
-                        <li><small><em> McCulloch & Pitts (1943): A logical calculus of the ideas immanent in nervous activity.</em></small></li>
+
+                        <li>
+                            This is a precursor of the perceptron
+                            and modern neural networks.
+                        </li>
+
+                        <li>
+                            It shows how logic gates
+                            (AND / OR / NOT / NAND)
+                            can be implemented with a single
+                            weighted threshold unit.
+                        </li>
+
+                        <li>
+                            <strong>Important limitation:</strong>
+                            XOR cannot be implemented by a single
+                            linear threshold unit.
+                            Multiple units or a nonlinear
+                            representation are required.
+                        </li>
+
+                        <li>
+                            <small>
+                                <em>
+                                    McCulloch &amp; Pitts (1943):
+                                    A logical calculus of the ideas
+                                    immanent in nervous activity.
+                                </em>
+                            </small>
+                        </li>
+
                     </ul>
+
                 </div>
+
             </div>
 
             <div class="sim-container">
+
                 <div class="canvas-wrapper">
-                    <canvas id="mpCanvas" width="600" height="350"></canvas>
+
+                    <canvas id="mpCanvas"
+                            width="600"
+                            height="410"
+                            role="img"
+                            aria-label="Interactive binary threshold neuron diagram and truth table">
+                    </canvas>
+
                 </div>
 
                 <div class="controls">
+
                     <div class="control-group">
+
                         <h3>Inputs</h3>
-                        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                            <label style="display:flex; gap:8px; align-items:center;">
-                                <input type="checkbox" id="mp_x1" checked>
+
+                        <div class="binary-inputs">
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="mp_x1"
+                                       checked>
+
                                 <span>x1</span>
+
                             </label>
-                            <label style="display:flex; gap:8px; align-items:center;">
-                                <input type="checkbox" id="mp_x2" checked>
+
+                            <label>
+
+                                <input type="checkbox"
+                                       id="mp_x2"
+                                       checked>
+
                                 <span>x2</span>
+
                             </label>
+
                         </div>
+
                     </div>
 
                     <div class="control-group">
+
                         <h3>Weights + Threshold</h3>
 
                         <div class="slider-container">
-                            <span class="slider-label">w1</span>
-                            <input type="range" id="mp_w1" min="-5" max="5" step="0.1" value="1">
-                            <span class="slider-value" id="val_mp_w1">1.0</span>
+
+                            <label class="slider-label"
+                                   for="mp_w1">
+                                w1
+                            </label>
+
+                            <input type="range"
+                                   id="mp_w1"
+                                   min="-5"
+                                   max="5"
+                                   step="0.1"
+                                   value="1">
+
+                            <span class="slider-value"
+                                  id="val_mp_w1">
+                                1.0
+                            </span>
+
                         </div>
 
                         <div class="slider-container">
-                            <span class="slider-label">w2</span>
-                            <input type="range" id="mp_w2" min="-5" max="5" step="0.1" value="1">
-                            <span class="slider-value" id="val_mp_w2">1.0</span>
+
+                            <label class="slider-label"
+                                   for="mp_w2">
+                                w2
+                            </label>
+
+                            <input type="range"
+                                   id="mp_w2"
+                                   min="-5"
+                                   max="5"
+                                   step="0.1"
+                                   value="1">
+
+                            <span class="slider-value"
+                                  id="val_mp_w2">
+                                1.0
+                            </span>
+
                         </div>
 
                         <div class="slider-container">
-                            <span class="slider-label">bias</span>
-                            <input type="range" id="mp_b" min="-5" max="5" step="0.1" value="0">
-                            <span class="slider-value" id="val_mp_b">0.0</span>
+
+                            <label class="slider-label"
+                                   for="mp_b">
+                                bias
+                            </label>
+
+                            <input type="range"
+                                   id="mp_b"
+                                   min="-5"
+                                   max="5"
+                                   step="0.1"
+                                   value="0">
+
+                            <span class="slider-value"
+                                  id="val_mp_b">
+                                0.0
+                            </span>
+
                         </div>
 
                         <div class="slider-container">
-                            <span class="slider-label">threshold (θ)</span>
-                            <input type="range" id="mp_th" min="-5" max="5" step="0.1" value="1.5">
-                            <span class="slider-value" id="val_mp_th">1.5</span>
+
+                            <label class="slider-label"
+                                   for="mp_th">
+
+                                Threshold (θ)
+
+                            </label>
+
+                            <input type="range"
+                                   id="mp_th"
+                                   min="-5"
+                                   max="5"
+                                   step="0.1"
+                                   value="1.5">
+
+                            <span class="slider-value"
+                                  id="val_mp_th">
+                                1.5
+                            </span>
+
                         </div>
+
                     </div>
 
                     <div class="control-group">
-                        <h3>Logic presets</h3>
-                        <button class="preset-btn" onclick="mpApplyPreset('AND')">AND</button>
-                        <button class="preset-btn" onclick="mpApplyPreset('OR')">OR</button>
-                        <button class="preset-btn" onclick="mpApplyPreset('NAND')">NAND</button>
-                        <button class="preset-btn" onclick="mpApplyPreset('NOT_X1')">NOT x1</button>
+
+                        <h3>Logic Presets</h3>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="mpApplyPreset('AND')">
+                            AND
+                        </button>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="mpApplyPreset('OR')">
+                            OR
+                        </button>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="mpApplyPreset('NAND')">
+                            NAND
+                        </button>
+
+                        <button type="button"
+                                class="preset-btn"
+                                onclick="mpApplyPreset('NOT_X1')">
+                            NOT x1
+                        </button>
+
                     </div>
 
                     <div class="control-group">
+
                         <h3>Output</h3>
-                        <div id="mp_readout" style="font-weight:700; font-size:1.05em;">
-                            y = 0
-                        </div>
-                        <div style="color:#666; margin-top:6px; font-size:0.95em;" id="mp_math"></div>
 
-                        <!-- added: plain English explanation so the math isn't random numbers, I'm such a good guy! eh? -->
-                        <div style="color:#666; margin-top:8px; font-size:0.95em; line-height:1.4;">
-                            <div><strong>x1, x2</strong> are inputs (0 = off, 1 = on).</div>
-                            <div><strong>w1, w2</strong> are weights (positive excites, negative inhibits).</div>
-                            <div><strong>s</strong> = w1·x1 + w2·x2 + bias, and the neuron fires if <strong>s ≥ θ</strong>.</div>
+                        <div id="mp_readout"
+                             class="mp-output"
+                             aria-live="polite">
+
+                            y = 0
+
                         </div>
+
+                        <div id="mp_math"
+                             class="mp-math">
+                        </div>
+
+                        <div class="mp-explanation">
+
+                            <div>
+                                <strong>x1, x2</strong>
+                                are inputs (0 = off, 1 = on).
+                            </div>
+
+                            <div>
+                                <strong>w1, w2</strong>
+                                are weights (positive excites,
+                                negative inhibits).
+                            </div>
+
+                            <div>
+                                <strong>s</strong>
+                                = w1·x1 + w2·x2 + bias,
+                                and the neuron fires if
+                                <strong>s ≥ θ</strong>.
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <button onclick="mpReset()" style="width:100%; padding:10px; background:#95a5a6; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.9em; margin-top:10px; font-weight:600;">
+                    <button type="button"
+                            class="reset-btn"
+                            onclick="mpReset()">
+
                         Reset
+
                     </button>
+
                 </div>
+
             </div>
+
         </section>
-        <!-- ======== END MY ADDED SECTION ======== -->
 
-        <hr style="border: 0; height: 1px; background: #ddd; margin: 40px 0;">
+        <!-- ==============================================
+             ACTION POTENTIAL SIMULATION
+             ============================================== -->
 
-        <section>
+        <section id="action-potentials">
+
             <h2>Action Potentials Simulation</h2>
-            <img src="images/Action_Potential_Sim_Remy_Cohan.gif" alt="Action Potentials Simulation GIF" style="max-width:100%; height:auto; border-radius:8px;">
-            <p>Checkout the Action Potentials Simulation on GitHub:</p>
-            <a href="https://github.com/CohanR/Action_Potential_Simulation" target="_blank">View the GitHub Repository</a>
+
+            <figure class="research-figure">
+
+                <img src="images/Action_Potential_Sim_Remy_Cohan.gif"
+                     alt="Animated neuronal action potential simulation by Remy Cohan"
+                     class="research-image"
+                     loading="lazy"
+                     decoding="async">
+
+            </figure>
+
+            <p class="repository-description">
+
+                Explore the Action Potentials Simulation on GitHub:
+
+            </p>
+
+            <a href="https://github.com/CohanR/Action_Potential_Simulation"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="repository-link">
+
+                <i class="fab fa-github"
+                   aria-hidden="true"></i>
+
+                View the GitHub Repository
+
+            </a>
+
         </section>
 
-        <section>
+        <!-- ==============================================
+             ELECTRIC FIELD SIMULATION
+             ============================================== -->
+
+        <section id="electric-field">
+
             <h2>E-Field Simulation</h2>
-            <img src="images/e_field_simulation_Remy.png" alt="E-Field Simulation Image" style="max-width:100%; height:auto; border-radius:8px;">
-            <p>Explore the Electric Field Simulation on GitHub:</p>
-            <a href="https://github.com/CohanR/TMS_ElectricField_Group_Simulation" target="_blank">View the GitHub Repository</a>
+
+            <figure class="research-figure">
+
+                <img src="images/e_field_simulation_Remy.png"
+                     alt="Computational electric field modelling of transcranial magnetic stimulation"
+                     class="research-image"
+                     loading="lazy"
+                     decoding="async">
+
+            </figure>
+
+            <p class="repository-description">
+
+                Explore the Electric Field Simulation on GitHub:
+
+            </p>
+
+            <a href="https://github.com/CohanR/TMS_ElectricField_Group_Simulation"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="repository-link">
+
+                <i class="fab fa-github"
+                   aria-hidden="true"></i>
+
+                View the GitHub Repository
+
+            </a>
+
         </section>
 
-        <section>
+        <!-- ==============================================
+             PROPOFOL AND MEP MACHINE LEARNING
+             ============================================== -->
+
+        <section id="propofol-mep">
+
             <h2>Propofol and MEPs ML Model</h2>
-            <img src="images/decision_tree_RC.png" alt="Decision Tree Image" style="max-width:100%; height:auto; border-radius:8px;">
-            <p>Explore the Machine Learning Algorithm to Predict Whether Handedness and Propofol Dosage have any effects on MEP amplitudes on GitHub:</p>
-            <a href="https://github.com/CohanR/MotorEvokedPotentials_Propofol_ML" target="_blank">View the GitHub Repository</a>
+
+            <figure class="research-figure">
+
+                <img src="images/decision_tree_RC.png"
+                     alt="Decision tree machine learning model examining handedness, propofol dosage and motor evoked potential amplitudes"
+                     class="research-image"
+                     loading="lazy"
+                     decoding="async">
+
+            </figure>
+
+            <p class="repository-description">
+
+                Explore the Machine Learning Algorithm examining
+                whether handedness and propofol dosage can predict
+                MEP amplitudes:
+
+            </p>
+
+            <a href="https://github.com/CohanR/MotorEvokedPotentials_Propofol_ML"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="repository-link">
+
+                <i class="fab fa-github"
+                   aria-hidden="true"></i>
+
+                View the GitHub Repository
+
+            </a>
+
         </section>
+
     </main>
 
     <script>
-        /* --- Quick Links toggle and toggle, holy moly  (click only) --- */
-        function toggleSidebar() {
-            const sidebar = document.getElementById('quicklinksSidebar');
-            const overlay = document.getElementById('sidebarOverlay');
-            const btn = document.querySelector('.quicklinks-btn');
 
-            const isOpen = sidebar.classList.contains('open');
-            if (isOpen) {
-                closeSidebar();
-            } else {
-                sidebar.classList.add('open');
-                overlay.classList.add('open');
-                if (btn) btn.setAttribute('aria-expanded', 'true');
-            }
+        /* ==================================================
+           QUICK LINKS SIDEBAR
+           ================================================== */
+
+        function openSidebar() {
+
+            const sidebar =
+                document.getElementById('quicklinksSidebar');
+
+            const overlay =
+                document.getElementById('sidebarOverlay');
+
+            const btn =
+                document.getElementById('sidebarToggle');
+
+            sidebar.removeAttribute('inert');
+
+            sidebar.classList.add('open');
+
+            overlay.classList.add('open');
+
+            sidebar.setAttribute('aria-hidden', 'false');
+
+            btn.setAttribute('aria-expanded', 'true');
+
+            btn.setAttribute(
+                'aria-label',
+                'Close quick links'
+            );
+
+            document.getElementById('sidebarClose').focus();
+
         }
 
         function closeSidebar() {
-            const sidebar = document.getElementById('quicklinksSidebar');
-            const overlay = document.getElementById('sidebarOverlay');
-            const btn = document.querySelector('.quicklinks-btn');
+
+            const sidebar =
+                document.getElementById('quicklinksSidebar');
+
+            const overlay =
+                document.getElementById('sidebarOverlay');
+
+            const btn =
+                document.getElementById('sidebarToggle');
+
+            if (!sidebar.classList.contains('open')) {
+                return;
+            }
+
+            btn.focus();
 
             sidebar.classList.remove('open');
+
             overlay.classList.remove('open');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
+
+            sidebar.setAttribute('aria-hidden', 'true');
+
+            sidebar.setAttribute('inert', '');
+
+            btn.setAttribute('aria-expanded', 'false');
+
+            btn.setAttribute(
+                'aria-label',
+                'Open quick links'
+            );
+
         }
 
-        // Close on ESC
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeSidebar();
+        function toggleSidebar() {
+
+            const sidebar =
+                document.getElementById('quicklinksSidebar');
+
+            if (sidebar.classList.contains('open')) {
+
+                closeSidebar();
+
+            } else {
+
+                openSidebar();
+
+            }
+
+        }
+
+        document.addEventListener('keydown', function(e) {
+
+            if (e.key === 'Escape') {
+
+                closeSidebar();
+
+            }
+
         });
 
-        // --- SIMULATION LOGIC---
+        /* ==================================================
+           HODGKIN-HUXLEY SIMULATION
+
+           Original model parameters retained.
+           C_m: µF/cm²
+           Conductances: mS/cm²
+           Reversal potentials: mV
+           Current density: µA/cm²
+           Time: ms
+           ================================================== */
+
         const params = {
-            C_m: 1.0, g_Na: 120.0, E_Na: 50.0,
-            g_K: 36.0, E_K: -77.0, g_L: 0.3, E_L: -54.4,
-            I_ext: 10.0, dt: 0.05
+
+            C_m: 1.0,
+
+            g_Na: 120.0,
+            E_Na: 50.0,
+
+            g_K: 36.0,
+            E_K: -77.0,
+
+            g_L: 0.3,
+            E_L: -54.4,
+
+            I_ext: 10.0,
+
+            dt: 0.05
+
         };
-    
-        let state = { V: -65.0, m: 0.05, h: 0.6, n: 0.32, t: 0 };
-        const historyLength = 800; 
-        let vHistory = new Array(historyLength).fill(-65);
-        let iHistory = new Array(historyLength).fill(0);
-    
+
+        let state = {
+
+            V: -65.0,
+
+            m: 0.05,
+
+            h: 0.6,
+
+            n: 0.32,
+
+            t: 0
+
+        };
+
+        const historyLength = 800;
+
+        let vHistory =
+            new Array(historyLength).fill(-65);
+
+        let iHistory =
+            new Array(historyLength).fill(0);
+
+        /*
+           Numerically stable evaluation of:
+
+           x / (1 - exp(-x / k))
+
+           At x = 0, its analytical limit is k.
+           Avoid the removable 0/0 singularities in
+           alpha_m and alpha_n.
+        */
+
+        function stableRate(x, k) {
+
+            if (Math.abs(x) < 1e-7) {
+
+                return k;
+
+            }
+
+            return x / (-Math.expm1(-x / k));
+
+        }
+
         function runTimeStep() {
+
             let { V, m, h, n } = state;
-            if (isNaN(V) || !isFinite(V) || Math.abs(V) > 500) {
-                state.V = -65.0; state.m = 0.05; state.h = 0.6; state.n = 0.32;
-                return -65.0; 
+
+            if (
+
+                isNaN(V) ||
+
+                !isFinite(V) ||
+
+                Math.abs(V) > 500
+
+            ) {
+
+                state.V = -65.0;
+
+                state.m = 0.05;
+
+                state.h = 0.6;
+
+                state.n = 0.32;
+
+                return -65.0;
+
             }
 
-            const { g_Na, E_Na, g_K, E_K, g_L, E_L, I_ext, C_m, dt } = params;
-            
-            const alpha_n = (v) => 0.01 * (v + 55) / (1 - Math.exp(-(v + 55) / 10));
-            const beta_n  = (v) => 0.125 * Math.exp(-(v + 65) / 80);
-            const alpha_m = (v) => 0.1 * (v + 40) / (1 - Math.exp(-(v + 40) / 10));
-            const beta_m  = (v) => 4 * Math.exp(-(v + 65) / 18);
-            const alpha_h = (v) => 0.07 * Math.exp(-(v + 65) / 20);
-            const beta_h  = (v) => 1 / (1 + Math.exp(-(v + 35) / 10));
-    
-            const I_Na = g_Na * Math.pow(m, 3) * h * (V - E_Na);
-            const I_K  = g_K  * Math.pow(n, 4) * (V - E_K);
-            const I_L  = g_L  * (V - E_L);
-            const dV = (I_ext - I_Na - I_K - I_L) / C_m;
-            
+            const {
+
+                g_Na,
+                E_Na,
+
+                g_K,
+                E_K,
+
+                g_L,
+                E_L,
+
+                I_ext,
+                C_m,
+                dt
+
+            } = params;
+
+            const alpha_n = (v) =>
+                0.01 * stableRate(v + 55, 10);
+
+            const beta_n = (v) =>
+                0.125 * Math.exp(-(v + 65) / 80);
+
+            const alpha_m = (v) =>
+                0.1 * stableRate(v + 40, 10);
+
+            const beta_m = (v) =>
+                4 * Math.exp(-(v + 65) / 18);
+
+            const alpha_h = (v) =>
+                0.07 * Math.exp(-(v + 65) / 20);
+
+            const beta_h = (v) =>
+                1 / (1 + Math.exp(-(v + 35) / 10));
+
+            const I_Na =
+                g_Na * Math.pow(m, 3) * h * (V - E_Na);
+
+            const I_K =
+                g_K * Math.pow(n, 4) * (V - E_K);
+
+            const I_L =
+                g_L * (V - E_L);
+
+            const dV =
+                (I_ext - I_Na - I_K - I_L) / C_m;
+
             state.V += dV * dt;
-            state.m += (alpha_m(V)*(1-m) - beta_m(V)*m) * dt;
-            state.h += (alpha_h(V)*(1-h) - beta_h(V)*h) * dt;
-            state.n += (alpha_n(V)*(1-n) - beta_n(V)*n) * dt;
+
+            state.m += (
+                alpha_m(V) * (1 - m) -
+                beta_m(V) * m
+            ) * dt;
+
+            state.h += (
+                alpha_h(V) * (1 - h) -
+                beta_h(V) * h
+            ) * dt;
+
+            state.n += (
+                alpha_n(V) * (1 - n) -
+                beta_n(V) * n
+            ) * dt;
+
+            state.t += dt;
+
             return state.V;
+
         }
-    
-        const canvas = document.getElementById('simCanvas');
-        const ctx = canvas.getContext('2d');
-        let speedMult = 0.8; // Slow speed
-    
+
+        /* ==================================================
+           HODGKIN-HUXLEY CANVAS
+           ================================================== */
+
+        const canvas =
+            document.getElementById('simCanvas');
+
+        const ctx =
+            canvas.getContext('2d');
+
+        let speedMult = 0.8;
+
+        let hhWidth = 600;
+
+        let hhHeight = 350;
+
+        let hhDpr = 1;
+
+        /*
+           HiDPI canvas rendering.
+
+           Preserve the CSS dimensions while drawing at
+           the actual device-pixel resolution.
+
+           Resize only when the displayed dimensions change.
+        */
+
+        function resizeHHCanvas() {
+
+            const width =
+                Math.max(1, canvas.clientWidth);
+
+            const height =
+                Math.max(1, canvas.clientHeight);
+
+            const dpr =
+                Math.min(window.devicePixelRatio || 1, 2);
+
+            const pixelWidth =
+                Math.round(width * dpr);
+
+            const pixelHeight =
+                Math.round(height * dpr);
+
+            if (
+
+                canvas.width !== pixelWidth ||
+
+                canvas.height !== pixelHeight ||
+
+                hhDpr !== dpr
+
+            ) {
+
+                canvas.width = pixelWidth;
+
+                canvas.height = pixelHeight;
+
+                ctx.setTransform(
+                    dpr, 0, 0, dpr, 0, 0
+                );
+
+            }
+
+            hhWidth = width;
+
+            hhHeight = height;
+
+            hhDpr = dpr;
+
+        }
+
         function animate() {
-            if(canvas.width !== canvas.offsetWidth) {
-                canvas.width = canvas.offsetWidth;
-                canvas.height = canvas.offsetHeight;
-            }
 
-            for(let i=0; i < speedMult * 5; i++) {
+            resizeHHCanvas();
+
+            for (let i = 0; i < speedMult * 5; i++) {
+
                 const newV = runTimeStep();
-                vHistory.shift();
-                vHistory.push(newV);
-                iHistory.shift();
-                iHistory.push(params.I_ext);
-            }
-            draw();
-            requestAnimationFrame(animate);
-        }
-    
-        function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const vMin = -90, vMax = 60;
-            const yScale = canvas.height / (vMax - vMin);
-            
-            // Grid
-            ctx.strokeStyle = '#eee'; ctx.lineWidth = 1; ctx.beginPath();
-            const zeroY = canvas.height - (0 - vMin) * yScale;
-            ctx.moveTo(0, zeroY); ctx.lineTo(canvas.width, zeroY);
-            const restY = canvas.height - (-65 - vMin) * yScale;
-            ctx.strokeStyle = '#ddd'; ctx.setLineDash([5, 5]);
-            ctx.moveTo(0, restY); ctx.lineTo(canvas.width, restY);
-            ctx.stroke(); ctx.setLineDash([]);
-    
-            // Traces
-            ctx.beginPath(); ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 2;
-            for (let i = 0; i < historyLength; i++) {
-                if (isNaN(vHistory[i])) continue;
-                const x = (i / historyLength) * canvas.width;
-                const y = canvas.height - (vHistory[i] - vMin) * yScale;
-                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            }
-            ctx.stroke();
-    
-            ctx.beginPath(); ctx.strokeStyle = '#3498db'; ctx.lineWidth = 1; ctx.globalAlpha = 0.5;
-            for (let i = 0; i < historyLength; i++) {
-                const x = (i / historyLength) * canvas.width;
-                const y = canvas.height - 10 - (iHistory[i] / 50) * 50; 
-                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            }
-            ctx.stroke(); ctx.globalAlpha = 1.0;
 
-            // Labels
-            ctx.fillStyle = '#444'; ctx.font = 'bold 12px Poppins, sans-serif';
-            ctx.fillText("Voltage (mV)", 10, 20);
-            ctx.fillText("Time →", canvas.width - 80, canvas.height - 20);
-            ctx.fillStyle = '#999'; ctx.fillText("-65mV", 5, restY - 5);
+                vHistory.shift();
+
+                vHistory.push(newV);
+
+                iHistory.shift();
+
+                iHistory.push(params.I_ext);
+
+            }
+
+            draw();
+
+            requestAnimationFrame(animate);
+
         }
-    
+
+        function draw() {
+
+            const W = hhWidth;
+
+            const H = hhHeight;
+
+            ctx.clearRect(0, 0, W, H);
+
+            const vMin = -90;
+
+            const vMax = 60;
+
+            const yScale =
+                H / (vMax - vMin);
+
+            const zeroY =
+                H - (0 - vMin) * yScale;
+
+            const restY =
+                H - (-65 - vMin) * yScale;
+
+            /* Zero-voltage grid line */
+
+            ctx.strokeStyle = '#eeeeee';
+
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+
+            ctx.moveTo(0, zeroY);
+
+            ctx.lineTo(W, zeroY);
+
+            ctx.stroke();
+
+            /* Resting-voltage reference */
+
+            ctx.strokeStyle = '#d9d9d9';
+
+            ctx.setLineDash([5, 5]);
+
+            ctx.beginPath();
+
+            ctx.moveTo(0, restY);
+
+            ctx.lineTo(W, restY);
+
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            /* Membrane voltage trace */
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = '#e74c3c';
+
+            ctx.lineWidth = 1.8;
+
+            let hasPoint = false;
+
+            for (let i = 0; i < historyLength; i++) {
+
+                if (!Number.isFinite(vHistory[i])) {
+
+                    hasPoint = false;
+
+                    continue;
+
+                }
+
+                const x =
+                    (i / historyLength) * W;
+
+                const y =
+                    H - (vHistory[i] - vMin) * yScale;
+
+                if (!hasPoint) {
+
+                    ctx.moveTo(x, y);
+
+                    hasPoint = true;
+
+                } else {
+
+                    ctx.lineTo(x, y);
+
+                }
+
+            }
+
+            ctx.stroke();
+
+            /* Stimulation current trace */
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = '#3498db';
+
+            ctx.lineWidth = 1;
+
+            ctx.globalAlpha = 0.5;
+
+            for (let i = 0; i < historyLength; i++) {
+
+                const x =
+                    (i / historyLength) * W;
+
+                const y =
+                    H - 10 - (iHistory[i] / 50) * 50;
+
+                if (i === 0) {
+
+                    ctx.moveTo(x, y);
+
+                } else {
+
+                    ctx.lineTo(x, y);
+
+                }
+
+            }
+
+            ctx.stroke();
+
+            ctx.globalAlpha = 1.0;
+
+            /* Plot labels */
+
+            ctx.fillStyle = '#444444';
+
+            ctx.font =
+                '600 12px Inter, Arial, sans-serif';
+
+            ctx.fillText(
+                'Voltage (mV)',
+                10,
+                20
+            );
+
+            ctx.fillText(
+                'Time →',
+                W - 65,
+                H - 20
+            );
+
+            ctx.fillStyle = '#888888';
+
+            ctx.font =
+                '11px Inter, Arial, sans-serif';
+
+            ctx.fillText(
+                '−65 mV',
+                5,
+                restY - 5
+            );
+
+        }
+
+        /* ==================================================
+           HODGKIN-HUXLEY UI
+           ================================================== */
+
         const inputs = [
-            { id: 'i_ext', param: 'I_ext' }, { id: 'g_na', param: 'g_Na' }, { id: 'e_na', param: 'E_Na' },
-            { id: 'g_k', param: 'g_K' }, { id: 'e_k', param: 'E_K' }
+
+            {
+                id: 'i_ext',
+                param: 'I_ext',
+                unit: 'µA/cm²'
+            },
+
+            {
+                id: 'g_na',
+                param: 'g_Na',
+                unit: 'mS/cm²'
+            },
+
+            {
+                id: 'e_na',
+                param: 'E_Na',
+                unit: 'mV'
+            },
+
+            {
+                id: 'g_k',
+                param: 'g_K',
+                unit: 'mS/cm²'
+            },
+
+            {
+                id: 'e_k',
+                param: 'E_K',
+                unit: 'mV'
+            }
+
         ];
-    
+
         function updateUI() {
-             inputs.forEach(item => {
-                document.getElementById(item.id).value = params[item.param];
-                document.getElementById('val_' + item.id).textContent = params[item.param] + (item.param.includes('E') ? ' mV' : (item.param.includes('I') ? ' µA' : ' mS'));
+
+            inputs.forEach(item => {
+
+                document.getElementById(item.id).value =
+                    params[item.param];
+
+                document.getElementById(
+                    'val_' + item.id
+                ).textContent =
+
+                    params[item.param] + ' ' + item.unit;
+
             });
+
         }
 
         inputs.forEach(item => {
-            document.getElementById(item.id).addEventListener('input', (e) => {
-                params[item.param] = parseFloat(e.target.value);
-                updateUI();
-            });
+
+            document.getElementById(item.id)
+                .addEventListener('input', function(e) {
+
+                    params[item.param] =
+                        parseFloat(e.target.value);
+
+                    updateUI();
+
+                });
+
         });
-    
+
+        /* ==================================================
+           HODGKIN-HUXLEY PRESETS
+
+           Original preset values retained.
+           ================================================== */
+
         function applyPreset(type) {
-            if(type === 'normal') { params.g_Na=120; params.E_Na=50; params.g_K=36; params.E_K=-77; params.I_ext=10; }
-            else if (type === 'low_na') { params.g_Na=30; params.E_Na=50; params.g_K=36; params.E_K=-77; params.I_ext=10; }
-            else if (type === 'high_k') { params.g_Na=120; params.E_Na=50; params.g_K=36; params.E_K=-40; params.I_ext=10; }
-            state.V = -65.0; updateUI();
+
+            if (type === 'normal') {
+
+                params.g_Na = 120;
+
+                params.E_Na = 50;
+
+                params.g_K = 36;
+
+                params.E_K = -77;
+
+                params.I_ext = 10;
+
+            } else if (type === 'low_na') {
+
+                params.g_Na = 30;
+
+                params.E_Na = 50;
+
+                params.g_K = 36;
+
+                params.E_K = -77;
+
+                params.I_ext = 10;
+
+            } else if (type === 'high_k') {
+
+                params.g_Na = 120;
+
+                params.E_Na = 50;
+
+                params.g_K = 36;
+
+                params.E_K = -40;
+
+                params.I_ext = 10;
+
+            }
+
+            state.V = -65.0;
+
+            updateUI();
+
         }
 
         function resetDefaults() {
-            params.I_ext=10; params.g_Na=120; params.E_Na=50; params.g_K=36; params.E_K=-77;
-            state.V=-65.0; state.m=0.05; state.h=0.6; state.n=0.32;
-            vHistory.fill(-65.0); updateUI();
+
+            params.I_ext = 10;
+
+            params.g_Na = 120;
+
+            params.E_Na = 50;
+
+            params.g_K = 36;
+
+            params.E_K = -77;
+
+            state.V = -65.0;
+
+            state.m = 0.05;
+
+            state.h = 0.6;
+
+            state.n = 0.32;
+
+            state.t = 0;
+
+            vHistory.fill(-65.0);
+
+            iHistory.fill(0);
+
+            updateUI();
+
         }
 
-        updateUI(); animate();
+        updateUI();
 
-        /* =========================
-           McCulloch–Pitts simulation
-           ========================= */
+        animate();
+
+        /* ==================================================
+           McCULLOCH-PITTS SIMULATION
+           ================================================== */
 
         const mp = {
-            x1: 1, x2: 1,
-            w1: 1.0, w2: 1.0,
+
+            x1: 1,
+
+            x2: 1,
+
+            w1: 1.0,
+
+            w2: 1.0,
+
             b: 0.0,
+
             th: 1.5
+
         };
 
         const mpEls = {
-            canvas: document.getElementById('mpCanvas'),
-            x1: document.getElementById('mp_x1'),
-            x2: document.getElementById('mp_x2'),
-            w1: document.getElementById('mp_w1'),
-            w2: document.getElementById('mp_w2'),
-            b: document.getElementById('mp_b'),
-            th: document.getElementById('mp_th'),
-            val_w1: document.getElementById('val_mp_w1'),
-            val_w2: document.getElementById('val_mp_w2'),
-            val_b: document.getElementById('val_mp_b'),
-            val_th: document.getElementById('val_mp_th'),
-            readout: document.getElementById('mp_readout'),
-            math: document.getElementById('mp_math')
+
+            canvas:
+                document.getElementById('mpCanvas'),
+
+            x1:
+                document.getElementById('mp_x1'),
+
+            x2:
+                document.getElementById('mp_x2'),
+
+            w1:
+                document.getElementById('mp_w1'),
+
+            w2:
+                document.getElementById('mp_w2'),
+
+            b:
+                document.getElementById('mp_b'),
+
+            th:
+                document.getElementById('mp_th'),
+
+            val_w1:
+                document.getElementById('val_mp_w1'),
+
+            val_w2:
+                document.getElementById('val_mp_w2'),
+
+            val_b:
+                document.getElementById('val_mp_b'),
+
+            val_th:
+                document.getElementById('val_mp_th'),
+
+            readout:
+                document.getElementById('mp_readout'),
+
+            math:
+                document.getElementById('mp_math')
+
         };
 
-        // Defensive: if someone deletes the section later, do nothing instead of throwing errors
-        const mpHasDOM = mpEls.canvas && mpEls.x1 && mpEls.x2 && mpEls.w1 && mpEls.w2 && mpEls.b && mpEls.th;
+        const mpHasDOM =
+
+            mpEls.canvas &&
+
+            mpEls.x1 &&
+
+            mpEls.x2 &&
+
+            mpEls.w1 &&
+
+            mpEls.w2 &&
+
+            mpEls.b &&
+
+            mpEls.th;
 
         let mpCtx = null;
-        if (mpHasDOM) mpCtx = mpEls.canvas.getContext('2d');
+
+        if (mpHasDOM) {
+
+            mpCtx =
+                mpEls.canvas.getContext('2d');
+
+        }
+
+        /* ==================================================
+           ORIGINAL BINARY THRESHOLD CALCULATION
+           ================================================== */
 
         function mpStep(x1, x2, w1, w2, b, th) {
-            const s = (w1 * x1) + (w2 * x2) + b;
+
+            const s =
+
+                (w1 * x1) +
+
+                (w2 * x2) +
+
+                b;
+
             const y = (s >= th) ? 1 : 0;
+
             return { s, y };
+
         }
 
         function mpTruthTable(w1, w2, b, th) {
+
             const rows = [
-                { x1:0, x2:0 },
-                { x1:0, x2:1 },
-                { x1:1, x2:0 },
-                { x1:1, x2:1 }
+
+                { x1: 0, x2: 0 },
+
+                { x1: 0, x2: 1 },
+
+                { x1: 1, x2: 0 },
+
+                { x1: 1, x2: 1 }
+
             ];
+
             return rows.map(r => {
-                const out = mpStep(r.x1, r.x2, w1, w2, b, th);
-                return { ...r, s: out.s, y: out.y };
+
+                const out = mpStep(
+
+                    r.x1,
+
+                    r.x2,
+
+                    w1,
+
+                    w2,
+
+                    b,
+
+                    th
+
+                );
+
+                return {
+
+                    ...r,
+
+                    s: out.s,
+
+                    y: out.y
+
+                };
+
             });
+
         }
+
+        /* ==================================================
+           McCULLOCH-PITTS UI
+           ================================================== */
 
         function mpUpdateFromUI() {
+
             if (!mpHasDOM) return;
 
-            mp.x1 = mpEls.x1.checked ? 1 : 0;
-            mp.x2 = mpEls.x2.checked ? 1 : 0;
-            mp.w1 = parseFloat(mpEls.w1.value);
-            mp.w2 = parseFloat(mpEls.w2.value);
-            mp.b  = parseFloat(mpEls.b.value);
-            mp.th = parseFloat(mpEls.th.value);
+            mp.x1 =
+                mpEls.x1.checked ? 1 : 0;
 
-            mpEls.val_w1.textContent = mp.w1.toFixed(1);
-            mpEls.val_w2.textContent = mp.w2.toFixed(1);
-            mpEls.val_b.textContent  = mp.b.toFixed(1);
-            mpEls.val_th.textContent = mp.th.toFixed(1);
+            mp.x2 =
+                mpEls.x2.checked ? 1 : 0;
+
+            mp.w1 =
+                parseFloat(mpEls.w1.value);
+
+            mp.w2 =
+                parseFloat(mpEls.w2.value);
+
+            mp.b =
+                parseFloat(mpEls.b.value);
+
+            mp.th =
+                parseFloat(mpEls.th.value);
+
+            mpEls.val_w1.textContent =
+                mp.w1.toFixed(1);
+
+            mpEls.val_w2.textContent =
+                mp.w2.toFixed(1);
+
+            mpEls.val_b.textContent =
+                mp.b.toFixed(1);
+
+            mpEls.val_th.textContent =
+                mp.th.toFixed(1);
 
             mpRender();
+
         }
 
+        /* Original logic gate parameters */
+
         function mpApplyPreset(type) {
+
             if (!mpHasDOM) return;
 
-            if (type === 'AND')   { mp.w1 = 1;  mp.w2 = 1;  mp.b = 0;  mp.th = 1.5; }
-            if (type === 'OR')    { mp.w1 = 1;  mp.w2 = 1;  mp.b = 0;  mp.th = 0.5; }
-            if (type === 'NAND')  { mp.w1 = -1; mp.w2 = -1; mp.b = 0;  mp.th = -1.5; }
-            if (type === 'NOT_X1'){ mp.w1 = -2; mp.w2 = 0;  mp.b = 0;  mp.th = -1.0; }
+            if (type === 'AND') {
+
+                mp.w1 = 1;
+
+                mp.w2 = 1;
+
+                mp.b = 0;
+
+                mp.th = 1.5;
+
+            }
+
+            if (type === 'OR') {
+
+                mp.w1 = 1;
+
+                mp.w2 = 1;
+
+                mp.b = 0;
+
+                mp.th = 0.5;
+
+            }
+
+            if (type === 'NAND') {
+
+                mp.w1 = -1;
+
+                mp.w2 = -1;
+
+                mp.b = 0;
+
+                mp.th = -1.5;
+
+            }
+
+            if (type === 'NOT_X1') {
+
+                mp.w1 = -2;
+
+                mp.w2 = 0;
+
+                mp.b = 0;
+
+                mp.th = -1.0;
+
+            }
 
             mpEls.w1.value = mp.w1;
+
             mpEls.w2.value = mp.w2;
-            mpEls.b.value  = mp.b;
+
+            mpEls.b.value = mp.b;
+
             mpEls.th.value = mp.th;
 
             mpUpdateFromUI();
+
         }
 
         function mpReset() {
+
             if (!mpHasDOM) return;
 
             mpEls.x1.checked = true;
+
             mpEls.x2.checked = true;
+
             mpEls.w1.value = 1;
+
             mpEls.w2.value = 1;
-            mpEls.b.value  = 0;
+
+            mpEls.b.value = 0;
+
             mpEls.th.value = 1.5;
+
             mpUpdateFromUI();
+
         }
 
-        /* ADDED: HiDPI resize so the canvas is crisp (no blur / dirty lines) */
+        /* ==================================================
+           McCULLOCH-PITTS HiDPI CANVAS
+           ================================================== */
+
         function mpResizeCanvas() {
-            const dpr = window.devicePixelRatio || 1;
-            const rect = mpEls.canvas.getBoundingClientRect();
 
-            mpEls.canvas.width = Math.round(rect.width * dpr);
-            mpEls.canvas.height = Math.round(rect.height * dpr);
+            const dpr =
+                Math.min(window.devicePixelRatio || 1, 2);
 
-            // draw in CSS pixels
-            mpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const W =
+                Math.max(1, mpEls.canvas.clientWidth);
+
+            const H =
+                Math.max(1, mpEls.canvas.clientHeight);
+
+            const pixelWidth =
+                Math.round(W * dpr);
+
+            const pixelHeight =
+                Math.round(H * dpr);
+
+            if (
+
+                mpEls.canvas.width !== pixelWidth ||
+
+                mpEls.canvas.height !== pixelHeight
+
+            ) {
+
+                mpEls.canvas.width = pixelWidth;
+
+                mpEls.canvas.height = pixelHeight;
+
+            }
+
+            mpCtx.setTransform(
+                dpr, 0, 0, dpr, 0, 0
+            );
+
+            return { W, H };
+
         }
+
+        /* ==================================================
+           McCULLOCH-PITTS VISUALISATION
+
+           Keep the neuron diagram in the upper portion
+           of the canvas and the truth table below it.
+           Prevent overlap on smaller screens.
+           ================================================== */
 
         function mpRender() {
-            if (!mpHasDOM) return;
 
-            mpResizeCanvas();
+            if (!mpHasDOM || !mpCtx) return;
 
-            const rect = mpEls.canvas.getBoundingClientRect();
-            const W = rect.width;
-            const H = rect.height;
+            const { W, H } = mpResizeCanvas();
 
             mpCtx.clearRect(0, 0, W, H);
 
-            const { s, y } = mpStep(mp.x1, mp.x2, mp.w1, mp.w2, mp.b, mp.th);
+            const { s, y } = mpStep(
+
+                mp.x1,
+
+                mp.x2,
+
+                mp.w1,
+
+                mp.w2,
+
+                mp.b,
+
+                mp.th
+
+            );
 
             mpEls.readout.textContent = `y = ${y}`;
-            const net = s - mp.th;
-            mpEls.math.textContent =
-                `s = w1·x1 + w2·x2 + b = ${mp.w1.toFixed(1)}·${mp.x1} + ${mp.w2.toFixed(1)}·${mp.x2} + ${mp.b.toFixed(1)} = ${s.toFixed(2)};  net = s − θ = ${net.toFixed(2)};  fire if net ≥ 0`;
 
-            // Layout
-            const xIn = 90;
-            const y1 = H * 0.35;
-            const y2 = H * 0.65;
-            const xN = W * 0.55;
-            const yN = H * 0.50;
-            const rN = Math.min(55, Math.max(40, H * 0.16));
-            const xOut = W - 70;
+            const net = s - mp.th;
+
+            mpEls.math.textContent =
+
+                `s = w1·x1 + w2·x2 + b = ` +
+
+                `${mp.w1.toFixed(1)}·${mp.x1} + ` +
+
+                `${mp.w2.toFixed(1)}·${mp.x2} + ` +
+
+                `${mp.b.toFixed(1)} = ${s.toFixed(2)}; ` +
+
+                `net = s − θ = ${net.toFixed(2)}; ` +
+
+                `fire if net ≥ 0`;
+
+            /* Responsive diagram geometry */
+
+            const smallCanvas = W < 420;
+
+            const diagramH = H - 180;
+
+            const xIn = Math.max(25, W * 0.14);
+
+            const y1 = diagramH * 0.33;
+
+            const y2 = diagramH * 0.72;
+
+            const xN = W * 0.53;
+
+            const yN = diagramH * 0.53;
+
+            const rN = Math.min(
+
+                smallCanvas ? 35 : 52,
+
+                W * 0.115,
+
+                diagramH * 0.20
+
+            );
+
+            const xOut = W * 0.86;
+
             const yOut = yN;
 
-            // Cleaner line joins/caps
+            const nodeR =
+                smallCanvas ? 13 : 18;
+
             mpCtx.lineCap = 'round';
+
             mpCtx.lineJoin = 'round';
 
-            // Wires
-            mpCtx.lineWidth = 3;
-            mpCtx.strokeStyle = '#111';
+            /* Input wires */
+
+            mpCtx.lineWidth = 2.5;
+
+            mpCtx.strokeStyle = '#30363b';
+
             mpCtx.beginPath();
-            mpCtx.moveTo(xIn, y1); mpCtx.lineTo(xN - rN, yN - 18);
-            mpCtx.moveTo(xIn, y2); mpCtx.lineTo(xN - rN, yN + 18);
+
+            mpCtx.moveTo(xIn, y1);
+
+            mpCtx.lineTo(
+
+                xN - rN * 0.9,
+
+                yN - rN * 0.4
+
+            );
+
+            mpCtx.moveTo(xIn, y2);
+
+            mpCtx.lineTo(
+
+                xN - rN * 0.9,
+
+                yN + rN * 0.4
+
+            );
+
             mpCtx.stroke();
 
-            // Input nodes
+            /* Input nodes */
+
             function drawInput(x, y, label, val) {
-                mpCtx.fillStyle = '#fff';
-                mpCtx.strokeStyle = '#111';
+
+                mpCtx.fillStyle = '#ffffff';
+
+                mpCtx.strokeStyle = '#30363b';
+
                 mpCtx.lineWidth = 2;
+
                 mpCtx.beginPath();
-                mpCtx.arc(x, y, 18, 0, Math.PI * 2);
+
+                mpCtx.arc(
+
+                    x,
+
+                    y,
+
+                    nodeR,
+
+                    0,
+
+                    Math.PI * 2
+
+                );
+
                 mpCtx.fill();
+
                 mpCtx.stroke();
 
-                mpCtx.fillStyle = '#111';
-                mpCtx.font = 'bold 14px Poppins, sans-serif';
-                mpCtx.fillText(label, x - 12, y - 26);
+                mpCtx.fillStyle = '#30363b';
 
-                mpCtx.font = 'bold 14px Poppins, sans-serif';
-                mpCtx.fillText(String(val), x - 4, y + 5);
+                mpCtx.textAlign = 'center';
+
+                mpCtx.font =
+                    '600 13px Inter, Arial, sans-serif';
+
+                mpCtx.fillText(
+
+                    label,
+
+                    x,
+
+                    y - nodeR - 9
+
+                );
+
+                mpCtx.fillText(
+
+                    String(val),
+
+                    x,
+
+                    y + 4
+
+                );
+
+                mpCtx.textAlign = 'left';
+
             }
 
-            drawInput(xIn, y1, 'x1', mp.x1);
-            drawInput(xIn, y2, 'x2', mp.x2);
+            drawInput(
 
-            // Neuron body
-            mpCtx.fillStyle = '#fff';
-            mpCtx.strokeStyle = '#111';
-            mpCtx.lineWidth = 3;
-            mpCtx.beginPath();
-            mpCtx.arc(xN, yN, rN, 0, Math.PI * 2);
-            mpCtx.fill();
-            mpCtx.stroke();
+                xIn,
 
-            // Neuron label (FIXED: not Σ + θ)
-            mpCtx.fillStyle = '#111';
-            mpCtx.font = 'bold 14px Poppins, sans-serif';
-            mpCtx.fillText('Σ ≥ θ', xN - 18, yN + 5);
+                y1,
 
-            // Output wire + node
-            mpCtx.strokeStyle = '#111';
-            mpCtx.lineWidth = 3;
-            mpCtx.beginPath();
-            mpCtx.moveTo(xN + rN, yN); mpCtx.lineTo(xOut - 18, yOut);
-            mpCtx.stroke();
+                'x1',
 
-            mpCtx.fillStyle = '#fff';
-            mpCtx.strokeStyle = '#111';
-            mpCtx.lineWidth = 2;
-            mpCtx.beginPath();
-            mpCtx.arc(xOut, yOut, 18, 0, Math.PI * 2);
-            mpCtx.fill();
-            mpCtx.stroke();
+                mp.x1
 
-            mpCtx.fillStyle = '#111';
-            mpCtx.font = 'bold 14px Poppins, sans-serif';
-            mpCtx.fillText('y', xOut - 4, yOut - 26);
-            mpCtx.fillText(String(y), xOut - 4, yOut + 5);
+            );
 
-            // Halo when firing
+            drawInput(
+
+                xIn,
+
+                y2,
+
+                'x2',
+
+                mp.x2
+
+            );
+
+            /* Firing halo */
+
             if (y === 1) {
+
                 mpCtx.globalAlpha = 0.12;
+
                 mpCtx.fillStyle = '#e74c3c';
+
                 mpCtx.beginPath();
-                mpCtx.arc(xN, yN, rN + 14, 0, Math.PI * 2);
+
+                mpCtx.arc(
+
+                    xN,
+
+                    yN,
+
+                    rN + 11,
+
+                    0,
+
+                    Math.PI * 2
+
+                );
+
                 mpCtx.fill();
+
                 mpCtx.globalAlpha = 1.0;
+
             }
 
-            // Truth table (boxed + highlighted row)
-            const table = mpTruthTable(mp.w1, mp.w2, mp.b, mp.th);
-            const cardW = 170;
-            const cardH = 120;
-            
-            // put the truth table in the bottom-right so it never covers inputs/wires
-            const tx = W - cardW - 16;
-            const ty = H - cardH - 16;
+            /* Neuron body */
 
+            mpCtx.fillStyle = '#ffffff';
 
-            // Draw card
-            mpCtx.fillStyle = '#fff';
-            mpCtx.strokeStyle = '#e5e5e5';
-            mpCtx.lineWidth = 1;
+            mpCtx.strokeStyle = '#30363b';
+
+            mpCtx.lineWidth = 2.5;
+
             mpCtx.beginPath();
-            if (mpCtx.roundRect) {
-                mpCtx.roundRect(tx, ty, cardW, cardH, 8);
-            } else {
-                // fallback if roundRect unsupported
-                mpCtx.rect(tx, ty, cardW, cardH);
-            }
+
+            mpCtx.arc(
+
+                xN,
+
+                yN,
+
+                rN,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
             mpCtx.fill();
+
             mpCtx.stroke();
 
-            mpCtx.fillStyle = '#333';
-            mpCtx.font = '600 13px Poppins, sans-serif';
-            mpCtx.fillText('Truth table', tx + 12, ty + 22);
+            mpCtx.fillStyle = '#30363b';
 
-            mpCtx.font = '12px Poppins, sans-serif';
-            mpCtx.fillText('x1  x2    s     y', tx + 12, ty + 40);
+            mpCtx.font =
+                '600 14px Inter, Arial, sans-serif';
 
-            // highlight current input row
+            mpCtx.textAlign = 'center';
+
+            mpCtx.fillText(
+
+                'Σ ≥ θ',
+
+                xN,
+
+                yN + 5
+
+            );
+
+            mpCtx.textAlign = 'left';
+
+            /* Output wire */
+
+            mpCtx.strokeStyle = '#30363b';
+
+            mpCtx.lineWidth = 2.5;
+
+            mpCtx.beginPath();
+
+            mpCtx.moveTo(
+
+                xN + rN,
+
+                yN
+
+            );
+
+            mpCtx.lineTo(
+
+                xOut - nodeR,
+
+                yOut
+
+            );
+
+            mpCtx.stroke();
+
+            /* Output node */
+
+            mpCtx.fillStyle = '#ffffff';
+
+            mpCtx.strokeStyle = '#30363b';
+
+            mpCtx.lineWidth = 2;
+
+            mpCtx.beginPath();
+
+            mpCtx.arc(
+
+                xOut,
+
+                yOut,
+
+                nodeR,
+
+                0,
+
+                Math.PI * 2
+
+            );
+
+            mpCtx.fill();
+
+            mpCtx.stroke();
+
+            mpCtx.fillStyle = '#30363b';
+
+            mpCtx.font =
+                '600 13px Inter, Arial, sans-serif';
+
+            mpCtx.textAlign = 'center';
+
+            mpCtx.fillText(
+
+                'y',
+
+                xOut,
+
+                yOut - nodeR - 9
+
+            );
+
+            mpCtx.fillText(
+
+                String(y),
+
+                xOut,
+
+                yOut + 4
+
+            );
+
+            mpCtx.textAlign = 'left';
+
+            /* ==========================================
+               TRUTH TABLE
+               Dedicated space below the neuron diagram.
+               ========================================== */
+
+            const table = mpTruthTable(
+
+                mp.w1,
+
+                mp.w2,
+
+                mp.b,
+
+                mp.th
+
+            );
+
+            const cardW =
+                Math.min(240, W - 24);
+
+            const cardH = 150;
+
+            const tx = (W - cardW) / 2;
+
+            const ty = H - cardH - 14;
+
+            /* Table background */
+
+            mpCtx.fillStyle = '#faf9f6';
+
+            mpCtx.strokeStyle = '#d9d2c5';
+
+            mpCtx.lineWidth = 1;
+
+            mpCtx.beginPath();
+
+            if (mpCtx.roundRect) {
+
+                mpCtx.roundRect(
+
+                    tx,
+
+                    ty,
+
+                    cardW,
+
+                    cardH,
+
+                    5
+
+                );
+
+            } else {
+
+                mpCtx.rect(
+
+                    tx,
+
+                    ty,
+
+                    cardW,
+
+                    cardH
+
+                );
+
+            }
+
+            mpCtx.fill();
+
+            mpCtx.stroke();
+
+            /* Table heading */
+
+            mpCtx.fillStyle = '#594a36';
+
+            mpCtx.font =
+                '600 13px Inter, Arial, sans-serif';
+
+            mpCtx.fillText(
+
+                'Truth table',
+
+                tx + 12,
+
+                ty + 20
+
+            );
+
+            const columns = [
+
+                tx + cardW * 0.17,
+
+                tx + cardW * 0.36,
+
+                tx + cardW * 0.60,
+
+                tx + cardW * 0.84
+
+            ];
+
+            mpCtx.font =
+                '600 12px Inter, Arial, sans-serif';
+
+            mpCtx.textAlign = 'center';
+
+            ['x1', 'x2', 's', 'y'].forEach(
+
+                (label, index) => {
+
+                    mpCtx.fillText(
+
+                        label,
+
+                        columns[index],
+
+                        ty + 42
+
+                    );
+
+                }
+
+            );
+
+            /* Highlight the current input row */
+
             const activeIndex =
-                (mp.x1 === 0 && mp.x2 === 0) ? 0 :
-                (mp.x1 === 0 && mp.x2 === 1) ? 1 :
-                (mp.x1 === 1 && mp.x2 === 0) ? 2 : 3;
 
-            const rowY0 = ty + 56;
-            const rowH = 16;
+                mp.x1 * 2 + mp.x2;
 
-            mpCtx.globalAlpha = 0.12;
-            mpCtx.fillStyle = '#2E86C1';
-            mpCtx.fillRect(tx + 8, rowY0 + activeIndex * rowH - 12, cardW - 16, 18);
+            const rowY0 = ty + 63;
+
+            const rowH = 21;
+
+            mpCtx.globalAlpha = 0.24;
+
+            mpCtx.fillStyle = '#b49b77';
+
+            mpCtx.fillRect(
+
+                tx + 8,
+
+                rowY0 + activeIndex * rowH - 13,
+
+                cardW - 16,
+
+                19
+
+            );
+
             mpCtx.globalAlpha = 1.0;
 
+            /* Truth table values */
+
+            mpCtx.font =
+                '12px Inter, Arial, sans-serif';
+
             table.forEach((row, i) => {
-                const sStr = row.s.toFixed(1).padStart(4, ' ');
-                const line = `${row.x1}   ${row.x2}   ${sStr}   ${row.y}`;
-                mpCtx.fillStyle = (i === activeIndex) ? '#111' : '#444';
-                mpCtx.fillText(line, tx + 12, rowY0 + i * rowH);
+
+                const rowY = rowY0 + i * rowH;
+
+                mpCtx.fillStyle =
+
+                    i === activeIndex
+
+                        ? '#202326'
+
+                        : '#555555';
+
+                const values = [
+
+                    String(row.x1),
+
+                    String(row.x2),
+
+                    row.s.toFixed(1),
+
+                    String(row.y)
+
+                ];
+
+                values.forEach((value, col) => {
+
+                    mpCtx.fillText(
+
+                        value,
+
+                        columns[col],
+
+                        rowY
+
+                    );
+
+                });
+
             });
+
+            mpCtx.textAlign = 'left';
+
         }
+
+        /* ==================================================
+           McCULLOCH-PITTS EVENT LISTENERS
+           ================================================== */
 
         if (mpHasDOM) {
-            // Hook up UI listeners
+
             ['change', 'input'].forEach(evt => {
-                mpEls.x1.addEventListener(evt, mpUpdateFromUI);
-                mpEls.x2.addEventListener(evt, mpUpdateFromUI);
-                mpEls.w1.addEventListener(evt, mpUpdateFromUI);
-                mpEls.w2.addEventListener(evt, mpUpdateFromUI);
-                mpEls.b.addEventListener(evt, mpUpdateFromUI);
-                mpEls.th.addEventListener(evt, mpUpdateFromUI);
+
+                mpEls.x1.addEventListener(
+
+                    evt,
+
+                    mpUpdateFromUI
+
+                );
+
+                mpEls.x2.addEventListener(
+
+                    evt,
+
+                    mpUpdateFromUI
+
+                );
+
+                mpEls.w1.addEventListener(
+
+                    evt,
+
+                    mpUpdateFromUI
+
+                );
+
+                mpEls.w2.addEventListener(
+
+                    evt,
+
+                    mpUpdateFromUI
+
+                );
+
+                mpEls.b.addEventListener(
+
+                    evt,
+
+                    mpUpdateFromUI
+
+                );
+
+                mpEls.th.addEventListener(
+
+                    evt,
+
+                    mpUpdateFromUI
+
+                );
+
             });
 
-            // Initialise
             mpReset();
 
-            // Keep it responsive on resize too (no lag / no surprises)
-            window.addEventListener('resize', () => mpRender());
+            let mpResizeTimer;
+
+            window.addEventListener('resize', function() {
+
+                clearTimeout(mpResizeTimer);
+
+                mpResizeTimer = setTimeout(
+
+                    mpRender,
+
+                    100
+
+                );
+
+            });
+
+            if (document.fonts && document.fonts.ready) {
+
+                document.fonts.ready.then(function() {
+
+                    mpRender();
+
+                });
+
+            }
+
         }
+
     </script>
+
 </body>
+
 </html>
