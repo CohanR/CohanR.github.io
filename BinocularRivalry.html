@@ -135,6 +135,26 @@
       padding-bottom: 60px;
     }
 
+    .home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #4f87d3;
+  border-radius: 7px;
+  background: #245aa5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.home-button:hover {
+  background: #2e69ba;
+}
+
     h1 { margin: 0 0 8px; font-size: 30px; }
     .edition {
       display: inline-block;
@@ -359,8 +379,13 @@
 </head>
 <body>
   <section id="setupScreen" class="screen active">
-    <div class="setup-wrap">
-      <h1>Binocular Rivalry Experiment <span class="edition">Original</span></h1>
+  <div class="setup-wrap">
+
+    <a href="https://neuropsis.org/" class="home-button">
+      &larr; Back to Home
+    </a>
+
+    <h1>Binocular Rivalry Experiment <span class="edition">Original</span></h1>
       <p id="responseInstruction" class="subtle">
         Hold <strong id="leftKeyLabel">A</strong> for the left percept,
         <strong id="mixedKeyLabel">S</strong> for mixed/piecemeal, and
