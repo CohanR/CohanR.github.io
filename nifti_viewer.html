@@ -4,105 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
-  <!-- Search engine optimisation -->
+  <link rel="canonical" href="https://neuropsis.org/nifti_viewer.html" />
+
+  <meta name="description" content="Interactive online MRI, NIfTI, and DICOM viewer by Remy Cohan. View brain images, load .nii.gz or DICOM files or folders, also explore a preloaded MNI152 atlas with anatomical labels by hovering over brain regions." />
+  <meta name="keywords" content="MRI viewer, NIfTI viewer, neuroimaging, brain viewer, Remy Cohan, neuroscience,neuroradiology, neuro-ophtalmology,clinical neuroscience, DICOM, dicom viewer, online nifti viewer, online dicom viewer,nii.gz, MNI, atlas, neuroanatomy, Neuroradiology, MD, PhD" />
+  <meta name="author" content="Remy Cohan" />
 
   <title>Interactive MRI Viewer | Remy Cohan</title>
 
-  <link rel="canonical" href="https://neuropsis.org/nifti_viewer.html" />
-
-  <meta name="description" content="Interactive online MRI, NIfTI, and DICOM viewer by Remy Cohan. View brain images, load .nii.gz or DICOM files or folders, and explore a preloaded MNI152 atlas with anatomical labels by hovering over brain regions." />
-
-  <meta name="keywords" content="MRI viewer, NIfTI viewer, neuroimaging, brain viewer, Remy Cohan, neuroscience, neuroradiology, neuro-ophthalmology, clinical neuroscience, DICOM, DICOM viewer, online NIfTI viewer, online DICOM viewer, nii.gz, MNI, MNI152, atlas, neuroanatomy, MD, PhD" />
-
-  <meta name="author" content="Remy Cohan" />
-
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-
-  <!-- Open Graph -->
-
-  <meta property="og:type" content="website" />
-
-  <meta property="og:site_name" content="Neuropsis" />
-
-  <meta property="og:title" content="Interactive MRI Viewer | Remy Cohan" />
-
-  <meta property="og:description" content="Explore the MNI152 reference brain with anatomical labels or view your own MRI, NIfTI and DICOM images directly in your browser." />
-
-  <meta property="og:url" content="https://neuropsis.org/nifti_viewer.html" />
-
-  <meta property="og:locale" content="en_CA" />
-
-  <!-- Twitter metadata -->
-
-  <meta name="twitter:card" content="summary" />
-
-  <meta name="twitter:title" content="Interactive MRI Viewer | Neuropsis" />
-
-  <meta name="twitter:description" content="Online MRI, NIfTI and DICOM viewer with a preloaded MNI152 brain and anatomical labels." />
-
-  <!-- Structured data -->
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Neuropsis Interactive MRI Viewer",
-    "alternateName": "Online NIfTI and DICOM Viewer",
-    "url": "https://neuropsis.org/nifti_viewer.html",
-    "description": "Interactive browser-based MRI, NIfTI and DICOM viewer with a preloaded MNI152 reference brain, anatomical labels and coordinates.",
-    "applicationCategory": "UtilitiesApplication",
-    "applicationSubCategory": "Neuroimaging Research Software",
-    "operatingSystem": "Windows, macOS, Linux, iOS, Android",
-    "browserRequirements": "Modern web browser with JavaScript enabled",
-    "isAccessibleForFree": true,
-    "author": {
-      "@type": "Person",
-      "name": "Remy Cohan",
-      "url": "https://neuropsis.org/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Neuropsis",
-      "url": "https://neuropsis.org/"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "CAD"
-    },
-    "featureList": [
-      "Online MRI visualisation",
-      "NIfTI image viewing",
-      "DICOM file and folder viewing",
-      "Preloaded MNI152 reference brain",
-      "Anatomical labels and coordinates",
-      "Axial, coronal and sagittal views",
-      "Image contrast and colour adjustment",
-      "Local browser-based image processing",
-      "Desktop and mobile browser support"
-    ]
-  }
-  </script>
-
-  <!-- Original Papaya files: leave these unchanged -->
-
-  <link rel="stylesheet"
-        type="text/css"
-        href="papaya.css?build=1456" />
-
-  <script type="text/javascript"
-          src="papaya.js?build=1456">
-  </script>
+  <link rel="stylesheet" type="text/css" href="papaya.css?build=1456" />
+  <script type="text/javascript" src="papaya.js?build=1456"></script>
 
   <style>
-
-    /* =====================================================
-       Base layout
-       ===================================================== */
-
+    /* --- CSS reset & base...what a fiasco! --- */
     :root {
       --primary-color: #007bff;
-      --bg-color: #e5e5e5;
+      --bg-color: #e5e5e5; /* Neutral grey background because I'm cool! */
       --sidebar-bg: #ffffff;
       --text-color: #333;
       --viewer-width-ratio: 1.30;
@@ -116,13 +33,10 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: var(--bg-color);
       color: var(--text-color);
-      overflow: hidden;
+      overflow: hidden; /* Stop page scroll */
     }
 
-    /* =====================================================
-       Application container
-       ===================================================== */
-
+    /* --- layout container, took me a week to figure this thing out dont just copy and paste my code! I'm talking to you, the scraper or the junior developer! --- */
     .app-container {
       display: flex;
       flex-direction: row;
@@ -131,10 +45,7 @@
       overflow: hidden;
     }
 
-    /* =====================================================
-       Sidebar
-       ===================================================== */
-
+    /* --- Added sidebar for my patients and resarch participants so they know how to view their images --- */
     .sidebar {
       width: 320px;
       flex-shrink: 0;
@@ -178,10 +89,6 @@
       line-height: 1.4;
     }
 
-    /* =====================================================
-       Navigation and research tool buttons
-       ===================================================== */
-
     .home-button {
       display: inline-block;
       margin-bottom: 30px;
@@ -200,83 +107,6 @@
       background-color: #0056b3;
     }
 
-    .research-tool {
-      margin-top: 0;
-      width: 100%;
-      max-width: 100%;
-      min-height: 78px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.35;
-      box-sizing: border-box;
-      white-space: normal;
-      overflow-wrap: normal;
-      transition: filter 0.2s;
-    }
-
-    .research-tool:hover {
-      filter: brightness(1.10);
-    }
-
-    /* =====================================================
-       Restore MNI152 reference brain
-       ===================================================== */
-
-    .display-settings {
-      margin: 8px 0 20px;
-      padding: 18px;
-      border: 1px solid #d6dfe4;
-      border-radius: 5px;
-      background-color: #f4f6f7;
-    }
-
-    .display-settings h4 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      color: #263746;
-    }
-
-    .display-settings p {
-      margin: 0 0 14px;
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: #64727d;
-    }
-
-    .restore-mni-button {
-      display: block;
-      width: 100%;
-      padding: 12px 10px;
-      background-color: #ffffff;
-      color: #263746;
-      border: 1px solid #bac7d0;
-      border-radius: 4px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      line-height: 1.4;
-      cursor: pointer;
-      box-sizing: border-box;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .restore-mni-button:hover {
-      background-color: #e9eef2;
-      border-color: #8297a6;
-    }
-
-    .restore-mni-button:focus-visible {
-      outline: 2px solid var(--primary-color);
-      outline-offset: 3px;
-    }
-
-    /* =====================================================
-       Signature
-       ===================================================== */
-
     .signature {
       margin-top: auto;
       padding-top: 20px;
@@ -285,60 +115,39 @@
       border-top: 1px solid #eee;
     }
 
-    .signature a {
-      color: #999;
-      text-decoration: none;
-    }
-
-    .signature a:hover {
-      color: #555;
-    }
-
-    /* =====================================================
-       Viewer content area
-
-       Preserve the original layout.
-       Papaya calculates its own internal dimensions.
-       ===================================================== */
-
+    /* --- Viewer Content Area --- */
     .content {
       flex-grow: 1;
       min-width: 0;
       position: relative;
       background-color: var(--bg-color);
 
+      /* Bloody ell!I finally settled for flexbox to centre the viewer, but give it padding */
       display: flex;
       justify-content: center;
       align-items: center;
 
+      /* This padding gives the ungrateful viewer a better proportion and never touches the edge,
+         preventing the bottom bar from being cut off, let's hope */
       padding: 20px;
       box-sizing: border-box;
       overflow: hidden;
     }
 
     /*
-      The shell is constrained by viewport height.
-      Papaya receives an appropriate width and calculates
-      its own internal layout.
+      This is the important part:
+      The shell is constrained by viewport height, but Papaya itself is NOT forced
+      into a fake height. Papaya gets a sane width, then calculates its own layout.
     */
-
     .viewer-shell {
-      width: min(
-        100%,
-        calc((100vh - 40px) * var(--viewer-width-ratio))
-      );
-
+      width: min(100%, calc((100vh - 40px) * var(--viewer-width-ratio)));
       max-width: 1280px;
       margin: 0 auto;
       overflow: visible;
     }
 
-    /*
-      Do not force the desktop viewer height.
-      This interferes with Papaya's internal layout
-      and expanded viewing mode.
-    */
-
+    /* --- the viewer container --- */
+    /* Do NOT force height here. That is what stretches Papaya and messes with zoom mode. */
     #papayaContainer {
       width: 100%;
       max-width: 100%;
@@ -347,10 +156,7 @@
       position: relative;
     }
 
-    /* =====================================================
-       Papaya UI customisation
-       ===================================================== */
-
+    /* --- papaya UI customisation...not a big fan! Fix this bloody thing, papaya! --- */
     .papaya-menu-bar {
       background-color: #444 !important;
       border-bottom: 1px solid #555 !important;
@@ -364,14 +170,14 @@
       background-color: #666 !important;
     }
 
-    /* Preserve bottom information and anatomical label bar */
-
+    /* force bottom info bar visibility & contrast */
     .papaya-display {
       background-color: #000 !important;
       border-top: 1px solid #555 !important;
       color: #fff !important;
       font-size: 14px !important;
       padding: 5px !important;
+      /* Ensure it sits on top */
       z-index: 100;
     }
 
@@ -379,31 +185,22 @@
       z-index: 999999 !important;
     }
 
-    /* =====================================================
-       Mobile layout
-       ===================================================== */
-
+    /* --- mobile styles --- */
     .mobile-header {
       display: none;
     }
 
     @supports (height: 100dvh) {
-
       .app-container {
         height: 100dvh;
       }
 
       .viewer-shell {
-        width: min(
-          100%,
-          calc((100dvh - 40px) * var(--viewer-width-ratio))
-        );
+        width: min(100%, calc((100dvh - 40px) * var(--viewer-width-ratio)));
       }
-
     }
 
     @media (max-width: 768px) {
-
       body, html {
         overflow: auto;
       }
@@ -429,16 +226,10 @@
         display: none;
       }
 
-      /* Keep research tool buttons visible on mobile */
-
-      .research-tool {
-        display: flex;
-      }
-
       .content {
-        height: 60vh;
+        height: 60vh; /* fixed height on mobile to ensure viewability */
         order: 1;
-        padding: 0;
+        padding: 0; /* remove padding on mobile for max size */
         background-color: #000;
       }
 
@@ -469,667 +260,255 @@
         text-decoration: none;
         font-weight: bold;
       }
-
     }
-
   </style>
-
 </head>
 
 <body>
 
-  <!-- Mobile navigation -->
-
   <div class="mobile-header">
-
     <strong>MRI Viewer</strong>
-
-    <a href="index.html" class="mobile-home-btn">
-      Exit
-    </a>
-
+    <a href="index.html" class="mobile-home-btn">Exit</a>
   </div>
 
   <div class="app-container">
-
-    <!-- ===================================================
-         SIDEBAR
-         =================================================== -->
-
     <div class="sidebar">
-
-      <a href="index.html" class="home-button">
-        ← Back to Home
-      </a>
+      <a href="index.html" class="home-button">← Back to Home</a>
 
       <h3>Instructions</h3>
-
-      <p>
-        This viewer is preloaded with the MNI152 standard brain.
-        <strong>Scroll, click or hover over the brain</strong>
-        to see anatomical labels and coordinates.
-      </p>
+      <p>This viewer is pre-loaded with the MNI 152 standard brain. <strong>Scroll/click/hover over the brain</strong> to see anatomical labels and coordinates</p>
 
       <h3>To load your own image:</h3>
-
       <ol>
-
-        <li>
-          Click on <strong>File</strong> (top left).
-        </li>
-
-        <li>
-          Click on <strong>Close ALL</strong>
-          to clear the current view.
-        </li>
-
-        <li>
-          Drag and drop your nifti file (<code>.nii</code> or
-          <code>.nii.gz</code>), or a DICOM folder
-          onto the viewer area.
-        </li>
-
-        <li>
-          Alternatively, click
-          <strong>File &rarr; Add Image</strong>
-          to browse (This approach only accepts nifti files).
-        </li>
-
-        <li>
-          Use the buttons in the top right corner to
-          change the contrast or colour of the image
-          for better visibility. You can also expand
-          the viewer window.
-        </li>
-
+        <li>Click on <strong>File</strong> (top left)</li>
+        <li>Click on <strong>Close ALL</strong> to clear the current view</li>
+        <li>Drag and drop your <code>.nii.gz</code> file (or DICOM folder) onto the viewer area</li>
+        <li>Alternatively: Click <strong>File &rarr; Add Image</strong> to browse</li>
+        <li>Use the buttons on the top right corner to change the contrast/colour of the image for better visibility. You can also expand the viewer window</li>
+        <li>Note that if you're uploading your own image, the anatomical labels won't be accurate</li>
       </ol>
 
+      <h3>More tools</h3>
       <p>
-        <strong>Note:</strong>
-        If you load your own MRI, the anatomical labels
-        will not be accurate. These labels only correspond
-        to the preloaded MNI152 image.
+        Do you need to convert your DICOM folder to a Nifti (.nii.gz) file? or fancy seeing your MRI reconstructed as a 3D head (i.e., face), skull, and cortex, or brushing up on neuroanatomy and brain dissection? Try these tools:
       </p>
 
-      <!-- Restore MNI152: no automatic contrast module -->
-
-      <section class="display-settings">
-
-        <h4>MNI152 Reference Brain</h4>
-
-        <p>
-          Return to the original MNI152 standard brain
-          with its anatomical labels and coordinates.
-        </p>
-
-        <button
-          type="button"
-          class="restore-mni-button"
-          onclick="window.location.reload();">
-
-          Restore MNI152 Reference Brain
-
-        </button>
-
-      </section>
-
-      <!-- =================================================
-           MORE RESEARCH TOOLS
-           ================================================= -->
-
-      <h3>More Research Tools</h3>
-
-      <p>
-        Do you need to convert your DICOM folder to NIfTI,
-        fancy seeing your MRI reconstructed as a 3D head
-        or face, or want to brush up on neuroanatomy and
-        brain dissection? Try these tools:
-      </p>
-
-      <p>
-        For automatic MRI intensity scaling and clearer
-        contrast when viewing your own MRI, you can also
-        try the 3D Head/Cortex Visualiser below.
-      </p>
-
-      <!-- DICOM converter -->
-
-      <a
-        href="dicom_converter.html"
-        class="home-button research-tool"
-        title="Free online DICOM to NIfTI MRI converter"
-        style="background-color: #1565c0;">
-
+      <a href="dicom_converter.html"
+         class="home-button"
+         title="Free online DICOM to NIfTI MRI converter"
+         style="background-color: #1565c0;
+                margin-top: 0;
+                width: 100%;
+                max-width: 100%;
+                min-height: 78px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                line-height: 1.35;
+                box-sizing: border-box;
+                white-space: normal;
+                overflow-wrap: normal;">
         DICOM to NIfTI Converter<br>
         MRI Data Conversion Tool
-
       </a>
 
-      <!-- 3D head and cortex visualiser -->
-
-      <a
-        href="SkullCortex_3D.html"
-        class="home-button research-tool"
-        title="Interactive 3D MRI head and cortical surface visualiser"
-        style="background-color: #6f42c1;">
-
+      <a href="SkullCortex_3D.html"
+         class="home-button"
+         style="background-color: #6f42c1; margin-top: 0; width: 100%; max-width: 100%; min-height: 78px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.35; box-sizing: border-box; white-space: normal; overflow-wrap: normal;">
         💀 3D Head/Cortex Visualiser
-
       </a>
 
-      <!-- Neuroanatomy -->
-
-      <a
-        href="neuroanatomy_brain_dissection.html"
-        class="home-button research-tool"
-        title="Interactive neuroanatomy, brain dissection and ex vivo MRI"
-        style="background-color: #00897b;">
-
+      <a href="neuroanatomy_brain_dissection.html"
+         class="home-button"
+         style="background-color: #00897b; margin-top: 0; width: 100%; max-width: 100%; min-height: 78px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.35; box-sizing: border-box; white-space: normal; overflow-wrap: normal;">
         Neuroanatomy, Brain Dissection<br>
         and Ex Vivo MRI
-
       </a>
 
-      <!-- Phosphenogram -->
-
-      <a
-        href="phosphenogram_web_v2.html"
-        class="home-button research-tool"
-        title="Online phosphene drawing and visual perception research tool"
-        style="background-color: #222222;">
-
+      <a href="phosphenogram_web_v2.html"
+         class="home-button"
+         style="background-color: #222222; margin-top: 0; width: 100%; max-width: 100%; min-height: 78px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.35; box-sizing: border-box; white-space: normal; overflow-wrap: normal;">
         ✨ Phosphenogram<br>
         Phosphene Drawing Tool
-
       </a>
 
-      <!-- Binocular rivalry: Original Edition -->
-
-      <a
-        href="BinocularRivalry.html"
-        class="home-button research-tool"
-        title="Online binocular rivalry experiment for visual perception research"
-        style="background-color: #455a64;">
-
-        Binocular Rivalry Experiment<br>
-        Original Edition
-
-      </a>
-
-      <!-- Binocular rivalry: Research Edition -->
-
-      <a
-        href="BinocularRivalry_Research.html"
-        class="home-button research-tool"
-        title="Binocular rivalry research application for neuroscience and neuro-ophthalmology"
-        style="background-color: #37474f;">
-
-        Binocular Rivalry Experiment<br>
-        Research Edition
-
-      </a>
-
-      <p class="signature">
-
-        Remy Cohan<br>
-
-        <small>
-          <a href="mailto:remycohan@neuropsis.org">
-            remycohan@neuropsis.org
-          </a>
-        </small>
-
-      </p>
-
+      <p class="signature">Remy Cohan<br><small>remycohan@neuropsis.org</small></p>
     </div>
-
-    <!-- ===================================================
-         PAPAYA MRI VIEWER
-
-         Original container structure preserved.
-         =================================================== -->
 
     <div class="content">
-
       <div class="viewer-shell">
-
         <div id="papayaContainer"></div>
-
       </div>
-
     </div>
-
   </div>
 
-  <!-- =====================================================
-       ORIGINAL PAPAYA INITIALISATION AND RESIZING
-
-       No automatic contrast module.
-       No changes to image intensities.
-       No changes to the original MNI152 configuration.
-       ===================================================== -->
-
   <script type="text/javascript">
-
     var params = {
-
       images: ['images/mni152.nii.gz'],
-
       worldSpace: true,
-
       showControls: true,
-
       kioskMode: false,
-
       allowBodyScroll: false,
-
-      expandable: true,
-
+      expandable: true,       // ALLOWS IT TO FILL CONTAINER
       mainView: 'axial',
-
       coordinate: [0, 0, 0]
-
     };
 
-    /* =====================================================
-       Resize Papaya using its existing internal methods
-       ===================================================== */
-
     function resizePapaya() {
-
       if (
-
         window.papayaContainers &&
-
         window.papayaContainers[0] &&
-
-        typeof window.papayaContainers[0]
-          .resizeViewerComponents === 'function'
-
+        typeof window.papayaContainers[0].resizeViewerComponents === 'function'
       ) {
-
-        window.papayaContainers[0]
-          .resizeViewerComponents();
-
+        window.papayaContainers[0].resizeViewerComponents();
       } else {
-
         window.dispatchEvent(new Event('resize'));
-
       }
-
     }
 
-    /* =====================================================
-       Original Papaya control positioning
-       ===================================================== */
-
     function tuckPapayaControls() {
-
-      const container =
-        document.getElementById('papayaContainer');
+      const container = document.getElementById('papayaContainer');
 
       if (!container || window.innerWidth <= 768) {
-
         return;
-
       }
 
       const rect = container.getBoundingClientRect();
 
-      const menuBar =
-        container.querySelector('.papaya-menu-bar');
+      const menuBar = container.querySelector('.papaya-menu-bar');
+      const displayBar = container.querySelector('.papaya-display');
 
-      const displayBar =
-        container.querySelector('.papaya-display');
+      const imageTop = menuBar ? menuBar.getBoundingClientRect().bottom : rect.top + 24;
+      const imageBottom = displayBar ? displayBar.getBoundingClientRect().top : rect.bottom - 42;
 
-      const imageTop = menuBar
-
-        ? menuBar.getBoundingClientRect().bottom
-
-        : rect.top + 24;
-
-      const imageBottom = displayBar
-
-        ? displayBar.getBoundingClientRect().top
-
-        : rect.bottom - 42;
-
-      const rightPaneLeft =
-        rect.left + (rect.width * 0.666);
-
-      const upperPaneBottom =
-        imageTop + ((imageBottom - imageTop) / 2);
+      const rightPaneLeft = rect.left + (rect.width * 0.666);
+      const upperPaneBottom = imageTop + ((imageBottom - imageTop) / 2);
 
       const buttons = Array.from(
-
-        container.querySelectorAll(
-          'button, input[type="button"], input[type="submit"]'
-        )
-
+        container.querySelectorAll('button, input[type="button"], input[type="submit"]')
       );
 
       function buttonText(btn) {
-
-        return (
-
-          btn.value ||
-
-          btn.textContent ||
-
-          btn.getAttribute('title') ||
-
-          ''
-
-        )
-
+        return (btn.value || btn.textContent || btn.getAttribute('title') || '')
           .replace(/\s+/g, ' ')
-
           .trim();
-
       }
 
       function placeFixed(btn, x, y) {
-
         btn.classList.add('papaya-control-tucked');
-
         btn.style.position = 'fixed';
-
         btn.style.left = x + 'px';
-
         btn.style.top = y + 'px';
-
         btn.style.right = 'auto';
-
         btn.style.bottom = 'auto';
-
         btn.style.margin = '0';
-
         btn.style.zIndex = '999999';
-
         btn.style.pointerEvents = 'auto';
-
       }
 
       const goCenter = buttons.find(btn => {
-
         const txt = buttonText(btn).toLowerCase();
-
-        return (
-
-          txt.includes('go to center') ||
-
-          txt.includes('go to centre')
-
-        );
-
+        return txt.includes('go to center') || txt.includes('go to centre');
       });
 
       const goOrigin = buttons.find(btn => {
-
-        return buttonText(btn)
-          .toLowerCase()
-          .includes('go to origin');
-
+        return buttonText(btn).toLowerCase().includes('go to origin');
       });
 
       const swapView = buttons.find(btn => {
-
-        return buttonText(btn)
-          .toLowerCase()
-          .includes('swap view');
-
+        return buttonText(btn).toLowerCase().includes('swap view');
       });
 
-      const plusButton = buttons.find(btn =>
-
-        buttonText(btn) === '+'
-
-      );
-
-      const minusButton = buttons.find(btn =>
-
-        buttonText(btn) === '-' ||
-
-        buttonText(btn) === '−'
-
-      );
+      const plusButton = buttons.find(btn => buttonText(btn) === '+');
+      const minusButton = buttons.find(btn => buttonText(btn) === '-' || buttonText(btn) === '−');
 
       /*
-        Main axial window:
-        Position Go to Centre and Go to Origin
-        in the lower-left corner.
+        Main axial window buttons:
+        Move them from the centre-bottom of the brain to the lower-left corner.
       */
-
       if (goCenter) {
-
-        const y =
-          imageBottom - goCenter.offsetHeight - 8;
-
-        placeFixed(
-
-          goCenter,
-
-          rect.left + 8,
-
-          y
-
-        );
+        const y = imageBottom - goCenter.offsetHeight - 8;
+        placeFixed(goCenter, rect.left + 8, y);
 
         if (goOrigin) {
-
-          placeFixed(
-
-            goOrigin,
-
-            rect.left + 8 + goCenter.offsetWidth + 6,
-
-            y
-
-          );
-
+          placeFixed(goOrigin, rect.left + 8 + goCenter.offsetWidth + 6, y);
         }
-
       }
 
       /*
         Swap View:
-        Position in the lower-left corner
-        of the right-side viewing window.
+        Move it to the lower-left corner of the right-side viewing window.
       */
-
       if (swapView) {
-
-        const y =
-          imageBottom - swapView.offsetHeight - 8;
-
-        placeFixed(
-
-          swapView,
-
-          rightPaneLeft + 8,
-
-          y
-
-        );
-
+        const y = imageBottom - swapView.offsetHeight - 8;
+        placeFixed(swapView, rightPaneLeft + 8, y);
       }
 
       /*
-        Sagittal zoom controls:
-        Keep the + and - buttons away from the
-        top-right feature icons.
+        Sagittal zoom buttons:
+        Move + / - away from the top-right feature icons and tuck them into the
+        lower-left corner of the sagittal panel.
       */
-
       if (plusButton && minusButton) {
-
         const x = rightPaneLeft + 8;
+        const y = upperPaneBottom - plusButton.offsetHeight - minusButton.offsetHeight - 14;
 
-        const y =
-
-          upperPaneBottom -
-
-          plusButton.offsetHeight -
-
-          minusButton.offsetHeight -
-
-          14;
-
-        placeFixed(
-
-          plusButton,
-
-          x,
-
-          y
-
-        );
-
-        placeFixed(
-
-          minusButton,
-
-          x,
-
-          y + plusButton.offsetHeight + 6
-
-        );
-
+        placeFixed(plusButton, x, y);
+        placeFixed(minusButton, x, y + plusButton.offsetHeight + 6);
       }
-
     }
 
     function schedulePapayaControlTuck() {
-
       setTimeout(tuckPapayaControls, 150);
-
     }
 
-    /* =====================================================
-       Initialise Papaya and load the MNI152 reference brain
-
-       Preserve the original working initialisation.
-       ===================================================== */
-
     window.onload = function() {
+      papaya.Container.addViewer('papayaContainer', params);
 
-      papaya.Container.addViewer(
-
-        'papayaContainer',
-
-        params
-
-      );
-
-      /*
-        Allow the initial layout to settle before
-        resizing and positioning the controls.
-      */
-
+      // AUTO-RESIZE:
+      // This is the key. I trigger a resize after the layout settles. because thi stupid thing is not cooperating!
       setTimeout(function() {
-
         resizePapaya();
-
         fixScrollBehavior();
-
         tuckPapayaControls();
-
       }, 500);
 
       setTimeout(function() {
-
         resizePapaya();
-
         tuckPapayaControls();
-
       }, 1000);
 
       setTimeout(tuckPapayaControls, 1500);
-
     };
 
-    /* =====================================================
-       Browser window resizing
-       ===================================================== */
-
     window.addEventListener('resize', function() {
-
       setTimeout(function() {
-
         resizePapaya();
-
         tuckPapayaControls();
-
       }, 150);
-
     });
 
-    /* =====================================================
-       Original mouse and touch scrolling behaviour
-       ===================================================== */
-
     function fixScrollBehavior() {
-
-      const container =
-        document.getElementById('papayaContainer');
+      const container = document.getElementById('papayaContainer');
 
       if (!container) {
-
         return;
-
       }
 
-      container.addEventListener(
+      container.addEventListener('wheel', function(e) {
+        e.preventDefault();
+      }, { passive: false });
 
-        'wheel',
-
-        function(e) {
-
+      container.addEventListener('touchmove', function(e) {
+        if (e.target && e.target.tagName === 'CANVAS') {
           e.preventDefault();
+        }
+      }, { passive: false });
 
-        },
-
-        { passive: false }
-
-      );
-
-      container.addEventListener(
-
-        'touchmove',
-
-        function(e) {
-
-          if (e.target && e.target.tagName === 'CANVAS') {
-
-            e.preventDefault();
-
-          }
-
-        },
-
-        { passive: false }
-
-      );
-
-      container.addEventListener(
-
-        'click',
-
-        schedulePapayaControlTuck
-
-      );
-
-      container.addEventListener(
-
-        'mouseup',
-
-        schedulePapayaControlTuck
-
-      );
-
+      container.addEventListener('click', schedulePapayaControlTuck);
+      container.addEventListener('mouseup', schedulePapayaControlTuck);
     }
-
   </script>
-
 </body>
-
 </html>
