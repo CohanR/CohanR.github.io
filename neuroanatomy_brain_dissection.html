@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -52,8 +53,8 @@
     <meta name="citation_fulltext_html_url"
           content="https://www.neuropsis.org/neuroanatomy_brain_dissection.html">
 
-    <meta name="citation_pdf_url"
-          content="https://www.neuropsis.org/images/sheep_brain_teaching_slides.pdf">
+    <!-- The companion presentation has its own DOI.
+         Do not assign its DOI to the interactive quiz. -->
 
     <!-- ================= DUBLIN CORE ================= -->
 
@@ -70,7 +71,10 @@
           content="en">
 
     <meta name="DC.rights"
-          content="© Remy Cohan. Open access under CC BY 4.0 with author attribution.">
+          content="© Remy Cohan. Original material is licensed under CC BY 4.0 unless otherwise indicated. Third-party material remains subject to its respective copyright and licensing terms.">
+
+    <meta name="DC.relation"
+          content="https://doi.org/10.5281/zenodo.25192442">
 
     <!-- ================= OPEN GRAPH ================= -->
 
@@ -129,7 +133,7 @@
         /* ==================================================
            COLOUR PALETTE
            Deep navy, champagne and ivory.
-           Match the original Neuropsis homepage.
+           Original Neuropsis styling retained.
            ================================================== */
 
         :root {
@@ -248,7 +252,7 @@
 
         /* ==================================================
            NAVIGATION
-           Identical menu names and order to other pages.
+           Original menu names and order retained.
            ================================================== */
 
         nav {
@@ -265,11 +269,8 @@
 
             background-color: var(--nav-background);
 
-            border-top:
-                1px solid rgba(180, 155, 119, 0.12);
-
-            border-bottom:
-                1px solid rgba(180, 155, 119, 0.30);
+            border-top: 1px solid rgba(180, 155, 119, 0.12);
+            border-bottom: 1px solid rgba(180, 155, 119, 0.30);
         }
 
         nav a {
@@ -328,7 +329,6 @@
 
         /* ==================================================
            MAIN CONTENT
-           Ivory academic teaching area.
            ================================================== */
 
         main {
@@ -341,8 +341,7 @@
 
             border-radius: 10px;
 
-            border: 1px solid
-                rgba(180, 155, 119, 0.40);
+            border: 1px solid rgba(180, 155, 119, 0.40);
 
             box-shadow:
                 0 10px 30px rgba(0, 0, 0, 0.16),
@@ -408,8 +407,7 @@
             margin-top: 26px;
             padding-top: 20px;
 
-            border-top:
-                1px solid rgba(180, 155, 119, 0.40);
+            border-top: 1px solid rgba(180, 155, 119, 0.40);
         }
 
         .small-note {
@@ -420,7 +418,6 @@
 
         /* ==================================================
            INSTRUCTIONAL PANELS
-           Restrained champagne rather than blue-grey.
            ================================================== */
 
         .notice-box {
@@ -443,8 +440,24 @@
         }
 
         /* ==================================================
+           COMPANION PRESENTATION AND DOI
+           Uses the existing notice-box styling.
+           ================================================== */
+
+        .citation-box p {
+            margin: 8px 0;
+        }
+
+        .citation-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .doi-link {
+            overflow-wrap: anywhere;
+        }
+
+        /* ==================================================
            QUESTION JUMP LINKS
-           Compact, consistent question navigation.
            ================================================== */
 
         .top-links {
@@ -501,10 +514,8 @@
         }
 
         /* ==================================================
-           STICKY QUIZ CONTROLS
-
-           Navigation height is measured dynamically.
-           Avoid overlap when the menu wraps onto two rows.
+           QUIZ CONTROLS
+           Original non-sticky quiz controls retained.
            ================================================== */
 
         .quiz-controls {
@@ -567,9 +578,6 @@
 
         /* ==================================================
            QUESTION CARDS
-
-           White cards on ivory.
-           Preserve the scientific images and colours.
            ================================================== */
 
         .question-card {
@@ -596,8 +604,7 @@
             margin: 0 0 18px;
             padding-bottom: 11px;
 
-            border-bottom:
-                1px solid rgba(180, 155, 119, 0.45);
+            border-bottom: 1px solid rgba(180, 155, 119, 0.45);
 
             color: var(--heading);
         }
@@ -610,7 +617,8 @@
 
         /* ==================================================
            ANATOMICAL IMAGES
-           No cropping, filters or artificial recolouring.
+           Original image presentation retained.
+           No cropping, filters, resizing changes or recolouring.
            ================================================== */
 
         .question-image-wrap {
@@ -703,8 +711,6 @@
             background: #f0ebe2;
         }
 
-        /* Correct and incorrect answer feedback */
-
         .option-label.correct-answer {
             background: var(--correct-background);
             border-color: var(--correct-border);
@@ -734,7 +740,6 @@
 
         /* ==================================================
            FUN FACTS
-           Original teaching notes retained.
            ================================================== */
 
         .fun-fact {
@@ -781,8 +786,7 @@
 
             transition:
                 background 0.2s ease,
-                color 0.2s ease,
-                border-color 0.2s ease;
+                color 0.2s ease;
         }
 
         button:hover {
@@ -940,9 +944,6 @@
 
         /* ==================================================
            MOBILE
-
-           Disable sticky panels on smaller screens
-           so the anatomical images remain visible.
            ================================================== */
 
         @media (max-width: 850px) {
@@ -1132,6 +1133,9 @@
           "mainEntity": {
             "@id": "https://www.neuropsis.org/neuroanatomy_brain_dissection.html#quiz"
           },
+          "mentions": {
+            "@id": "https://doi.org/10.5281/zenodo.25192442"
+          },
           "breadcrumb": {
             "@id": "https://www.neuropsis.org/neuroanatomy_brain_dissection.html#breadcrumb"
           }
@@ -1186,14 +1190,19 @@
           "interactivityType": "active",
           "inLanguage": "en",
           "datePublished": "2026",
+          "dateModified": "2026-12-14",
           "isAccessibleForFree": true,
           "license": "https://creativecommons.org/licenses/by/4.0/",
+          "copyrightNotice": "Original material is licensed under CC BY 4.0 unless otherwise indicated. Third-party material remains subject to its respective copyright and licensing terms.",
           "copyrightHolder": {
             "@id": "https://www.neuropsis.org/#person"
           },
           "copyrightYear": 2026,
           "author": {
             "@id": "https://www.neuropsis.org/#person"
+          },
+          "citation": {
+            "@id": "https://doi.org/10.5281/zenodo.25192442"
           },
           "about": [
             {
@@ -1218,6 +1227,42 @@
             }
           ],
           "url": "https://www.neuropsis.org/neuroanatomy_brain_dissection.html"
+        },
+        {
+          "@type": "LearningResource",
+          "@id": "https://doi.org/10.5281/zenodo.25192442",
+          "name": "Hands-on Neuroanatomy: Bridging Gross Neuroanatomy and Neuroimaging Through Sheep Brain Dissection",
+          "description": "An educational presentation combining sheep brain dissection, comparative human neuroanatomy, original anatomical photographs, ex vivo structural MRI, anatomical annotations and clinical correlates.",
+          "learningResourceType": "Presentation",
+          "educationalUse": [
+            "Instruction",
+            "Teaching reference"
+          ],
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "DOI",
+            "value": "10.5281/zenodo.25192442"
+          },
+          "url": "https://zenodo.org/records/25192442",
+          "datePublished": "2026",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "author": {
+            "@id": "https://www.neuropsis.org/#person"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Zenodo",
+            "url": "https://zenodo.org/"
+          },
+          "encoding": {
+            "@type": "MediaObject",
+            "encodingFormat": "application/pdf",
+            "contentUrl": "https://www.neuropsis.org/images/Neuroimaging_Neuroanatomy_dissections_RemyCohan.pdf"
+          },
+          "isRelatedTo": {
+            "@id": "https://www.neuropsis.org/neuroanatomy_brain_dissection.html#quiz"
+          }
         },
         {
           "@type": "BreadcrumbList",
@@ -1290,7 +1335,6 @@
             Neuroimaging Analysis Scripts
         </a>
 
-
     </nav>
 
     <main>
@@ -1326,6 +1370,15 @@
                 the 3D anatomical intuition that makes you better at reading MRI.
             </p>
 
+            <p>
+                Throughout the quiz, familiar human neuroanatomical terminology
+                is used where appropriate to help you make connections between
+                sheep and human brains. Remember that functionally comparable
+                cortical regions, such as the primary motor and primary
+                somatosensory cortices (M1 and S1), do not necessarily have
+                identical gyral and sulcal boundaries across species.
+            </p>
+
             <!-- ================= METHODS ================= -->
 
             <h3 class="methods-heading">
@@ -1341,7 +1394,7 @@
             </p>
 
             <p>
-                Ex vivo MRI was acquired on a Siemens 3T MAGNETOM Prismafit
+                Ex vivo MRI was acquired on a Siemens 3 T MAGNETOM PrismaFit
                 scanner.
             </p>
 
@@ -1383,17 +1436,53 @@
             <p class="small-note">
                 Dissection, research, photography, MR imaging and preprocessing,
                 quiz preparation, and coding by Remy Cohan.
-                © Remy Cohan; CohanR.GitHub.io.
+                © Remy Cohan, 2026; CohanR.GitHub.io.
 
-                Open access under
+                Unless otherwise indicated, original material is licensed under
 
                 <a href="https://creativecommons.org/licenses/by/4.0/"
                    target="_blank"
                    rel="license noopener noreferrer">
                     CC BY 4.0
-                </a>;
+                </a>.
 
-                share with author attribution.
+                Third-party material remains subject to its respective
+                copyright and licensing terms.
+            </p>
+
+        </div>
+
+        <!-- ================= COMPANION TEACHING RESOURCE ================= -->
+
+        <div class="notice-box citation-box"
+             id="companion-teaching-resource">
+
+            <strong>Companion teaching resource and suggested citation:</strong>
+
+            <p>
+                The accompanying neuroanatomy workshop presentation includes
+                original sheep brain dissection photographs, comparative human
+                neuroanatomy, ex vivo MRI, anatomical annotations and clinical
+                correlates. The presentation is openly accessible and
+                permanently archived on Zenodo.
+            </p>
+
+            <p>
+                Cohan, R. (2026).
+                <cite>Hands-on Neuroanatomy: Bridging Gross Neuroanatomy
+                and Neuroimaging Through Sheep Brain Dissection.</cite>
+                Zenodo.
+            </p>
+
+            <p>
+                <strong>DOI:</strong>
+
+                <a class="doi-link"
+                   href="https://doi.org/10.5281/zenodo.25192442"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    10.5281/zenodo.25192442
+                </a>
             </p>
 
         </div>
@@ -1425,7 +1514,7 @@
 
             Score at least <strong>27 out of 30</strong> to unlock the
             downloadable teaching slides, T1 and PD (proton density)
-            NIfTI MR images.
+            NIfTI MR images directly from this quiz.
 
             You can then load the MRI files in the
 
@@ -1486,6 +1575,15 @@
               aria-label="Neuroanatomy quiz">
         </form>
 
+        <noscript>
+            <div class="notice-box">
+                This interactive neuroanatomy quiz requires JavaScript.
+                Please enable JavaScript in your browser to access the
+                questions and feedback. The accompanying teaching
+                presentation is also available through the DOI above.
+            </div>
+        </noscript>
+
         <!-- ================= RESULTS ================= -->
 
         <div id="results">
@@ -1520,7 +1618,7 @@
                 <div class="download-grid">
 
                     <a class="download-card"
-                       href="images/sheep_brain_teaching_slides.pdf"
+                       href="images/Neuroimaging_Neuroanatomy_dissections_RemyCohan.pdf"
                        download>
 
                         <i class="fas fa-file-pdf"
@@ -1555,10 +1653,21 @@
                 </div>
 
                 <p class="small-note">
+                    If you use the workshop presentation in your teaching
+                    or research, please cite the archived resource:
+                    <a href="https://doi.org/10.5281/zenodo.25192442"
+                       class="doi-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        DOI: 10.5281/zenodo.25192442
+                    </a>.
+                </p>
 
-                    Teaching materials are available under CC BY 4.0
-                    with author attribution.
-
+                <p class="small-note">
+                    Unless otherwise indicated, original teaching materials
+                    are available under CC BY 4.0 with author attribution.
+                    Third-party material remains subject to its respective
+                    copyright and licensing terms.
                 </p>
 
             </div>
@@ -1572,13 +1681,24 @@
         /* ==================================================
            NEUROANATOMY QUIZ
 
-           Original 30 questions and answer keys.
+           Original 30 questions and images retained.
            Passing score remains 27 out of 30.
+
+           Minor corrections:
+           Q1: duplicated option removed.
+           Q2: option numbering corrected.
+           Q3: plane classifications corrected to match slides.
+           Q2, Q5-Q7: comparative motor/sensory terminology.
+           Q18: rTMS terminology and targeting clarification.
+           Q22: duplicated option removed.
+           Q28: feedback now focuses on the caudate nucleus.
 
            Lady Baa-Baa lives on!
            ================================================== */
 
         const passingScore = 27;
+
+        let hasGradedQuiz = false;
 
         const questions = [
 
@@ -1589,7 +1709,6 @@
                 options: [
                     "Infundibulum (caudal)",
                     "Longitudinal fissure (ventral)",
-                    "Infundibulum (caudal)",
                     "Optic chiasm (dorsal)",
                     "Optic chiasm (ventral)"
                 ],
@@ -1603,30 +1722,30 @@
                 image: "images/q2_Neuro_RemyC_CohanR.png",
                 options: [
                     "Primary motor cortex (2), primary sensory cortex (3), internal capsule (4), longitudinal fissure (1)",
-                    "Longitudinal fissure (1), optic radiation (4), primary motor cortex (3), primary sensory cortex (3)",
+                    "Longitudinal fissure (1), optic radiation (4), primary motor cortex (3), primary sensory cortex (2)",
                     "Sulcus (1), white matter (4), grey matter (3), gyrus (2)",
                     "Hippocampus (3), arcuate fasciculus (4), temporoparietal junction (2), central sulcus (cruciate sulcus) (1)"
                 ],
                 answer: "Sulcus (1), white matter (4), grey matter (3), gyrus (2)",
-                funFact: "In the sheep brain, the motor and somatosensory cortical regions are organised around the cruciate sulcus/fissure rather than a central sulcus used in human neuroanatomy. A sulcus is a cortical groove and a gyrus is a cortical ridge; this folding increases cortical surface area without needing a much larger skull."
+                funFact: "In the sheep brain, the cruciate sulcus (or cruciate fissure) is a useful landmark for identifying motor cortical regions. Think of the human central sulcus when comparing the organisation of M1 and S1, but remember that the cortical boundaries and surrounding gyri are not identical across species. A sulcus is a cortical groove and a gyrus is a cortical ridge; this folding increases cortical surface area without needing a much larger skull."
             },
 
             {
                 id: 3,
-                prompt: "Which option correctly identifies the correct plane for each number.",
+                prompt: "Which option correctly identifies the anatomical plane assigned to each number?",
                 image: "images/q3_Neuro_RemyC_CohanR.png",
                 options: [
-                    "Coronal (1, 5, and 6), sagittal (4, 5, and 7), axial (2, 3, and 5)",
-                    "Sagittal (3, 4, and 7), axial (6), coronal (1 and 5)",
-                    "Axial (3, 4 and 7), coronal (2 and 6), sagittal (1 and 5)"
+                    "Coronal (1, 5, and 6), sagittal (3 and 4), axial (2 and 7)",
+                    "Sagittal (3, 4, and 7), axial (2 and 6), coronal (1 and 5)",
+                    "Axial (3, 4, and 7), coronal (2 and 6), sagittal (1 and 5)"
                 ],
-                answer: "Axial (3, 4 and 7), coronal (2 and 6), sagittal (1 and 5)",
+                answer: "Sagittal (3, 4, and 7), axial (2 and 6), coronal (1 and 5)",
                 funFact: "Plane recognition matters because the same structure can look completely different in axial, coronal, and sagittal views (especially structures like the thalamus, fornix, hippocampus, and basal ganglia)."
             },
 
             {
                 id: 4,
-                prompt: "Identify the correct membrane/meningeal layer or matter. (Image A = shiny covering around the brain; Image B = thick covering being cut by the scalpel)",
+                prompt: "Identify the correct meningeal layers. (Image A = shiny covering around the brain; Image B = thick covering being cut by the scalpel)",
                 image: "images/q4_Neuro_RemyC_CohanR.png",
                 options: [
                     "Arachnoid (B), pia (A)",
@@ -1644,11 +1763,11 @@
                 image: "images/q5_Neuro_RemyC_CohanR.png",
                 options: [
                     "Cerebellum (4), occipital pole (3), central fissure (2), longitudinal gyrus (1)",
-                    "Central sulcus (cruciate sulcus) (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
+                    "Cruciate sulcus (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
                     "Central fissure (2), longitudinal gyrus (1), midbrain (4), temporal gyrus (3)",
                     "Midbrain (4), temporal gyrus (3), central gyrus (2), longitudinal fissure (1)"
                 ],
-                answer: "Central sulcus (cruciate sulcus) (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
+                answer: "Cruciate sulcus (2), longitudinal fissure (1), cerebellum (4), occipital pole (3)",
                 funFact: "The cerebellum is classically associated with coordination (finger to nose test), timing, motor learning, and balance rather than primary muscle strength."
             },
 
@@ -1663,7 +1782,7 @@
                     "Primary sensory cortex (S1)"
                 ],
                 answer: "Primary motor cortex (M1)",
-                funFact: "In humans, lesions of the primary motor cortex or its descending pathways can cause contralateral weakness, especially for skilled distal movements."
+                funFact: "In humans, M1 is located principally in the precentral gyrus. In sheep, the motor cortex is associated with the region anterior to the cruciate sulcus. The functional comparison is useful, although the gyral anatomy is not identical. In humans, lesions of the primary motor cortex or its descending pathways can cause contralateral weakness, especially for skilled distal movements."
             },
 
             {
@@ -1677,7 +1796,7 @@
                     "Primary sensory cortex (S1)"
                 ],
                 answer: "Primary sensory cortex (S1)",
-                funFact: "You've already identified the central sulcus (cruciate sulcus) in previous questions. You should now be able to identify the precentral (M1) and postcentral (S1) gyri....now here is the fun fact: The primary sensory cortex receives somatotopic sensory input; focal lesions can cause contralateral loss of discriminative touch, proprioception, and cortical sensory functions..boring!."
+                funFact: "You've already identified the cruciate sulcus in previous questions. Now think of the relationship between the human precentral (M1) and postcentral (S1) gyri. Sheep have comparable motor and somatosensory cortical regions, although their anatomical boundaries do not correspond exactly to the human gyri. Now here is the fun fact: the primary somatosensory cortex receives somatotopic sensory input; focal lesions in humans can cause contralateral impairment of discriminative touch, proprioception, and cortical sensory functions...boring!"
             },
 
             {
@@ -1692,7 +1811,7 @@
                     "Hypothalamus"
                 ],
                 answer: "Optic chiasm",
-                funFact: "The optic chiasm is a major visual pathway crossing point; its anatomy explains why midline sellar/suprasellar lesions can produce temporal visual field loss."
+                funFact: "The optic chiasm is a major visual pathway crossing point; its anatomy explains why midline sellar/suprasellar lesions in humans can produce temporal visual field loss."
             },
 
             {
@@ -1810,7 +1929,7 @@
 
             {
                 id: 17,
-                prompt: "Studies in humans have shown that ______ is a small epithalamic structure that acts as a central hub connecting the forebrain and midbrain, regulating key neurotransmitters to process aversion and reward inhibition.",
+                prompt: "Studies in humans and other animals have shown that ______ is a small epithalamic structure that acts as a hub connecting forebrain circuits with midbrain and hindbrain monoaminergic systems, contributing to aversion, reward processing and behavioural learning.",
                 image: "images/q17_Neuro_RemyC_CohanR.png",
                 options: [
                     "Cerebellar peduncle",
@@ -1825,7 +1944,7 @@
 
             {
                 id: 18,
-                prompt: "In humans, repetitive transcranial magnetic stimulation (rTMS) is an FDA-approved treatment for medication-resistant depression. Because the effective stimulation depth of conventional rTMS is limited, stimulation is usually applied to a superficial cortical target, most commonly the dorsolateral prefrontal cortex (DLPFC). The choice of this target was influenced by studies showing the importance of the __________ in major depressive disorder and its functional connectivity with the DLPFC. Although this is not directly homologous to the sheep brain, the rough location of the human DLPFC would correspond approximately to label number ____.",
+                prompt: "In humans, FDA-cleared repetitive transcranial magnetic stimulation (rTMS) devices are used to treat depression, including medication-resistant depression. Because the effective stimulation depth of conventional rTMS is limited, stimulation is usually applied to a superficial cortical target, commonly the dorsolateral prefrontal cortex (DLPFC). Research on the functional connectivity between the DLPFC and the __________ has helped inform the selection and refinement of stimulation targets for depression. Although an exact anatomical correspondence between the human DLPFC and sheep frontal cortex should not be assumed, the approximate frontal cortical location illustrated here corresponds to label number ____.",
                 image: "images/q18_Neuro_RemyC_CohanR.png",
                 options: [
                     "Subgenual cingulate cortex (1); DLPFC (2)",
@@ -1834,7 +1953,11 @@
                     "Suprasplenial cingulate cortex (3); primary motor cortex (4)"
                 ],
                 answer: "Subgenual cingulate cortex (1); DLPFC (2)",
-                funFact: "The subgenual cingulate cortex has been heavily studied in depression because of its connectivity with mood regulation networks, including prefrontal regions."
+                funFact: "The subgenual cingulate cortex has been heavily studied in depression because of its connectivity with mood regulation networks, including prefrontal regions. Research suggests that the therapeutic efficacy of DLPFC stimulation sites is associated with their functional connectivity with the subgenual cingulate cortex.",
+                reference: {
+                    url: "https://pubmed.ncbi.nlm.nih.gov/22658708/",
+                    label: "Fox et al. (2012): TMS targets and subgenual cingulate connectivity"
+                }
             },
 
             {
@@ -1879,7 +2002,7 @@
                     "Hippocampus (red), lateral geniculate (yellow), internal capsule (blue)"
                 ],
                 answer: "Hippocampus (red), lateral geniculate (yellow), internal capsule (blue)",
-                funFact: "The lateral geniculate nucleus is the thalamic relay for visual information travelling from the retina to primary visual cortex."
+                funFact: "The lateral geniculate nucleus is the major thalamic relay for visual information travelling from the retina to primary visual cortex."
             },
 
             {
@@ -1887,15 +2010,14 @@
                 prompt: "What is the name and function of this opening?",
                 image: "images/q22_Neuro_RemyC_CohanR.png",
                 options: [
-                    "Third ventricle; CSF production ",
+                    "Third ventricle; CSF production",
                     "Third ventricle; carries CSF from the third ventricle to the lateral ventricle",
                     "Fourth ventricle; carries CSF from the third ventricle to the lateral ventricle",
-                    "Third ventricle; CSF production",
                     "Aqueduct of Sylvius; carries CSF from the third ventricle to the fourth ventricle",
                     "Central foramen; carries CSF from the third ventricle to the fourth ventricle"
                 ],
                 answer: "Aqueduct of Sylvius; carries CSF from the third ventricle to the fourth ventricle",
-                funFact: "The Aqueduct of Sylvius is narrow, so obstruction here can block CSF flow between the third and fourth ventricles and contribute to hydrocephalus."
+                funFact: "The aqueduct of Sylvius (cerebral aqueduct) is narrow, so obstruction here can block CSF flow between the third and fourth ventricles and result in obstructive hydrocephalus."
             },
 
             {
@@ -1938,7 +2060,7 @@
                     "V5/MT; rostro-medial occipital lobe"
                 ],
                 answer: "V1; occipital lobe",
-                funFact: "In humans, lesions of primary visual cortex can produce contralateral homonymous visual field deficits, depending on lesion extent and retinotopic location. Also, if you ask a subject to close their eyes and stimulate V1, or other occipital visual areas, with TMS, they may perceive a flash of light called a phosphene. Hubel and Wiesel won the Nobel Prize in Physiology or Medicine in 1981 for their work on visual processing in the brain. David Hubel was the Canadian-born member of the pair; he was born in Windsor, Ontario, and later grew up in Montreal. See? you could be the next Hubel!"
+                funFact: "In humans, lesions of primary visual cortex can produce contralateral homonymous visual field deficits, depending on lesion extent and retinotopic location. Also, if you ask a subject to close their eyes and stimulate V1, or other occipital visual areas, with TMS, they may perceive a flash of light called a phosphene. Hubel and Wiesel shared part of the Nobel Prize in Physiology or Medicine in 1981 for their discoveries concerning information processing in the visual system. David Hubel was the Canadian-born member of the pair; he was born in Windsor, Ontario, and later grew up in Montreal. See? you could be the next Hubel!"
             },
 
             {
@@ -1952,7 +2074,7 @@
                     "Hippocampus (red); amygdala (blue)"
                 ],
                 answer: "Hippocampus (red); amygdala (blue)",
-                funFact: "The amygdala sits immediately anterior to the hippocampus in the medial temporal lobe, which makes anatomical sense: the hippocampus helps encode context and memory, while the amygdala adds emotional salience, especially fear, threat, and reward value. Clinically, amygdala/mesial temporal involvement can produce temporal lobe seizures with fear, déjà vu, autonomic symptoms, or emotional auras. It also communicates with broader aversion and reward circuits, including pathways that influence the habenula, a key node for negative reward prediction and avoidance behaviour. A classic parasite-related example is Toxoplasma gondii: infected rodents can show reduced aversion to cat odour, probably by disrupting fear and anxiety circuits involving the amygdala rather than literally making them fearless in a cartoonish way."
+                funFact: "In humans, the amygdala lies anterior to the hippocampal head in the medial temporal lobe, which makes anatomical sense: the hippocampus helps encode context and memory, while the amygdala contributes to emotional salience, including fear, threat, and reward value. Clinically, amygdala/mesial temporal involvement can produce temporal lobe seizures with fear, déjà vu, autonomic symptoms, or emotional auras. The amygdala also communicates with broader aversion and reward circuits, including pathways that influence the habenula, a key node for negative reward prediction and avoidance behaviour. A classic parasite-related example is Toxoplasma gondii: infected rodents can show reduced aversion to cat odour. The underlying mechanisms remain debated, rather than the parasite literally making them fearless in a cartoonish way."
             },
 
             {
@@ -1981,7 +2103,7 @@
                     "Globus pallidus"
                 ],
                 answer: "Caudate nucleus",
-                funFact: "This was a tough one! The hippocampus is a curved medial temporal structure that follows the arc of the lateral ventricle, so it can appear in different shapes depending on the cut plane. In sagittal views it can resemble the classic ‘seahorse’ shape (hence the name). Like the caudate nucleus and lateral ventricle, it has a C-shaped course, which is why these deep structures seem to reappear across several slices rather than showing up only once. Limited adult neurogenesis has been reported in the dentate gyrus, although the extent of this in adult humans is still debated. Check this paper if you thought the answer should be hippocampus, caudate or thalamus:",
+                funFact: "This was a tough one! The caudate nucleus is a curved, C-shaped structure that follows the course of the lateral ventricle. Like the hippocampus and lateral ventricle, it changes considerably in appearance depending on the plane and level of the section. This is why these deep structures seem to reappear across several MRI slices rather than showing up only once. The caudate forms part of the dorsal striatum and contributes to motor, associative and cognitive circuits. If you thought the answer should be hippocampus, caudate or thalamus, check this paper and try to appreciate their spatial relationships:",
                 reference: {
                     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3597426/",
                     label: "View the paper on PubMed Central"
@@ -1994,12 +2116,12 @@
                 image: "images/q29_Neuro_RemyC_CohanR.png",
                 options: [
                     "Olfactory peduncle (green); spinal cord (blue); cerebellum (orange); vagus nerve (purple); hypophysis (red)",
-                    "Optic tract (green); medulla oblongata (orange); cerebellum (spinal cord); hypophysis (red); basilar artery (purple)",
-                    "Optic tract (green); oculomotor nerve (orange); basilar artery (purple); cerebellum (spinal cord); pituitary gland (red)",
+                    "Optic tract (green); medulla oblongata (orange); cerebellum (blue); hypophysis (red); basilar artery (purple)",
+                    "Optic tract (green); oculomotor nerve (orange); basilar artery (purple); spinal cord (blue); pituitary gland (red)",
                     "Olfactory bulb (green); medulla oblongata (blue); pons (orange); optic chiasm (red); abducens nerve (purple)"
                 ],
                 answer: "Olfactory bulb (green); medulla oblongata (blue); pons (orange); optic chiasm (red); abducens nerve (purple)",
-                funFact: "This ventral view shows several structures that are clinically useful landmarks. The optic chiasm is where nasal retinal fibres cross, so lesions here classically cause bitemporal visual field loss. The abducens nerve controls lateral eye movement through the lateral rectus muscle; because it has a long intracranial course, it is vulnerable to raised intracranial pressure and can produce horizontal diplopia. The pons and medulla contain major cranial nerve nuclei and vital autonomic pathways, which is why small brainstem lesions can have major clinical consequences."
+                funFact: "This ventral view shows several structures that are clinically useful landmarks. In humans, the optic chiasm is where nasal retinal fibres cross, so midline chiasmal lesions classically cause bitemporal visual field loss. The abducens nerve controls lateral eye movement through the lateral rectus muscle; because it has a long intracranial course, it is vulnerable to raised intracranial pressure and can produce horizontal diplopia. The pons and medulla contain major cranial nerve nuclei and vital autonomic pathways, which is why small brainstem lesions can have major clinical consequences."
             },
 
             {
@@ -2013,7 +2135,7 @@
                     "Thalamus (1); corona radiata (2); insula (3); substantia nigra (4); putamen (5)"
                 ],
                 answer: "Caudate (1); internal capsule (2); external capsule (3); putamen (4); globus pallidus (5)",
-                funFact: "This slice is useful because it shows the relationship between deep grey nuclei and white matter capsules. The caudate and putamen together form the striatum, the major input region of the basal ganglia. The internal capsule is the major white matter highway carrying motor and sensory fibres between cortex, thalamus, brainstem, and spinal cord; small strokes here can cause dense contralateral weakness because so many fibres are tightly packed. The external capsule sits more laterally, between the putamen and claustrum/insula region. For an excellent resource, check out University of Guelph's neuroanatomy material:",
+                funFact: "This slice is useful because it shows the relationship between deep grey nuclei and white matter capsules. The caudate and putamen together form the dorsal striatum, a major input region of the basal ganglia. The internal capsule is a major white matter highway carrying motor and sensory fibres between cortex, thalamus, brainstem, and spinal cord; small strokes here can cause dense contralateral weakness because so many fibres are tightly packed. The external capsule sits more laterally, between the putamen and claustrum. For an excellent resource, check out University of Guelph's neuroanatomy material:",
                 reference: {
                     url: "https://www.uoguelph.ca/psychology/lab/sheep-brain/coronal-cuts#plate11",
                     label: "University of Guelph: Sheep Brain Coronal Cuts"
@@ -2049,6 +2171,7 @@
 
         /* ==================================================
            RENDER THE QUIZ
+           Original image filenames and loading retained.
            ================================================== */
 
         function renderQuiz() {
@@ -2155,17 +2278,13 @@
 
         /* ==================================================
            FUN FACTS
-
-           Preserve original feedback.
-           Make the existing references clickable.
+           Preserve original feedback presentation.
            ================================================== */
 
         function showFunFact(question, funFactBox) {
 
             if (!funFactBox || !question.funFact) {
-
                 return;
-
             }
 
             funFactBox.replaceChildren();
@@ -2221,7 +2340,7 @@
            - 30 questions
            - Passing score of 27
            - No individual question submission
-           - Incorrect answers are not revealed
+           - Correct options are not disclosed for wrong answers
            - Fun facts shown only for correct answers
            ================================================== */
 
@@ -2362,6 +2481,10 @@
 
             }
 
+            hasGradedQuiz = true;
+
+            updateProgress();
+
             document.getElementById("results")
                 .scrollIntoView({
 
@@ -2376,11 +2499,11 @@
         /* ==================================================
            ANSWER CHANGES
 
-           Remove stale feedback for a question when
-           the student selects a different answer.
+           Remove stale feedback for the changed question.
 
-           Require another submission to obtain an
-           updated score.
+           If the quiz has already been graded, invalidate
+           the previous score and require a new submission
+           before displaying the download section again.
            ================================================== */
 
         function handleAnswerChange(questionId) {
@@ -2431,17 +2554,30 @@
 
             }
 
-            const scoreText =
-                document.getElementById("score-text");
+            if (hasGradedQuiz) {
 
-            if (
-                scoreText.textContent.startsWith(
-                    "Your score:"
-                )
-            ) {
+                const scoreText =
+                    document.getElementById("score-text");
+
+                const unlockText =
+                    document.getElementById("unlock-text");
+
+                const downloadSection =
+                    document.getElementById("download-section");
 
                 scoreText.textContent =
                     "Answers have changed. Submit the quiz again to update your score.";
+
+                unlockText.textContent =
+                    "Please resubmit the quiz to confirm your passing score and unlock downloads.";
+
+                unlockText.className =
+                    "locked-note";
+
+                downloadSection.style.display =
+                    "none";
+
+                hasGradedQuiz = false;
 
             }
 
@@ -2456,6 +2592,8 @@
         function resetQuiz() {
 
             document.getElementById("quiz-form").reset();
+
+            hasGradedQuiz = false;
 
             questions.forEach(q => {
 
@@ -2504,9 +2642,6 @@
 
         /* ==================================================
            PROGRESS INDICATOR
-
-           Update the number of answered questions and
-           highlight the corresponding jump links.
            ================================================== */
 
         function updateProgress() {
@@ -2613,10 +2748,8 @@
         }
 
         /* ==================================================
-           RESPONSIVE STICKY CONTROLS
-
-           Measure actual navigation and quiz control
-           heights rather than assuming fixed values.
+           RESPONSIVE SCROLL OFFSETS
+           Original offset calculation retained.
            ================================================== */
 
         function updateStickyOffsets() {
