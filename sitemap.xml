@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://www.neuropsis.org/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
 
   <url>
@@ -64,6 +64,11 @@
   <url>
     <loc>https://www.neuropsis.org/phosphenogram_web_v2.html</loc>
     <lastmod>2026-06-26</lastmod>
+  </url>
+
+  <url>
+    <loc>https://www.neuropsis.org/retinotopy_atlas.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 
 </urlset>
