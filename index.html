@@ -505,6 +505,205 @@
         }
 
         /* ==================================================
+           RESEARCH TOOLS
+           Midnight navy with champagne detailing.
+           ================================================== */
+
+        #research-tools {
+
+            margin-top: 42px;
+
+        }
+
+        .tool-row {
+
+            display: flex;
+
+            flex-wrap: nowrap;
+
+            gap: 9px;
+
+            overflow-x: auto;
+
+            padding: 5px 5px 9px;
+
+            margin: -5px -5px -9px;
+
+            scroll-snap-type: x proximity;
+
+            scroll-padding-inline: 5px;
+
+            scrollbar-width: thin;
+
+            scrollbar-color: var(--champagne) transparent;
+
+        }
+
+        .tool-row a,
+
+        .tool-row a:visited {
+
+            display: inline-flex;
+
+            flex: 1 0 auto;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 9px;
+
+            min-height: 44px;
+
+            padding: 9px 8px;
+
+            border: 1px solid var(--nav-background);
+
+            border-radius: 5px;
+
+            background: linear-gradient(
+                180deg,
+                #263746 0%,
+                #15232f 100%
+            );
+
+            box-shadow:
+
+                inset 0 1px 0 rgba(255, 255, 255, 0.10),
+
+                0 2px 4px rgba(16, 27, 37, 0.14);
+
+            font-family: 'Inter', Arial, sans-serif;
+
+            font-size: 0.8125rem;
+
+            font-weight: 500;
+
+            line-height: 1.4;
+
+            white-space: nowrap;
+
+            text-decoration: none;
+
+            color: var(--paper);
+
+            scroll-snap-align: start;
+
+            transition:
+
+                color 0.25s ease,
+
+                border-color 0.25s ease,
+
+                box-shadow 0.25s ease,
+
+                transform 0.25s ease;
+
+        }
+
+        /* Champagne icons */
+
+        .tool-row svg {
+
+            width: 20px;
+
+            height: 20px;
+
+            flex-shrink: 0;
+
+            color: var(--champagne-light);
+
+            fill: none;
+
+            stroke: currentColor;
+
+            stroke-width: 1.55;
+
+            stroke-linecap: round;
+
+            stroke-linejoin: round;
+
+        }
+
+        /* Hover */
+
+        @media (hover: hover) {
+
+            .tool-row a:hover {
+
+                background: linear-gradient(
+                    180deg,
+                    #2e4253 0%,
+                    #1b2d3c 100%
+                );
+
+                border-color: var(--champagne);
+
+                color: var(--champagne-light);
+
+                transform: translateY(-2px);
+
+                box-shadow:
+
+                    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+
+                    0 4px 10px rgba(16, 27, 37, 0.20);
+
+            }
+
+        }
+
+        .tool-row a:active {
+
+            transform: translateY(0);
+
+        }
+
+        .tool-row a:focus-visible {
+
+            outline: 2px solid var(--link-hover);
+
+            outline-offset: 2px;
+
+        }
+
+        /* Mobile */
+
+        @media (max-width: 768px) {
+
+            #research-tools {
+
+                margin-top: 35px;
+
+            }
+
+            .tool-row {
+
+                gap: 8px;
+
+            }
+
+            .tool-row a {
+
+                padding: 10px 14px;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .tool-row a {
+
+                transition: none;
+
+                transform: none !important;
+
+            }
+
+        }
+
+        /* ==================================================
            CONTACT
            Retain the original three-column arrangement.
            ================================================== */
@@ -1102,6 +1301,131 @@
                 targets and neurological disorders.
 
             </p>
+
+        </section>
+
+        <!-- ==============================================
+             RESEARCH TOOLS
+             ============================================== -->
+
+        <section id="research-tools"
+                 aria-labelledby="tools-heading">
+
+            <h2 id="tools-heading">Research Tools</h2>
+
+            <div class="tool-row">
+
+                <!-- Interactive MRI -->
+
+                <a href="nifti_viewer.html"
+                   title="Interactive MRI and NIfTI Viewer">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="11" r="9"/>
+
+                        <circle cx="12" cy="11" r="5"/>
+
+                        <path d="M9 14h6l3 8H6zM8 18h8"/>
+
+                    </svg>
+
+                    Interactive MRI
+
+                </a>
+
+                <!-- 3D Head and Brain Visualiser -->
+
+                <a href="SkullCortex_3D.html"
+                   title="3D Head, Brain and MRI Visualiser">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M12 2 22 7.5v10L12 23
+                                 2 17.5v-10z
+                                 M2 7.5 12 13l10-5.5
+                                 M12 13v10
+                                 M7 5l10 5.5"/>
+
+                    </svg>
+
+                    3D Head/Brain Visualiser
+
+                </a>
+
+                <!-- Retinotopic Mapping -->
+
+                <a href="retinotopy_atlas.html"
+                   title="Interactive Retinotopy Atlas of V1, V2 and V3">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <circle cx="12" cy="12" r="5"/>
+
+                        <path d="M1 12h22
+                                 M12 1v22
+                                 M12 12l6.4-6.4"/>
+
+                    </svg>
+
+                    Retinotopic Mapping
+
+                </a>
+
+                <!-- Phosphene Mapping -->
+
+                <a href="phosphenogram_web_v2.html"
+                   title="Phosphenogram and Phosphene Mapping Tool">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M10 3
+                                 Q11 11 18 12
+                                 Q11 13 10 21
+                                 Q9 13 2 12
+                                 Q9 11 10 3Z
+                                 M19 2v6
+                                 m-3-3h6
+                                 m-3 11v4
+                                 m-2-2h4"/>
+
+                    </svg>
+
+                    Phosphene Mapping
+
+                </a>
+
+                <!-- Binocular Rivalry -->
+
+                <a href="BinocularRivalry_Research.html"
+                   title="Binocular Rivalry Experiment, Research Edition">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <circle cx="8" cy="12" r="7"/>
+
+                        <circle cx="16" cy="12" r="7"/>
+
+                        <path d="M2 9h7
+                                 M1 12h8
+                                 m-7 3h7
+                                 M16 6v12
+                                 M19 6v12"/>
+
+                    </svg>
+
+                    Binocular Rivalry
+
+                </a>
+
+            </div>
 
         </section>
 
