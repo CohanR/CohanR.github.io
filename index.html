@@ -517,9 +517,13 @@
 
         .tool-row {
 
-            display: flex;
+            display: grid;
 
-            flex-wrap: nowrap;
+            grid-template-columns: repeat(3, max-content);
+
+            justify-content: start;
+
+            justify-content: safe center;
 
             gap: 9px;
 
@@ -1374,6 +1378,26 @@
                     </svg>
 
                     Retinotopic Mapping
+
+                </a>
+
+                <!-- DICOM to NIfTI -->
+
+                <a href="dicom_converter.html"
+                   title="DICOM to NIfTI Converter">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M4 3h9l4 4v3
+                                 M4 3v18h13v-4
+                                 M13 3v4h4
+                                 M8 14h13
+                                 m-4-4 4 4-4 4"/>
+
+                    </svg>
+
+                    DICOM to NIfTI
 
                 </a>
 
