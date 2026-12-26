@@ -101,7 +101,16 @@
               "https://doi.org/10.1073/pnas.87.24.9868",
               "https://doi.org/10.1212/wnl.0000000000003180",
               "https://doi.org/10.1016/j.cortex.2024.06.013",
-              "https://doi.org/10.1093/cercor/bhp102"
+              "https://doi.org/10.1093/cercor/bhp102",
+              "https://doi.org/10.1016/j.brs.2019.10.002",
+              "https://doi.org/10.1007/s10548-018-0655-6",
+              "https://doi.org/10.1016/j.brs.2012.02.005",
+              "https://doi.org/10.1016/j.clinph.2012.01.010",
+              "https://doi.org/10.1007/s00221-004-1992-0",
+              "https://doi.org/10.1016/j.jneumeth.2019.108521",
+              "https://doi.org/10.1002/hbm.21237",
+              "https://doi.org/10.1016/j.neuroimage.2010.07.061",
+              "https://doi.org/10.1016/j.neuron.2007.10.012"
             ],
             "isAccessibleForFree": true
           },
@@ -985,30 +994,21 @@
 
             <div style="display:flex;
                         align-items:center;
-                        flex-wrap:wrap;
-                        gap:4px 12px;
+                        gap:6px;
                         margin:6px 0 12px;
                         font-size:14px;">
-            
-                <strong>Remy Cohan</strong>
-            
-                <a href="https://orcid.org/0000-0002-1579-3846"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   style="display:inline-flex;
-                          align-items:center;
-                          gap:6px;
-                          white-space:nowrap;">
-            
-                    <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"
-                         width="16"
-                         height="16"
-                         alt="">
-            
-                    ORCID iD 0000-0002-1579-3846
-            
-                </a>
-            
+              <a href="https://orcid.org/0000-0002-1579-3846"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View Remy Cohan's ORCID profile"
+                 title="ORCID profile"
+                 style="display:inline-flex;align-items:center;">
+                <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"
+                     width="16"
+                     height="16"
+                     alt="ORCID iD">
+              </a>
+              <strong>Remy Cohan</strong>
             </div>
             <p>
               Select a point in the visual field to find its representation in V1, V2 or V3. Switch between
@@ -1253,9 +1253,21 @@
               </tbody>
             </table>
             <p class="note">
-              These values summarise the pilot, independently of the point selected above. The last column
-              summarises the fraction of all ring endpoints labelled V2, including unlabelled locations in the
-              denominator. It does not measure the fraction of cortex stimulated.
+              These values are from our exploratory analysis of three participants in the HCP 7 T retinotopy
+              dataset (<a href="#refBenson2018">Benson et al., 2018</a>), independently of the point selected
+              above. At 0 mm, the 0.38° separation reflects split-half disagreement at the same vertex, not
+              a spatial displacement. At non-zero distances, the estimates include both spatial differences
+              and measurement variability. The last column summarises the fraction of all ring endpoints
+              labelled V2, including unlabelled locations in the denominator. It does not measure the
+              fraction of cortex stimulated.
+            </p>
+            <p>
+              Does a difference of a few millimetres on the cortical surface necessarily matter for TMS?
+              Not necessarily. A conventional figure-of-eight coil induces an electric field that extends
+              beyond a single cortical point (<a href="#refDeng2013">Deng et al., 2013</a>). The pilot
+              describes differences in estimated receptive field centres, not shifts in phosphenes or the
+              physiological effects of moving a TMS coil. <a href="#rtms">Implications for rTMS target
+              selection</a>.
             </p>
             <details>
               <summary>How the pilot was summarised</summary>
@@ -1267,6 +1279,9 @@
                 use shortest paths along individual midthickness mesh edges within ±0.5 mm of the nominal
                 distance. Seed sets may change. Paths approximate surface distances. Results include
                 measurement variability and cannot be interpreted as coil movement or as an rTMS effect.
+                This is a descriptive, three-participant analysis, not a population-level estimate of
+                targeting error. The 0 mm value should not be subtracted from the other values as though it
+                were a fixed correction for measurement error.
               </p>
             </details>
           </div>
@@ -1287,8 +1302,9 @@
           </p>
           <p>
             These examples show full-run population receptive field (pRF) fits from the Human Connectome
-            Project 7 T retinotopy dataset. Participant letters follow the three examples in the original
-            viewer. Individual V1–V3 labels were transferred to the 32k fs_LR mesh by a barycentric vote on
+            Project 7 T retinotopy dataset (<a href="#refBenson2018">Benson et al., 2018</a>). Participant letters follow the three examples in the original
+            viewer. Individual V1–V3 labels (<a href="#refBenson2022">Benson et al., 2022</a>) were
+            transferred to the 32k fs_LR mesh by a barycentric vote on
             MSMAll registration spheres. The bilateral comparison uses a dark V1 outline. On the 3D and flat
             views, white edges mark visible transitions between labelled areas.
           </p>
@@ -1344,8 +1360,9 @@
           </p>
           <p>
             Two populations can have similar receptive field centres and differ considerably in the extent of
-            visual space they sample. In our work on monocular vision, we reported larger pRFs in early visual
-            cortex following the loss of one eye (<a href="#refMacdonald-Dale2025"
+            visual space they sample (<a href="#refDumoulin2008">Dumoulin &amp; Wandell, 2008</a>).
+            In a Vision Sciences Society conference abstract on monocular vision, we reported larger pRFs
+            in early visual cortex following the loss of one eye (<a href="#refMacdonald-Dale2025"
               >Macdonald-Dale et al., 2025</a
             >).
           </p>
@@ -1357,34 +1374,92 @@
             individuals (<a href="#refBenson2022">Benson et al., 2022</a>).
           </p>
           <p>
-            This matters when we use transcranial magnetic stimulation (TMS) to study vision. In our work, we
-            have compared motor and phosphene thresholds (<a href="#refCohan2024">Cohan &amp; Steeves, 2024</a
+            This matters when we use transcranial magnetic stimulation (TMS) to study vision. In work
+            presented at the Vision Sciences Society annual meetings, we have compared motor and phosphene thresholds (<a href="#refCohan2024">Cohan &amp; Steeves, 2024</a
             >), quantified the size of phosphenes elicited with MRI-guided TMS (<a href="#refCohan2025"
               >Cohan et al., 2025</a
             >) and examined how stimulation of early visual cortex modulates binocular rivalry (<a
               href="#refMoro2024"
               >Moro et al., 2024</a
-            >). A phosphene tells us where a person perceived light. Establishing which cortical area received
-            the strongest electric field is a separate question. In an experiment on visual suppression,
-            <a href="#refThielscher2010">Thielscher et al. (2010)</a> implicated V2 for the stimulus locations
-            they examined.
+            >). A phosphene tells us where a person perceived light; it does not, in itself, establish which
+            visual area was directly stimulated (<a href="#refKammer2005">Kammer et al., 2005</a>;
+            <a href="#refSalminenVaparanta2012">Salminen-Vaparanta et al., 2012</a>). In an experiment on
+            visual suppression, <a href="#refThielscher2010">Thielscher et al. (2010)</a> identified dorsal V2
+            as the likely target for the parafoveal stimulus locations they examined and showed that
+            preferential stimulation of V3 could also suppress vision.
+          </p>
+          <p>
+            The spatial precision of a retinotopic map should not be confused with the focality of TMS.
+            Although a conventional figure-of-eight coil is relatively focal, its induced electric field
+            typically extends over a region on the scale of centimetres rather than being confined to a
+            single millimetre-scale cortical location (<a href="#refDeng2013">Deng et al., 2013</a>).
+            Consequently, a small displacement of the coil may leave substantial overlap in the exposed
+            tissue and need not produce a measurable change in visual function. This is a plausible
+            interpretation, not a finding of the pilot analysis above. The location and magnitude of the peak
+            electric field, as well as its direction relative to the underlying cortical folds, may nevertheless
+            change with coil position and orientation (<a href="#refThielscher2011">Thielscher et al., 2011</a>).
+            Moreover, the region receiving the highest electric field magnitude need not coincide precisely
+            with the region in which neurons are most readily excited, because neural activation also depends
+            on the geometry of the axons and their relationship to the induced field
+            (<a href="#refAberra2020">Aberra et al., 2020</a>).
+          </p>
+          <p>
+            This distinction is particularly familiar in primary motor cortex (M1). In motor mapping,
+            displacements of 2 or 5 mm around the motor hotspot can alter motor-evoked potential (MEP)
+            amplitudes in individual participants, although no significant group-level effect of displacement
+            was found in that study (<a href="#refDeGoede2018">de Goede et al., 2018</a>).
+            <a href="#refReijonen2020">Reijonen et al. (2020)</a> also reported increasing resting motor
+            thresholds with distance from the hotspot, using cortical targets spaced 5 mm apart. Thus, at a
+            fixed stimulation intensity close to motor threshold, a small displacement that increases the
+            effective threshold can result in an MEP falling below the detection criterion or no detectable
+            MEP on a given trial. Absence of an MEP does not establish absence of cortical stimulation:
+            the MEP is a measure of the response of the corticomotor pathway, and near threshold its
+            occurrence is probabilistic (<a href="#refGroppa2012">Groppa et al., 2012</a>).
+          </p>
+          <p>
+            Whether the same sensitivity to millimetre-scale changes in coil position applies to V1 remains
+            unresolved. In four participants with individual retinotopic maps,
+            <a href="#refKammer2005">Kammer et al. (2005)</a> found that the shape and texture of phosphenes
+            remained relatively stable across several occipital coil positions and did not consistently
+            follow the retinotopy of the cortical area under the coil. This does not establish that small
+            displacements are inconsequential, as phosphene threshold, perceptual characteristics, visual
+            performance and the after-effects of rTMS are distinct outcomes. Furthermore,
+            <a href="#refSalminenVaparanta2012">Salminen-Vaparanta et al. (2012)</a> found that selective
+            targeting of V1, as estimated by individual retinotopic mapping and electric-field modelling,
+            was possible in only half of their participants; the anatomical position of dorsal V2 limited
+            selectivity in the remainder.
+          </p>
+          <p>
+            The pilot above illustrates why this question is worth investigating: cortical vertices separated
+            by 3–10 mm can have different estimated pRF centres, and some endpoints can lie in V2. A
+            distance measured along the folded cortical surface, however, is not equivalent to the
+            displacement of a coil on the scalp. Nor is the distance between two pRF centres a measure
+            of the size of a phosphene or the overlap of their receptive fields. Cortical magnification
+            varies with eccentricity, so the same cortical distance need not correspond to the same
+            displacement in visual space (<a href="#refWandell2007">Wandell et al., 2007</a>;
+            <a href="#refDumoulin2008">Dumoulin &amp; Wandell, 2008</a>). Establishing whether these
+            small spatial differences affect a visual response would require an experiment that combines
+            individual retinotopic maps, electric-field modelling across systematically varied coil
+            positions and orientations, and direct measurements of the visual outcome of interest.
           </p>
           <p>
             Target selection becomes particularly important when the aim of repetitive TMS (rTMS) is to induce
-            neuroplasticity. Patterned stimulation can alter cortical excitability beyond the stimulation
-            period (<a href="#refHuang2005">Huang et al., 2005</a>). For a neuro-ophthalmological application,
+            neuroplasticity. In M1, patterned stimulation has been shown to alter cortical excitability
+            beyond the stimulation period (<a href="#refHuang2005">Huang et al., 2005</a>). For a neuro-ophthalmological application,
             which visual function do we hope to change, and which cortical representation should we target?
           </p>
           <p>
             Consider the visual hallucinations experienced by some people with Charles Bonnet syndrome. We
-            have investigated resting-state functional connectivity in this population (<a
+            have investigated resting-state functional connectivity in this population, as reported in a
+            Vision Sciences Society conference abstract (<a
               href="#refKinakool2024"
               >Kinakool et al., 2024</a
-            >). Individual case reports have explored stimulation following occipital stroke and stimulation
-            of extrastriate cortex guided by lesion networks (<a href="#refRafique2016"
-              >Rafique et al., 2016</a
-            >; <a href="#refRaymond2024">Raymond et al., 2024</a>). These observations raise a question for
-            future trials. Should the target be selected according to the visual field affected, the cortical
+            >). Individual case reports have explored rTMS following occipital stroke
+            (<a href="#refRafique2016">Rafique et al., 2016</a>) and lesion-network-guided high-definition
+            transcranial electrical stimulation of extrastriate cortex in Charles Bonnet syndrome
+            (<a href="#refRaymond2024">Raymond et al., 2024</a>). These are different stimulation
+            modalities, and the case reports do not establish general clinical efficacy. They raise a
+            question for future trials. Should the target be selected according to the visual field affected, the cortical
             network implicated, or both?
           </p>
           <p class="note">
@@ -1429,6 +1504,11 @@
         </section>
         <section class="refs" id="references">
           <h2>References</h2>
+          <p id="refAberra2020">
+            Aberra, A. S., Wang, B., Grill, W. M., &amp; Peterchev, A. V. (2020). Simulation of transcranial magnetic stimulation in head model with morphologically-realistic cortical neurons.
+            <i>Brain Stimulation, 13</i>(1), 175–189.
+            <a href="https://doi.org/10.1016/j.brs.2019.10.002">https://doi.org/10.1016/j.brs.2019.10.002</a>
+          </p>
           <p id="refBarton2022">
             Barton, J. J. S. (2022). Cerebral visual loss.
             <i>Annals of Indian Academy of Neurology, 25</i>(Suppl. 2), S106–S112.
@@ -1460,6 +1540,16 @@
             <i>Journal of Vision, 25</i>(9), 2652.
             <a href="https://doi.org/10.1167/jov.25.9.2652">https://doi.org/10.1167/jov.25.9.2652</a>
           </p>
+          <p id="refDeGoede2018">
+            de Goede, A. A., ter Braack, E. M., &amp; van Putten, M. J. A. M. (2018). Accurate coil positioning is important for single and paired pulse TMS on the subject level.
+            <i>Brain Topography, 31</i>(6), 917–930.
+            <a href="https://doi.org/10.1007/s10548-018-0655-6">https://doi.org/10.1007/s10548-018-0655-6</a>
+          </p>
+          <p id="refDeng2013">
+            Deng, Z.-D., Lisanby, S. H., &amp; Peterchev, A. V. (2013). Electric field depth–focality tradeoff in transcranial magnetic stimulation: Simulation comparison of 50 coil designs.
+            <i>Brain Stimulation, 6</i>(1), 1–13.
+            <a href="https://doi.org/10.1016/j.brs.2012.02.005">https://doi.org/10.1016/j.brs.2012.02.005</a>
+          </p>
           <p id="refDumoulin2008">
             Dumoulin, S. O., &amp; Wandell, B. A. (2008). Population receptive field estimates in human visual
             cortex. <i>NeuroImage, 39</i>(2), 647–660.
@@ -1480,6 +1570,11 @@
               >https://doi.org/10.1016/s0896-6273(03)00669-x</a
             >
           </p>
+          <p id="refGroppa2012">
+            Groppa, S., Oliviero, A., Eisen, A., Quartarone, A., Cohen, L. G., Mall, V., Kaelin-Lang, A., Mima, T., Rossi, S., Thickbroom, G. W., Rossini, P. M., Ziemann, U., Valls-Solé, J., &amp; Siebner, H. R. (2012). A practical guide to diagnostic transcranial magnetic stimulation: Report of an IFCN committee.
+            <i>Clinical Neurophysiology, 123</i>(5), 858–882.
+            <a href="https://doi.org/10.1016/j.clinph.2012.01.010">https://doi.org/10.1016/j.clinph.2012.01.010</a>
+          </p>
           <p id="refHolmes1918">
             Holmes, G. (1918). Disturbances of vision by cerebral lesions.
             <i>British Journal of Ophthalmology, 2</i>(7), 353–384.
@@ -1492,6 +1587,11 @@
               >https://doi.org/10.1016/j.neuron.2004.12.033</a
             >
           </p>
+          <p id="refKammer2005">
+            Kammer, T., Puls, K., Erb, M., &amp; Grodd, W. (2005). Transcranial magnetic stimulation in the visual system. II. Characterization of induced phosphenes and scotomas.
+            <i>Experimental Brain Research, 160</i>(1), 129–140.
+            <a href="https://doi.org/10.1007/s00221-004-1992-0">https://doi.org/10.1007/s00221-004-1992-0</a>
+          </p>
           <p id="refKinakool2024">
             Kinakool, A. N., Moro, S. S., Cohan, R., Rafique, S. A., &amp; Steeves, J. K. E. (2024).
             Alterations in resting-state functional connectivity in Charles Bonnet syndrome.
@@ -1500,7 +1600,8 @@
           </p>
           <p id="refKwong1992">
             Kwong, K. K., Belliveau, J. W., Chesler, D. A., Goldberg, I. E., Weisskoff, R. M., Poncelet, B.
-            P., Kennedy, D. N., Hoppel, B. E., Cohen, M. S., &amp; Turner, R. (1992). Dynamic magnetic
+            P., Kennedy, D. N., Hoppel, B. E., Cohen, M. S., Turner, R., Cheng, H.-M., Brady, T. J.,
+            &amp; Rosen, B. R. (1992). Dynamic magnetic
             resonance imaging of human brain activity during primary sensory stimulation.
             <i>Proceedings of the National Academy of Sciences, 89</i>(12), 5675–5679.
             <a href="https://doi.org/10.1073/pnas.89.12.5675">https://doi.org/10.1073/pnas.89.12.5675</a>
@@ -1537,10 +1638,30 @@
               >https://doi.org/10.1016/j.cortex.2024.06.013</a
             >
           </p>
+          <p id="refReijonen2020">
+            Reijonen, J., Säisänen, L., Könönen, M., Mohammadi, A., &amp; Julkunen, P. (2020). The effect of coil placement and orientation on the assessment of focal excitability in motor mapping with navigated transcranial magnetic stimulation.
+            <i>Journal of Neuroscience Methods, 331</i>, 108521.
+            <a href="https://doi.org/10.1016/j.jneumeth.2019.108521">https://doi.org/10.1016/j.jneumeth.2019.108521</a>
+          </p>
+          <p id="refSalminenVaparanta2012">
+            Salminen-Vaparanta, N., Noreika, V., Revonsuo, A., Koivisto, M., &amp; Vanni, S. (2012). Is selective primary visual cortex stimulation achievable with TMS?
+            <i>Human Brain Mapping, 33</i>(3), 652–665.
+            <a href="https://doi.org/10.1002/hbm.21237">https://doi.org/10.1002/hbm.21237</a>
+          </p>
           <p id="refThielscher2010">
             Thielscher, A., Reichenbach, A., Uğurbil, K., &amp; Uludağ, K. (2010). The cortical site of visual
             suppression by transcranial magnetic stimulation. <i>Cerebral Cortex, 20</i>(2), 328–338.
             <a href="https://doi.org/10.1093/cercor/bhp102">https://doi.org/10.1093/cercor/bhp102</a>
+          </p>
+          <p id="refThielscher2011">
+            Thielscher, A., Opitz, A., &amp; Windhoff, M. (2011). Impact of the gyral geometry on the electric field induced by transcranial magnetic stimulation.
+            <i>NeuroImage, 54</i>(1), 234–243.
+            <a href="https://doi.org/10.1016/j.neuroimage.2010.07.061">https://doi.org/10.1016/j.neuroimage.2010.07.061</a>
+          </p>
+          <p id="refWandell2007">
+            Wandell, B. A., Dumoulin, S. O., &amp; Brewer, A. A. (2007). Visual field maps in human cortex.
+            <i>Neuron, 56</i>(2), 366–383.
+            <a href="https://doi.org/10.1016/j.neuron.2007.10.012">https://doi.org/10.1016/j.neuron.2007.10.012</a>
           </p>
         </section>
       </div>
@@ -2326,11 +2447,11 @@
             sideName +
             " V" +
             c[2] +
-            "</b><p>Polar angle describes direction from fixation. Coil orientation describes the coil relative to the head. One cannot be converted into the other.</p>Occipital stimulation can expose adjacent visual areas, including V2. To estimate the stimulated tissue we would need a head model, coil position, orientation and intensity, followed by electric-field modelling. The coloured region shows retinotopy only."
+            "</b><p>Polar angle describes direction from fixation. Coil orientation describes the coil relative to the head. One cannot be converted into the other.</p>A figure-of-eight TMS coil induces an electric field over an extended region, potentially including adjacent visual areas such as V2. Small changes in coil position may leave substantial overlap in the exposed tissue, but may also change the local field strength and direction. We would need individual anatomy, coil position, orientation and intensity to model the electric field. The coloured region shows retinotopy only, not the extent of stimulation."
           : msg +
             "<p>A focal V1 lesion can affect the corresponding part of the field in both eyes. Similar homonymous defects can arise elsewhere behind the optic chiasm. The marker shows a fitted pRF centre. It cannot predict the extent of a scotoma.</p>";
         $("answer").innerHTML += mode
-          ? ' <a href="#refThielscher2010">(Thielscher et al., 2010)</a>'
+          ? ' (<a href="#refDeng2013">Deng et al., 2013</a>; <a href="#refThielscher2011">Thielscher et al., 2011</a>; <a href="#refSalminenVaparanta2012">Salminen-Vaparanta et al., 2012</a>). <a href="#rtms">More on target selection</a>.'
           : ' <a href="#refBarton2022">(Barton, 2022)</a>';
         if (c[5] < 10)
           $("answer").innerHTML +=
