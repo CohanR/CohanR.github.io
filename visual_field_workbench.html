@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Field &amp; Retinotopy Workbench | Neuropsis</title>
+  <meta name="description" content="Plot binocular visual field measurements, compare serial perimetry at matched test locations, export pointwise changes and explore corresponding visual cortex retinotopy.">
+  <meta name="author" content="Remy Cohan">
+  <meta name="keywords" content="visual field plot, perimetry CSV, visual field comparison, homonymous hemianopia, quadrantanopia, scotoma, visual cortex, retinotopy, neuro-ophthalmology, HCP, Neuropsis, Remy Cohan">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta name="theme-color" content="#15232f">
+  <link rel="canonical" href="https://www.neuropsis.org/visual_field_workbench.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neuropsis">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Visual Field &amp; Retinotopy Workbench | Neuropsis">
+  <meta property="og:description" content="Plot binocular visual field measurements, compare serial perimetry at matched test locations, export pointwise changes and explore corresponding visual cortex retinotopy.">
+  <meta property="og:image" content="https://www.neuropsis.org/images/visual_field_workbench.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Visual Field &amp; Retinotopy Workbench interactive research tool">
+  <meta property="og:url" content="https://www.neuropsis.org/visual_field_workbench.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Visual Field &amp; Retinotopy Workbench | Neuropsis">
+  <meta name="twitter:description" content="Plot binocular visual field measurements, compare serial perimetry at matched test locations, export pointwise changes and explore corresponding visual cortex retinotopy.">
+  <meta name="twitter:image:alt" content="Visual Field &amp; Retinotopy Workbench interactive research tool">
+  <meta name="twitter:image" content="https://www.neuropsis.org/images/visual_field_workbench.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="neuropsis-workbench/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.neuropsis.org/#author",
+      "name": "Remy Cohan",
+      "url": "https://www.neuropsis.org/",
+      "sameAs": [
+        "https://orcid.org/0000-0002-1579-3846"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.neuropsis.org/#website",
+      "name": "Neuropsis",
+      "url": "https://www.neuropsis.org/"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://www.neuropsis.org/visual_field_workbench.html#page",
+      "name": "Visual Field & Retinotopy Workbench",
+      "url": "https://www.neuropsis.org/visual_field_workbench.html",
+      "description": "Plot binocular visual field measurements, compare serial perimetry at matched test locations, export pointwise changes and explore corresponding visual cortex retinotopy.",
+      "author": {
+        "@id": "https://www.neuropsis.org/#author"
+      },
+      "isPartOf": {
+        "@id": "https://www.neuropsis.org/#website"
+      },
+      "inLanguage": "en-CA",
+      "isAccessibleForFree": true,
+      "image": "https://www.neuropsis.org/images/visual_field_workbench.png",
+      "citation": [
+        "https://doi.org/10.4103/aian.aian_136_22",
+        "https://doi.org/10.1167/iovs.12-10428",
+        "https://doi.org/10.1167/18.13.23",
+        "https://doi.org/10.1523/jneurosci.0690-21.2022"
+      ],
+      "mainEntity": {
+        "@id": "https://www.neuropsis.org/visual_field_workbench.html#tool"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.neuropsis.org/visual_field_workbench.html#tool",
+      "name": "Visual Field & Retinotopy Workbench",
+      "url": "https://www.neuropsis.org/visual_field_workbench.html",
+      "description": "Plot binocular visual field measurements, compare serial perimetry at matched test locations, export pointwise changes and explore corresponding visual cortex retinotopy.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Modern browser supporting JavaScript, Canvas and gzip decompression",
+      "author": {
+        "@id": "https://www.neuropsis.org/#author"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      }
+    }
+  ]
+}
+  </script>
+  
+</head>
+<body>
+  <header class="logo-header" id="top" aria-label="Neuropsis">
+    <a href="index.html" aria-label="Neuropsis home"></a>
+  </header>
+  <button class="mobile" aria-controls="nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('open'))">Site menu ☰</button>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="Projects.html">Current Projects</a>
+    <a href="nifti_viewer.html">Interactive MRI Viewer</a>
+    <a href="neuroanatomy_brain_dissection.html">Neuroanatomy</a>
+    <a href="retinotopy_atlas.html">Retinotopy</a>
+    <a href="brain_lifespan_atlas.html">Lifespan atlas</a>
+    <a href="mni_roi_workbench.html">MNI &amp; ROI</a>
+    <a href="visual_field_workbench.html" aria-current="page">Visual fields</a>
+  </nav>
+  <main><div class="wrap">
+    <div class="intro">
+      <h1>Visual Field &amp; Retinotopy Workbench</h1>
+      <div class="author"><a href="https://orcid.org/0000-0002-1579-3846" target="_blank" rel="noopener noreferrer" aria-label="Remy Cohan on ORCID"><img src="neuropsis-workbench/orcid.png" width="16" height="16" alt="ORCID"></a> Remy Cohan</div>
+      <p>Plot measurements from each eye, compare visits at identical visual field locations, and explore the corresponding representation in early visual cortex using a reference HCP retinotopy dataset.</p>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to use the interactive tool. The methods and references below remain available.</p></noscript>
+    <section class="tool">
+      <div class="toolbar"><label for="field-load">Load CSV</label><input type="file" id="field-load" accept=".csv,text/csv"><button id="field-template">CSV template</button><button id="field-demo">Teaching example</button><span class="spacer"></span><strong id="field-data-label" class="note"></strong></div>
+      <details style="padding:10px 16px"><summary>CSV format and conventions</summary><p class="note">One row per eye, visit and test location. Columns: <code>visit,eye,x_deg,y_deg,sensitivity_db,total_deviation_db,pattern_deviation_db</code>. Required columns are the first five; deviation values are optional and are never inferred. L/OS or R/OD. Positive x = patient's right visual field, positive y = superior visual field, in degrees from fixation for both eyes. Blank values are missing. Visit order follows the first appearance in your file; select visits explicitly. Convert instrument-specific coordinates and export conventions before import.</p></details>
+      <div class="toolbar">
+        <label>Reference visit <select id="visit-a"></select></label>
+        <label>Comparison visit <select id="visit-b"></select></label>
+        <label>Measure <select id="field-metric"><option value="sensitivity_db">Sensitivity (dB)</option><option value="total_deviation_db">Total deviation (dB)</option><option value="pattern_deviation_db">Pattern deviation (dB)</option></select></label>
+        <label>View <select id="field-mode"><option value="current">Comparison visit</option><option value="change">Pointwise change</option></select></label>
+      </div>
+      <p class="status" id="field-status" role="status" aria-live="polite" style="padding:0 15px"></p>
+      <div class="grid two" style="max-width:900px;margin:auto;padding:10px;text-align:center">
+        <div><h3>Left eye (OS)</h3><canvas id="field-left" width="430" height="430" tabindex="0" class="chart" style="cursor:crosshair" aria-label="Left eye measured visual field"></canvas></div>
+        <div><h3>Right eye (OD)</h3><canvas id="field-right" width="430" height="430" tabindex="0" class="chart" style="cursor:crosshair" aria-label="Right eye measured visual field"></canvas></div>
+      </div>
+      <div style="max-width:340px;margin:0 auto 10px;padding:0 10px"><div id="field-gradient" style="height:12px;border:1px solid #ccc;border-radius:6px"></div><div class="stack note" style="justify-content:space-between"><span id="field-low"></span><span id="field-mid"></span><span id="field-high"></span></div></div>
+      <p id="map-caption" class="note" style="text-align:center;padding:0 10px"></p>
+      <div class="readout"><div class="stat"><span>Selected visual field point (x, y)</span><strong id="field-point">—</strong></div><div class="stat"><span>Measurement</span><strong id="field-value">—</strong></div><div class="stat"><span>Usual V1 correspondence</span><strong id="field-anatomy">—</strong></div></div>
+      <div class="toolbar"><button id="field-png">Export visual field PNG</button><button id="field-export" disabled>Download matched changes CSV</button></div>
+    </section>
+    <section class="panel"><h2>Pointwise comparison</h2><p class="note">Exact matches by eye and coordinate. Mean change is the arithmetic mean of available paired dB differences, not a manufacturer-defined mean deviation, a progression test or a clinical classification.</p><div class="tablewrap"><table><thead><tr><th>Eye</th><th class="num">Matched points</th><th class="num">Mean change (dB)</th><th class="num">Negative change</th><th class="num">Positive change</th></tr></thead><tbody id="change-body"></tbody></table></div></section>
+    <section class="tool"><div class="toolbar"><h2>From visual field to visual cortex</h2><span class="spacer"></span><a href="retinotopy_atlas.html">Open the full retinotopy atlas ↑</a></div><div class="viewer"><div class="grid two"><div><canvas width="530" height="360" id="cortex-left" class="chart" aria-label="Left reference hemisphere flat-map retinotopy vertices"></canvas></div><div><canvas width="530" height="360" id="cortex-right" class="chart" aria-label="Right reference hemisphere flat-map retinotopy vertices"></canvas></div></div><div class="stack darkcaption" style="justify-content:center"><span style="color:#76acce">● V1</span><span style="color:#55d4b8">● V2</span><span style="color:#efc47c">● V3</span><span>White rings: nearest eligible fitted pRF centres</span></div><p class="darkcaption" id="cortex-summary" aria-live="polite"></p></div><div class="toolbar"><label for="fx">Visual x (°) <input type="number" id="fx" step=".1" value="3" style="width:85px"></label><label for="fy">Visual y (°) <input type="number" id="fy" step=".1" value="3" style="width:85px"></label><button id="lookup-field">Find reference representation</button></div><p class="note" style="padding:0 14px">One HCP participant's reference fits, displayed on flattened template vertices. The display identifies pRF centres within an 8° lookup domain; it does not map a patient's lesion, the size of a scotoma or the tissue affected by stimulation. Similar field loss may arise from different postchiasmal locations (Barton, 2022).</p></section>
+    <section class="panel"><h2>Illustrate a visual field defect</h2><p class="note">An independent schematic teaching overlay. The shaded area is not a simulation of a patient's perceived world and is not computed from the perimetry values.</p><div class="stack"><label for="defect">Field pattern</label><select id="defect"><option value="left">Left hemifield</option><option value="right">Right hemifield</option><option value="upper-left">Upper left quadrant</option><option value="upper-right">Upper right quadrant</option><option value="central">Central region</option><option value="none">No overlay</option></select><label for="scene-file">Optional local photo</label><input id="scene-file" type="file" accept="image/*"><button id="scene-clear">Clear photo</button></div><canvas id="scene" width="900" height="420" class="chart" style="max-width:760px;margin:14px auto 0;border:1px solid #ded9cf;border-radius:6px" aria-label="Illustrative visual field overlay on grid or user image"></canvas><p class="status" id="scene-status"></p></section>
+    <section class="section"><h2>Clinical interpretation and limitations</h2><p>A homonymous field defect affects corresponding portions of the visual field in the two eyes and may arise from lesions at several postchiasmal sites. Upper and lower visual fields are usually represented in inferior and superior V1, respectively (Barton, 2022). Perimetry measurements describe test-specific light sensitivity; variability, reliability measures, examination conditions and longitudinal assessment matter (Russell et al., 2012). This tool neither diagnoses disease nor establishes significant progression. It does not generate proprietary normative or probability maps.</p></section>
+    <section class="credit" id="references">
+      <h2>Data, methods and acknowledgements</h2>
+      <p>Barton, J. J. S. (2022). Cerebral visual loss. <i>Annals of Indian Academy of Neurology, 25</i>(Suppl. 2), S106–S112. <a href="https://doi.org/10.4103/aian.aian_136_22">doi:10.4103/aian.aian_136_22</a>.</p>
+      <p>Russell, R. A., Crabb, D. P., Malik, R., &amp; Garway-Heath, D. F. (2012). The relationship between variability and sensitivity in large-scale longitudinal visual field data. <i>Investigative Ophthalmology &amp; Visual Science, 53</i>, 5985–5990. <a href="https://doi.org/10.1167/iovs.12-10428">doi:10.1167/iovs.12-10428</a>.</p>
+      <p>Benson, N. C., Jamison, K. W., Arcaro, M. J., Vu, A. T., Glasser, M. F., Coalson, T. S., Van Essen, D. C., Yacoub, E., Ugurbil, K., Winawer, J., &amp; Kay, K. (2018). The Human Connectome Project 7 Tesla retinotopy dataset: Description and population receptive field analysis. <i>Journal of Vision, 18</i>(13), 23. <a href="https://doi.org/10.1167/18.13.23">doi:10.1167/18.13.23</a>.</p>
+      <p>Benson, N. C. et al. (2022). Variability of the surface area of the V1, V2, and V3 maps in a large sample of human observers. <i>Journal of Neuroscience, 42</i>, 8629–8646. <a href="https://doi.org/10.1523/jneurosci.0690-21.2022">doi:10.1523/jneurosci.0690-21.2022</a>. The <a href="https://osf.io/gqnp8/">visual area delineations</a> are CC BY 4.0. This workbench adapts Neuropsis' existing HCP A overlay, displaying V1–V3 template flat-map vertices as points. Data and derivatives are subject to the <a href="https://balsa.wustl.edu/study/9Zkk">WU-Minn HCP Open Access Data Use Terms</a>. Do not identify or contact participants. See the <a href="retinotopy_atlas.html#credits">original Neuropsis atlas and acknowledgements</a>.</p>
+      <p>Data were provided in part by the Human Connectome Project, WU-Minn Consortium (PIs David Van Essen and Kamil Ugurbil; 1U54MH091657), funded by the 16 NIH Institutes and Centers supporting the NIH Blueprint for Neuroscience Research and by the McDonnell Center for Systems Neuroscience at Washington University. Flat reference geometry: <a href="https://github.com/Washington-University/HCPpipelines">Washington University HCP Pipelines</a> and <a href="https://github.com/templateflow/tpl-fsLR">TemplateFlow fsLR</a>. The teaching example's perimetry values are synthetic; imported visits are never uploaded.</p>
+    </section>
+  </div></main>
+  <footer><span>© 2026 Remy Cohan · Neuropsis</span><a href="#references">Sources and licences</a><a href="#top">Back to top ↑</a></footer>
+  <script src="neuropsis-workbench/core.js"></script>
+  <script src="neuropsis-workbench/field.js"></script>
+</body>
+</html>

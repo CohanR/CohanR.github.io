@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNI Coordinate &amp; ROI Workbench | Neuropsis</title>
+  <meta name="description" content="Locate MNI coordinates in the Harvard–Oxford atlas. Make spherical or atlas-based NIfTI masks, quantify anatomical overlap, combine masks, and extract ROI statistics from compatible images in your browser.">
+  <meta name="author" content="Remy Cohan">
+  <meta name="keywords" content="MNI coordinates, MNI coordinate to brain region, ROI generator, spherical ROI, NIfTI mask generator, Harvard Oxford atlas, MNI152NLin2009cAsym, fMRI ROI extraction, brain atlas, Neuropsis, Remy Cohan">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta name="theme-color" content="#15232f">
+  <link rel="canonical" href="https://www.neuropsis.org/mni_roi_workbench.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neuropsis">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="MNI Coordinate &amp; ROI Workbench | Neuropsis">
+  <meta property="og:description" content="Locate MNI coordinates in the Harvard–Oxford atlas. Make spherical or atlas-based NIfTI masks, quantify anatomical overlap, combine masks, and extract ROI statistics from compatible images in your browser.">
+  <meta property="og:image" content="https://www.neuropsis.org/images/mni_roi_workbench.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MNI Coordinate &amp; ROI Workbench interactive research tool">
+  <meta property="og:url" content="https://www.neuropsis.org/mni_roi_workbench.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MNI Coordinate &amp; ROI Workbench | Neuropsis">
+  <meta name="twitter:description" content="Locate MNI coordinates in the Harvard–Oxford atlas. Make spherical or atlas-based NIfTI masks, quantify anatomical overlap, combine masks, and extract ROI statistics from compatible images in your browser.">
+  <meta name="twitter:image:alt" content="MNI Coordinate &amp; ROI Workbench interactive research tool">
+  <meta name="twitter:image" content="https://www.neuropsis.org/images/mni_roi_workbench.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="neuropsis-workbench/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.neuropsis.org/#author",
+      "name": "Remy Cohan",
+      "url": "https://www.neuropsis.org/",
+      "sameAs": [
+        "https://orcid.org/0000-0002-1579-3846"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.neuropsis.org/#website",
+      "name": "Neuropsis",
+      "url": "https://www.neuropsis.org/"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://www.neuropsis.org/mni_roi_workbench.html#page",
+      "name": "MNI Coordinate & ROI Workbench",
+      "url": "https://www.neuropsis.org/mni_roi_workbench.html",
+      "description": "Locate MNI coordinates in the Harvard–Oxford atlas. Make spherical or atlas-based NIfTI masks, quantify anatomical overlap, combine masks, and extract ROI statistics from compatible images in your browser.",
+      "author": {
+        "@id": "https://www.neuropsis.org/#author"
+      },
+      "isPartOf": {
+        "@id": "https://www.neuropsis.org/#website"
+      },
+      "inLanguage": "en-CA",
+      "isAccessibleForFree": true,
+      "image": "https://www.neuropsis.org/images/mni_roi_workbench.png",
+      "citation": [
+        "https://doi.org/10.1016/j.neuroimage.2010.07.033",
+        "https://doi.org/10.1038/s41592-022-01681-2",
+        "https://doi.org/10.1016/j.schres.2005.11.020",
+        "https://doi.org/10.1176/appi.ajp.162.7.1256",
+        "https://nifti.nimh.nih.gov/nifti-1/documentation/faq.html"
+      ],
+      "mainEntity": {
+        "@id": "https://www.neuropsis.org/mni_roi_workbench.html#tool"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.neuropsis.org/mni_roi_workbench.html#tool",
+      "name": "MNI Coordinate & ROI Workbench",
+      "url": "https://www.neuropsis.org/mni_roi_workbench.html",
+      "description": "Locate MNI coordinates in the Harvard–Oxford atlas. Make spherical or atlas-based NIfTI masks, quantify anatomical overlap, combine masks, and extract ROI statistics from compatible images in your browser.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Modern browser supporting JavaScript, Canvas and gzip decompression",
+      "author": {
+        "@id": "https://www.neuropsis.org/#author"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      }
+    }
+  ]
+}
+  </script>
+  
+</head>
+<body>
+  <header class="logo-header" id="top" aria-label="Neuropsis">
+    <a href="index.html" aria-label="Neuropsis home"></a>
+  </header>
+  <button class="mobile" aria-controls="nav" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('nav').classList.toggle('open'))">Site menu ☰</button>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="Projects.html">Current Projects</a>
+    <a href="nifti_viewer.html">Interactive MRI Viewer</a>
+    <a href="neuroanatomy_brain_dissection.html">Neuroanatomy</a>
+    <a href="retinotopy_atlas.html">Retinotopy</a>
+    <a href="brain_lifespan_atlas.html">Lifespan atlas</a>
+    <a href="mni_roi_workbench.html" aria-current="page">MNI &amp; ROI</a>
+    <a href="visual_field_workbench.html">Visual fields</a>
+  </nav>
+  <main><div class="wrap">
+    <div class="intro">
+      <h1>MNI Coordinate &amp; ROI Workbench</h1>
+      <div class="author"><a href="https://orcid.org/0000-0002-1579-3846" target="_blank" rel="noopener noreferrer" aria-label="Remy Cohan on ORCID"><img src="neuropsis-workbench/orcid.png" width="16" height="16" alt="ORCID"></a> Remy Cohan</div>
+      <p>Create spherical and anatomical regions of interest on the MNI152NLin2009cAsym 2-mm reference. Inspect their location and overlap, export NIfTI masks and extract values from your own pre-registered imaging data. Uploaded files stay in this browser.</p>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to use the interactive tool. The methods and references below remain available.</p></noscript>
+    <div class="layout">
+      <section class="panel sidebar" style="margin:0">
+        <h2 class="wide">Create an ROI</h2>
+        <div class="wide"><label>MNI coordinates (mm)</label><div class="fieldrow"><label>X<input id="rx" type="number" step="any" value="-42"></label><label>Y<input id="ry" type="number" step="any" value="-22"></label><label>Z<input id="rz" type="number" step="any" value="54"></label></div></div>
+        <div><label for="roi-radius">Sphere radius (mm)</label><input id="roi-radius" type="number" min="1" max="50" step="0.5" value="6"></div>
+        <div><label for="roi-name">ROI name</label><input id="roi-name" type="text" style="width:100%;border:1px solid #c3c9c7;padding:8px;border-radius:5px" placeholder="Optional"></div>
+        <div class="stack wide"><button id="goto">Locate</button><button class="primary" id="add-sphere">Add sphere</button></div>
+        <details class="wide"><summary>Paste multiple coordinates</summary><p class="note">CSV or tab-separated rows: name,x,y,z,radius. Optional header. All coordinates must use the selected MNI space.</p><textarea id="coords" aria-label="Coordinate table" placeholder="ROI 1,-42,-22,54,6&#10;ROI 2,42,-22,54,6"></textarea><button id="batch-add">Add rows</button></details>
+        <hr class="wide" style="border:0;border-top:1px solid #ddd5c8;width:100%">
+        <h2 class="wide">Anatomical ROI</h2>
+        <div><label for="atlas-choice">Atlas</label><select id="atlas-choice"><option value="cortical">Harvard–Oxford cortical</option><option value="subcortical">Harvard–Oxford subcortical</option></select></div>
+        <div><label for="atlas-region">Region</label><select id="atlas-region"></select></div>
+        <button class="wide" id="add-atlas">Add atlas mask</button>
+        <p class="note wide">Reference space and grid are fixed. This tool does not perform spatial normalisation.</p>
+      </section>
+      <section class="tool" style="margin:0">
+        <div class="toolbar"><label>Overlay <select id="overlay-mode"><option value="combined">Combined masks</option><option value="selected">Selected mask</option></select></label><label><input type="checkbox" id="show-atlas"> Atlas label overlay</label></div>
+        <div class="viewer"><div class="views"><div class="slice roi-slice"><h3>Axial</h3><canvas width="330" height="330" tabindex="0" aria-label="Axial template slice"></canvas><label>Slice <output></output><input type="range" min="0" max="1" value="0" aria-label="Axial slice"></label></div><div class="slice roi-slice"><h3>Coronal</h3><canvas width="330" height="330" tabindex="0" aria-label="Coronal template slice"></canvas><label>Slice <output></output><input type="range" min="0" max="1" value="0" aria-label="Coronal slice"></label></div><div class="slice roi-slice"><h3>Sagittal</h3><canvas width="330" height="330" tabindex="0" aria-label="Sagittal template slice"></canvas><label>Slice <output></output><input type="range" min="0" max="1" value="0" aria-label="Sagittal slice"></label></div></div><p class="darkcaption">Neurological orientation · cyan mask · gold atlas overlay · crosshair at the selected voxel</p></div>
+        <div class="readout"><div class="stat"><span>Nearest MNI voxel centre</span><strong id="roi-world">—</strong></div><div class="stat"><span>Cortical atlas</span><strong id="roi-cortical">—</strong></div><div class="stat"><span>Subcortical atlas</span><strong id="roi-subcortical">—</strong></div></div>
+        <p class="status" id="roi-status" role="status" aria-live="polite" style="padding:0 14px"></p>
+        <div class="toolbar"><label>Combine <select id="mask-op"><option value="union">Union</option><option value="intersection">Intersection</option><option value="subtract">First minus remaining</option></select></label><button id="clear-rois">Clear masks</button></div>
+        <div class="tablewrap" style="padding:0 13px"><table><thead><tr><th>ROI</th><th>Definition</th><th class="num">Voxels</th><th></th></tr></thead><tbody id="roi-list"></tbody></table></div>
+        <div class="readout" style="margin-top:10px"><div class="stat"><span>Combined mask voxels</span><strong id="mask-voxels">0</strong></div><div class="stat"><span>Combined atlas-space volume</span><strong id="mask-volume">0 mm³</strong></div></div>
+        <div class="toolbar"><button class="primary" id="save-mask" disabled>Download combined NIfTI</button><button id="save-selected" disabled>Download selected ROI</button><button id="save-recipe" disabled>Recipe JSON</button><button id="save-python" disabled>Python script</button></div>
+      </section>
+    </div>
+    <section class="panel"><h2>Anatomical overlap</h2><div class="stack" style="margin:12px 0"><label for="overlap-atlas">Reference atlas</label><select id="overlap-atlas"><option value="cortical">Cortical</option><option value="subcortical">Subcortical</option></select><label for="overlap-mask">Mask</label><select id="overlap-mask"><option value="combined">Combined mask</option><option value="selected">Selected mask</option></select><button id="overlap-csv" disabled>Export overlap CSV</button></div><div class="tablewrap" style="max-height:280px;overflow:auto"><table><thead><tr><th>Atlas region</th><th class="num">Voxels</th><th class="num">% of mask</th></tr></thead><tbody id="overlap-body"></tbody></table></div><p class="note">A maximum-probability atlas with a 25% threshold is used. Unlabelled locations are retained in the denominator. The percentages are voxel overlap, not probabilities of neural activation or individual anatomy.</p></section>
+    <section class="panel" id="extraction"><h2>Extract values from your images</h2><p>Load 3D or 4D NIfTI-1 images that are already registered and resampled onto the exact shipped template grid (97 × 115 × 97 voxels, 2 mm). For each ROI and volume, the tool calculates the mean, sample standard deviation and finite voxel count.</p><div class="stack"><input type="file" id="images-in" accept=".nii,.gz" multiple><button class="primary" id="extract" disabled>Calculate ROI values</button><button id="extraction-csv" disabled>Download CSV</button></div><label style="margin:10px 0"><input type="checkbox" id="aligned"> I have verified that these data are registered and resampled to the reference grid; matching headers alone cannot establish anatomical correspondence.</label><p class="note">Download the exact <a href="neuropsis-workbench/data/mni-reference.nii.gz" download>reference NIfTI</a>, <a href="neuropsis-workbench/data/ho-cortical.nii.gz" download>cortical labels</a> and <a href="neuropsis-workbench/data/ho-subcortical.nii.gz" download>subcortical labels</a> for your external registration and reproducibility workflow. No data are sent to Neuropsis.</p><p class="status" id="extract-status" role="status"></p><div class="tablewrap" style="max-height:330px;overflow:auto"><table><thead><tr><th>File</th><th>Volume</th><th>ROI</th><th>Finite voxels</th><th>Mean</th><th>Sample SD</th></tr></thead><tbody id="extraction-body"></tbody></table></div></section>
+    <section class="section"><h2>Coordinate space matters</h2><p>The same numerical coordinates need not identify the same anatomy in different MNI templates. This workbench uses the ICBM 152 nonlinear asymmetric 2009c template and atlas files distributed in that exact space. Spheres are defined by the Euclidean distance between voxel centres and the specified coordinate in millimetres. It is not a targeting system, clinical localiser or a substitute for inspecting registration.</p></section>
+    <section class="credit" id="references">
+      <h2>Data, methods and acknowledgements</h2>
+      <p>Template: <a href="https://www.templateflow.org/templates/MNI152NLin2009cAsym/">ICBM 152 Nonlinear Asymmetrical 2009c</a>, Fonov et al. (2011), <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033">doi:10.1016/j.neuroimage.2010.07.033</a>; Ciric et al. (2022), TemplateFlow, <a href="https://doi.org/10.1038/s41592-022-01681-2">doi:10.1038/s41592-022-01681-2</a>. <a href="neuropsis-workbench/data/mni-LICENSE.txt">MNI copyright and licence</a>.</p>
+      <p>Harvard–Oxford lateralised cortical and subcortical labels (HOCPAL / HOSPA), Harvard Center for Morphometric Analysis, FSL and TemplateFlow. Source data: Makris et al. (2006), <a href="https://doi.org/10.1016/j.schres.2005.11.020">doi:10.1016/j.schres.2005.11.020</a>; Goldstein et al. (2005), <a href="https://doi.org/10.1176/appi.ajp.162.7.1256">doi:10.1176/appi.ajp.162.7.1256</a>; and associated <a href="neuropsis-workbench/data/atlas-HOCPAL-description.json">cortical</a> / <a href="neuropsis-workbench/data/atlas-HOSPA-description.json">subcortical</a> metadata. The shipped atlas files are unchanged and licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Derived anatomical masks retain these applicable terms.</p>
+      <p>File format: <a href="https://nifti.nimh.nih.gov/nifti-1/documentation/faq.html">NIfTI-1 specification and FAQ</a>, NIMH. Mask export retains the template grid and sform using millimetre units and uint8 binary values. Extraction accepts exactly matching spatial dimensions and affine (0.01 mm element tolerance), explicit millimetres, and no disagreement between valid qform and sform; registration itself is not validated. NaN and infinite values are excluded. Research and education only.</p>
+    </section>
+  </div></main>
+  <footer><span>© 2026 Remy Cohan · Neuropsis</span><a href="#references">Sources and licences</a><a href="#top">Back to top ↑</a></footer>
+  <script src="neuropsis-workbench/core.js"></script>
+  <script src="neuropsis-workbench/roi.js"></script>
+</body>
+</html>
